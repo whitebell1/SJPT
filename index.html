@@ -14,14 +14,15 @@ body>main{padding:14px 18px 10px}
 .eyebrow{margin:0 0 8px}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
 .grid .card{padding:12px;border-radius:12px;gap:8px}
-.library-menu{display:grid;gap:16px}.study-group h2{margin:0 0 6px;font-size:14px}.grid .top{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;flex:1}.grid .part{min-width:0}.grid .count{flex-shrink:0;margin-left:auto}
+.library-menu{display:grid;gap:20px}.study-group h2{margin:0 0 6px;font-size:14px}.grid .top{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;flex:1}.grid .part{min-width:0;overflow-wrap:anywhere}.grid .count{flex-shrink:0;margin-left:auto}
 .part,.count{font-size:12px}
-.part .level-label{color:#7a263c}
-.count{padding:1px 7px;white-space:nowrap}
+.library-menu .part{color:#1c2d24!important}.library-menu .level-label{color:#7a263c}
+.library-menu .count{padding:1px 7px;white-space:nowrap;background:#e8eee5!important;color:#40574a!important;border-color:#c7d3c6!important}
 .card h2{font-size:16px;margin:0;line-height:1.35}
 .card .action{padding:6px 8px;font-size:13px;gap:4px}
 body>footer{padding:5px 18px 12px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body>main{padding:10px}.grid .card{padding:8px;gap:5px}.card h2{font-size:14px}.card .action{font-size:12px}}
+@media(max-width:360px){.library-menu .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body><header><div style="color:#000"><span style="color:inherit">▣</span> SJPT 暗記カード</div></header><main>
