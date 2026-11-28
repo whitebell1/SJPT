@@ -14,12 +14,11 @@ body>main{padding:14px 18px 10px}
 .eyebrow{margin:0 0 8px}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
 .grid .card{padding:12px;border-radius:12px;gap:8px}
-.grid .top{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.library-menu{display:grid;gap:16px}.study-group h2{margin:0 0 6px;font-size:14px}.grid .top{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;flex:1}.grid .part{min-width:0}.grid .count{flex-shrink:0;margin-left:auto}
 .part,.count{font-size:12px}
 .part .level-label{color:#7a263c}
 .count{padding:1px 7px;white-space:nowrap}
 .card h2{font-size:16px;margin:0;line-height:1.35}
-.grid .featured-150{grid-column:-2/-1;grid-row:1}
 .card .action{padding:6px 8px;font-size:13px;gap:4px}
 body>footer{padding:5px 18px 12px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body>main{padding:10px}.grid .card{padding:8px;gap:5px}.card h2{font-size:14px}.card .action{font-size:12px}}
@@ -27,20 +26,26 @@ body>footer{padding:5px 18px 12px}
 </head>
 <body><header><div style="color:#000"><span style="color:inherit">▣</span> SJPT 暗記カード</div></header><main>
 <p class="eyebrow">FLASHCARD LIBRARY</p>
-<nav class="grid" aria-label="플래시카드 학습 목차">
+<nav class="library-menu" aria-label="플래시카드 학습 목차">
+<section class="study-group"><h2>시험 연습</h2><div class="grid">
 <a class="card" href="./SJPT_Level5_Part4-5_32Q.html" aria-label="SJPT Lv. 5 Part 4·5·6 예상문제 49문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 5</strong> · Part 4 · 5 · 6</span><span class="count">49문항</span></div></a>
 <a class="card secondary" href="./SJPT_Level8_Part4-5_30Q.html" aria-label="SJPT Lv. 8 Part 4·5 실전문제 30문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 8</strong> · Part 4 · 5</span><span class="count">30문항</span></div></a>
 <a class="card secondary" href="./SJPT_Level8_Part3_100Q.html" aria-label="SJPT Lv. 8 Part 3 실전문제 100문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 8</strong> · Part 3</span><span class="count">100문항</span></div></a>
 <a class="card secondary" href="https://whitebell1.github.io/SJPT/SJPT_Part6_Flashcard.html" aria-label="Lv. 5 · Part 6 10문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 5</strong> · Part 6</span><span class="count">10문항</span></div></a>
+<a class="card" href="./SJPT_Part2-4_150Q.html" aria-label="Lv. 5 · Part 2 · 3 · 4 150문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 5</strong> · Part 2 · 3 · 4</span><span class="count">150문항</span></div></a>
+<a class="card" href="./mock.html" aria-label="모의고사 열기"><div class="top"><span class="part">모의고사</span></div></a>
+</div></section>
+<section class="study-group"><h2>어휘·표현</h2><div class="grid">
 <a class="card secondary" href="./SJPT_Level4-5_Vocabulary_48.html" aria-label="SJPT Lv. 5 필수 단어 48개 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 5</strong> · 필수 어휘</span><span class="count">48개</span></div></a>
-<a class="card featured-150" href="./SJPT_Part2-4_150Q.html" aria-label="Lv. 5 · Part 2 · 3 · 4 150문항 플래시카드 열기"><div class="top"><span class="part"><strong class="level-label">Lv. 5</strong> · Part 2 · 3 · 4</span><span class="count">150문항</span></div></a>
 <a class="card secondary" href="https://whitebell1.github.io/SJPT/SJPT_suru_Flashcard.html" aria-label="する동사 309개 플래시카드 열기"><div class="top"><span class="part">する동사 · 실전 예문</span><span class="count">309개</span></div></a>
 <a class="card" href="./SJPT_Ki_Idioms_Flashcard.html" aria-label="気 관용 표현 38개 암기카드 열기"><div class="top"><span class="part">気 · 관용 표현</span><span class="count">38개</span></div></a>
 <a class="card secondary" href="./SJPT_Contractions_Flashcard.html" aria-label="일본어 축약형 암기카드 22장 열기"><div class="top"><span class="part">일본어 축약형</span><span class="count">22장</span></div></a>
 <a class="card" href="./SJPT_HighFrequency_Flashcard.html" aria-label="SJPT 고빈도 표현 암기카드 1,149장 열기"><div class="top"><span class="part">고빈도 표현</span><span class="count">1,149장</span></div></a>
+</div></section>
+<section class="study-group"><h2>기초 학습</h2><div class="grid">
 <a class="card" href="https://whitebell1.github.io/SJPT/SJPT_basic_Flashcard.html" aria-label="기초 어휘 403개 플래시카드 열기"><div class="top"><span class="part">기초 어휘</span><span class="count">403개</span></div></a>
 <a class="card secondary" href="./SJPT_Japanese_Sentences_300.html" aria-label="일본어 기본 문장 300 플래시카드 열기"><div class="top"><span class="part">기본 문장</span><span class="count">300문장</span></div></a>
-<a class="card" href="./mock.html" aria-label="모의고사 열기"><div class="top"><span class="part">모의고사</span></div></a>
+</div></section>
 </nav>
 </main></body></html>
 
