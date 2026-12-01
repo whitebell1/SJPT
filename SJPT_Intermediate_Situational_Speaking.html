@@ -623,10 +623,11 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
     speed.onchange=()=>save("answerSpeed",speed.value);
     const actions=el("div","answer-actions");actions.append(play,speed);root.append(actions);
   }
-  function terms(){const lesson=currentLesson(),root=byId("panel-terms");root.replaceChildren(el("h3","","사용된 표현"));lesson.expressions.forEach(([jp,ko])=>{const line=el("div","term");line.append(ja("b",jp),el("p","",ko));root.append(line);});
-    root.append(el("h4","","사용된 어휘"));const v=el("div","vocab");lesson.words.forEach(([jp,reading,ko])=>{const item=el("div","vocab-item");item.append(ja("b",jp),ja("small",reading),el("span","",ko));v.append(item);});root.append(v);
+  function highlightable(node,key){node.dataset.highlight=key;paint(node);return node;}
+  function terms(){const lesson=currentLesson(),root=byId("panel-terms");root.replaceChildren(el("h3","","사용된 표현"));lesson.expressions.forEach(([jp,ko],i)=>{const line=el("div","term");line.append(highlightable(ja("b",jp),"term-ja-"+i),highlightable(el("p","",ko),"term-ko-"+i));root.append(line);});
+    root.append(el("h4","","사용된 어휘"));const v=el("div","vocab");lesson.words.forEach(([jp,reading,ko],i)=>{const item=el("div","vocab-item");item.append(highlightable(ja("b",jp),"word-ja-"+i),highlightable(ja("small",reading),"word-reading-"+i),highlightable(el("span","",ko),"word-ko-"+i));v.append(item);});root.append(v);
   }
-  function swaps(){const root=byId("panel-swap");root.replaceChildren(el("h3","","바꿔 말하기"));currentLesson().swaps.forEach(([a,b,note])=>{const row=el("div","swap-row"),pair=el("div","swap-pair");pair.append(ja("b",a),icon("swap"),ja("b",b,"swap-target"));row.append(pair,el("p","",note));root.append(row);});}
+  function swaps(){const root=byId("panel-swap");root.replaceChildren(el("h3","","바꿔 말하기"));currentLesson().swaps.forEach(([a,b,note],i)=>{const row=el("div","swap-row"),pair=el("div","swap-pair");pair.append(highlightable(ja("b",a),"swap-from-"+i),icon("swap"),highlightable(ja("b",b,"swap-target"),"swap-to-"+i));row.append(pair,highlightable(el("p","",note),"swap-note-"+i));root.append(row);});}
   function showView(notes){highlighter.hidden=notes;pendingSelection=[];save("view",notes?"notes":"practice");byId("notesView").hidden=!notes;byId("practiceView").hidden=notes;byId("navNotes").classList.toggle("active",notes);byId("navPractice").classList.toggle("active",!notes);if(notes){closeMenu();audio.reset();clearTimer();drawNotes();}}
   function pick(i,move){if(!Number.isInteger(i)||!lessons[i])i=0;
     const changed=i!==current;current=i;variant=saved("variant-"+i,0);if(changed)audio.reset();else audio.stop();clearTimer();save("last",i);closeMenu();showView(false);
