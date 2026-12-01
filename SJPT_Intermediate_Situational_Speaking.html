@@ -30,8 +30,9 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
   
   
 <style>
-#highlighter{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;place-items:center;width:30.8px;height:30.8px;padding:0;border:1px solid #859a87;border-radius:50%;background:#f7f9f5;color:#1c2d24;box-shadow:0 3px 12px #1c2d2430}
-#highlighter[hidden]{display:none}#highlighter svg{width:15.4px;height:15.4px;pointer-events:none}
+#highlighter{right:calc(16px + env(safe-area-inset-right,0px))}#memoOpen{left:calc(16px + env(safe-area-inset-left,0px))}#highlighter,#memoOpen{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;place-items:center;width:30.8px;height:30.8px;padding:0;border:1px solid #859a87;border-radius:50%;background:#f7f9f5;color:#1c2d24;box-shadow:0 3px 12px #1c2d2430}
+#highlighter[hidden]{display:none}#highlighter svg,#memoOpen svg{width:15.4px;height:15.4px;pointer-events:none}
+#memoDialog{width:min(420px,calc(100vw - 24px));box-sizing:border-box}#memoText{width:100%;min-height:140px;max-height:50dvh;box-sizing:border-box;resize:vertical;border:1px solid #a8b7a8;border-radius:8px;padding:10px;background:#fff;color:inherit;font:inherit}#memoStatus{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
 [data-highlight]{user-select:text;-webkit-user-select:text}[data-highlight] mark{background:#ffe278;color:inherit}
 </style><style>main.shell{padding-top:4px}.intro-controls{display:flex;justify-content:flex-end;margin-bottom:2px}#introToggle{display:inline-grid;place-items:center;min-width:26px;min-height:18px;padding:2px 9px}.intro-controls:has(+ #courseIntro[hidden]){margin-bottom:0}#courseIntro[hidden] + .layout{margin-top:4px}</style></head>
 <body>
@@ -90,6 +91,14 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
   </main>
   <dialog id="stats"><div class="dialog-head"><h2>학습 현황</h2><button class="icon-button" id="closeStats" aria-label="학습 현황 닫기"><i data-icon="close"></i></button></div>
   <p id="statsText"></p><progress id="statsBar" max="100" value="0"></progress><div class="stats-list" id="statGroups"></div><p class="fine">복습 완료와 북마크는 이 브라우저에 저장돼요.</p></dialog>
+<button id="memoOpen" type="button" aria-label="메모장 열기" aria-haspopup="dialog" aria-controls="memoDialog" title="메모장">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>
+</button>
+<dialog id="memoDialog" aria-labelledby="memoTitle">
+ <div class="dialog-head"><h2 id="memoTitle">메모장</h2><form method="dialog"><button type="submit" class="plain">닫기</button></form></div>
+ <textarea id="memoText" aria-label="학습 메모" placeholder="기억하고 싶은 표현을 적어 보세요." autofocus></textarea>
+ <p id="memoStatus" role="status"></p>
+</dialog>
 <button id="highlighter" type="button" title="문장을 선택한 뒤 누르면 표시하거나 지울 수 있습니다" aria-label="형광펜">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 17-3-3L16 4a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L10 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6 14 4 4-3 3H3v-4Z" fill="#facc15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
 </button><span id="highlightStatus" class="sr" role="status"></span>
@@ -492,6 +501,20 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
   const prefix="sunah-speaking-"+settings.key+"-";
   function saved(key,fallback){try {return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}}
   function save(key,value){try{localStorage.setItem(prefix+key,JSON.stringify(value));}catch{/* Browser storage is optional. */}}
+  const memoOpen=byId("memoOpen"),memoDialog=byId("memoDialog"),memoText=byId("memoText"),memoStatus=byId("memoStatus");
+  memoOpen.addEventListener("click",()=>{
+    memoText.value=saved("memo","");
+    memoStatus.textContent="";
+    memoDialog.showModal();
+  });
+  memoText.addEventListener("input",()=>{
+    try{
+      localStorage.setItem(prefix+"memo",JSON.stringify(memoText.value));
+      memoStatus.textContent="자동 저장됨";
+    }catch{
+      memoStatus.textContent="브라우저 저장소에 메모를 저장할 수 없습니다.";
+    }
+  });
   const introToggle=byId("introToggle"), intro=byId("courseIntro");
   function setIntroCollapsed(collapsed){
     intro.hidden=collapsed;
