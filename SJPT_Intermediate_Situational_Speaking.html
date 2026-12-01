@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
 <style>
 #highlighter{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;place-items:center;width:30.8px;height:30.8px;padding:0;border:1px solid #859a87;border-radius:50%;background:#f7f9f5;color:#1c2d24;box-shadow:0 3px 12px #1c2d2430}
 #highlighter[hidden]{display:none}#highlighter svg{width:15.4px;height:15.4px;pointer-events:none}
-[data-highlight] mark{background:#ffe278;color:inherit}
+[data-highlight]{user-select:text;-webkit-user-select:text}[data-highlight] mark{background:#ffe278;color:inherit}
 </style></head>
 <body>
   <a class="skip" href="#work">연습으로 바로 가기</a>
@@ -534,7 +534,7 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
   });
   const highlighter=byId("highlighter");
   const highlights=saved("highlights",{});
-  let pendingSelection=null;
+  let pendingSelection=[];
   function highlightKey(node){return current+":"+node.dataset.highlight}
   function paint(node){
     const text=node.textContent,ranges=highlights[highlightKey(node)]||[];
@@ -547,26 +547,42 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
     }
     fragment.append(text.slice(offset));node.replaceChildren(fragment);
   }
-  function selectionToMark(){
+  function selectedHighlights(){
     const selection=window.getSelection();
-    if(!selection?.rangeCount||selection.isCollapsed)return null;
-    const range=selection.getRangeAt(0),edge=range.startContainer;
-    const node=(edge.nodeType===Node.ELEMENT_NODE?edge:edge.parentElement)?.closest("[data-highlight]");
-    if(!node||!node.contains(range.endContainer))return null;
-    const prefix=document.createRange();prefix.selectNodeContents(node);
-    prefix.setEnd(edge,range.startOffset);
-    const start=prefix.toString().length,end=start+range.toString().length;
-    return end>start?{node,start,end}:null;
+    if(!selection?.rangeCount||selection.isCollapsed)return [];
+    const range=selection.getRangeAt(0);
+    const targets=[];
+    for(const node of document.querySelectorAll("#practiceView [data-highlight]")){
+      if(!range.intersectsNode(node))continue;
+      const content=document.createRange();content.selectNodeContents(node);
+      const clipped=range.cloneRange();
+      if(range.compareBoundaryPoints(Range.START_TO_START,content)<0){
+        clipped.setStart(content.startContainer,content.startOffset);
+      }
+      if(range.compareBoundaryPoints(Range.END_TO_END,content)>0){
+        clipped.setEnd(content.endContainer,content.endOffset);
+      }
+      const prefix=content.cloneRange();prefix.setEnd(clipped.startContainer,clipped.startOffset);
+      const start=prefix.toString().length,end=start+clipped.toString().length;
+      if(end>start)targets.push({node,start,end});
+    }
+    return targets;
   }
-  highlighter.addEventListener("pointerdown",event=>{
-    pendingSelection=selectionToMark();
-    if(pendingSelection&&event.pointerType==="mouse")event.preventDefault();
+  document.addEventListener("selectionchange",()=>{
+    const targets=selectedHighlights();
+    if(targets.length)pendingSelection=targets;
   });
-  highlighter.addEventListener("click",()=>{
-    const target=selectionToMark()||pendingSelection;
-    pendingSelection=null;
-    if(!target?.node.isConnected){byId("highlightStatus").textContent="먼저 표시할 문장을 선택해 주세요.";return}
-    const {node,start,end}=target,key=highlightKey(node),ranges=highlights[key]||[];
+  document.addEventListener("pointerdown",event=>{
+    if(event.target.closest("#highlighter"))return;
+    pendingSelection=[];
+  },true);
+  highlighter.addEventListener("pointerdown",event=>{
+    const targets=selectedHighlights();
+    if(targets.length)pendingSelection=targets;
+    if(pendingSelection.length)event.preventDefault();
+  });
+  function toggleHighlight({node,start,end}){
+    const key=highlightKey(node),ranges=highlights[key]||[];
     const clear=ranges.some(([a,b])=>a<=start&&b>=end);
     const next=clear?ranges.flatMap(([a,b])=>b<=start||a>=end?[[a,b]]:[...(a<start?[[a,start]]:[]),...(b>end?[[end,b]]:[])]):[...ranges,[start,end]].sort((a,b)=>a[0]-b[0]).reduce((merged,range)=>{
       const last=merged.at(-1);
@@ -574,10 +590,18 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
       return merged;
     },[]);
     if(next.length)highlights[key]=next;else delete highlights[key];
-    save("highlights",highlights);
-    window.getSelection()?.removeAllRanges();
     paint(node);
-    byId("highlightStatus").textContent=clear?"형광펜 표시를 지웠습니다.":"형광펜으로 표시했습니다.";
+    return clear;
+  }
+  highlighter.addEventListener("click",()=>{
+    const active=selectedHighlights();
+    const targets=(active.length?active:pendingSelection).filter(({node})=>node.isConnected);
+    pendingSelection=[];
+    if(!targets.length){byId("highlightStatus").textContent="먼저 표시할 문장을 선택해 주세요.";return}
+    window.getSelection()?.removeAllRanges();
+    const removed=targets.map(toggleHighlight).every(Boolean);
+    save("highlights",highlights);
+    byId("highlightStatus").textContent=removed?"형광펜 표시를 지웠습니다.":"형광펜으로 표시했습니다.";
   });
   function model(){
     const lesson=currentLesson(),options=[{label:lesson.answerLabel||settings.baseLabel||"모범답안",answer:lesson.answer,translation:lesson.translation},...(lesson.variants||[])];
@@ -603,7 +627,7 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
     root.append(el("h4","","사용된 어휘"));const v=el("div","vocab");lesson.words.forEach(([jp,reading,ko])=>{const item=el("div","vocab-item");item.append(ja("b",jp),ja("small",reading),el("span","",ko));v.append(item);});root.append(v);
   }
   function swaps(){const root=byId("panel-swap");root.replaceChildren(el("h3","","바꿔 말하기"));currentLesson().swaps.forEach(([a,b,note])=>{const row=el("div","swap-row"),pair=el("div","swap-pair");pair.append(ja("b",a),icon("swap"),ja("b",b,"swap-target"));row.append(pair,el("p","",note));root.append(row);});}
-  function showView(notes){highlighter.hidden=notes;pendingSelection=null;save("view",notes?"notes":"practice");byId("notesView").hidden=!notes;byId("practiceView").hidden=notes;byId("navNotes").classList.toggle("active",notes);byId("navPractice").classList.toggle("active",!notes);if(notes){closeMenu();audio.reset();clearTimer();drawNotes();}}
+  function showView(notes){highlighter.hidden=notes;pendingSelection=[];save("view",notes?"notes":"practice");byId("notesView").hidden=!notes;byId("practiceView").hidden=notes;byId("navNotes").classList.toggle("active",notes);byId("navPractice").classList.toggle("active",!notes);if(notes){closeMenu();audio.reset();clearTimer();drawNotes();}}
   function pick(i,move){if(!Number.isInteger(i)||!lessons[i])i=0;
     const changed=i!==current;current=i;variant=saved("variant-"+i,0);if(changed)audio.reset();else audio.stop();clearTimer();save("last",i);closeMenu();showView(false);
     const l=currentLesson();byId("groupName").textContent=l.group;byId("page").textContent="교재 "+l.page;byId("lessonTitle").textContent=l.title;byId("situation").textContent=l.situation;byId("jPrompt").textContent=l.prompt;byId("transcript").open=false;
