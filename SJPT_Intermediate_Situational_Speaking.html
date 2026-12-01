@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
 #highlighter{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;place-items:center;width:30.8px;height:30.8px;padding:0;border:1px solid #859a87;border-radius:50%;background:#f7f9f5;color:#1c2d24;box-shadow:0 3px 12px #1c2d2430}
 #highlighter[hidden]{display:none}#highlighter svg{width:15.4px;height:15.4px;pointer-events:none}
 [data-highlight]{user-select:text;-webkit-user-select:text}[data-highlight] mark{background:#ffe278;color:inherit}
-</style></head>
+</style><style>.intro-controls{display:flex;justify-content:flex-end;margin-bottom:6px}</style></head>
 <body>
   <a class="skip" href="#work">연습으로 바로 가기</a>
   <header class="top"><div class="bar">
@@ -42,7 +42,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
     <button class="progress-short" id="progressOpen" title="학습 현황 보기"><i data-icon="chart"></i><span>학습 현황</span></button>
   </div></header>
   <main class="shell">
-    <section class="hero" aria-labelledby="courseTitle">
+    <div class="intro-controls"><button type="button" class="plain" id="introToggle" aria-controls="courseIntro" aria-expanded="true">소개 접기</button></div><section id="courseIntro" class="hero" aria-labelledby="courseTitle">
       <div class="hero-copy"><div class="hero-type"><span class="rule"></span><span id="courseLevel"></span></div>
       <h1 id="courseTitle">상황별 실전 말하기</h1><p id="courseDesc">예약 변경, 부탁, 사과까지 상황에 맞게 한마디씩 말하는 연습</p>
       <div class="hero-meta"><span><i data-icon="book"></i><b id="groupCount"></b></span><span><i data-icon="headphones"></i><b id="lessonCount"></b></span></div></div>
@@ -492,6 +492,17 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
   const prefix="sunah-speaking-"+settings.key+"-";
   function saved(key,fallback){try {return JSON.parse(localStorage.getItem(prefix+key))??fallback;}catch{return fallback;}}
   function save(key,value){try{localStorage.setItem(prefix+key,JSON.stringify(value));}catch{/* Browser storage is optional. */}}
+  const introToggle=byId("introToggle"), intro=byId("courseIntro");
+  function setIntroCollapsed(collapsed){
+    intro.hidden=collapsed;
+    introToggle.setAttribute("aria-expanded",String(!collapsed));
+    introToggle.textContent=collapsed?"소개 펼치기":"소개 접기";
+  }
+  setIntroCollapsed(saved("introCollapsed",false)===true);
+  introToggle.addEventListener("click",()=>{
+    setIntroCollapsed(!intro.hidden);
+    save("introCollapsed",intro.hidden);
+  });
   const completed=new Set(saved("completed",[])), marks=new Set(saved("marks",[]));
   const audio=window.practiceAudio;
   let current=0,variant=0,timer,notesType="표현",noteLimit=24;
