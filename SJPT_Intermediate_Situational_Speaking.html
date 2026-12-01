@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-act
 <style>
 #highlighter{right:calc(16px + env(safe-area-inset-right,0px))}#memoOpen{left:calc(16px + env(safe-area-inset-left,0px))}#highlighter,#memoOpen{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;place-items:center;width:30.8px;height:30.8px;padding:0;border:1px solid #859a87;border-radius:50%;background:#f7f9f5;color:#1c2d24;box-shadow:0 3px 12px #1c2d2430}
 #highlighter[hidden]{display:none}#highlighter svg,#memoOpen svg{width:15.4px;height:15.4px;pointer-events:none}
-#memoDialog{width:min(420px,calc(100vw - 24px));box-sizing:border-box}#memoText{width:100%;min-height:140px;max-height:50dvh;box-sizing:border-box;resize:vertical;border:1px solid #a8b7a8;border-radius:8px;padding:10px;background:#fff;color:inherit;font:inherit}#memoStatus{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+#memoDialog{width:min(420px,calc(100vw - 24px));box-sizing:border-box}#memoText{width:100%;height:min(280px,60dvh);min-height:0;max-height:65dvh;overflow:auto;box-sizing:border-box;resize:vertical;border:1px solid #a8b7a8;border-radius:8px;padding:10px;background:#fff;color:inherit;font:inherit}#memoStatus{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
 [data-highlight]{user-select:text;-webkit-user-select:text}[data-highlight] mark{background:#ffe278;color:inherit}
 </style><style>main.shell{padding-top:4px}.intro-controls{display:flex;justify-content:flex-end;margin-bottom:2px}#introToggle{display:inline-grid;place-items:center;min-width:26px;min-height:18px;padding:2px 9px}.intro-controls:has(+ #courseIntro[hidden]){margin-bottom:0}#courseIntro[hidden] + .layout{margin-top:4px}</style></head>
 <body>
