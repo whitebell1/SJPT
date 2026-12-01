@@ -521,14 +521,15 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
     if(!root.children.length)root.append(el("p","empty","검색 결과가 없어요. 다른 제목이나 회차를 입력해 보세요."));
   }
   function updateMarks(){byId("bookmark").setAttribute("aria-pressed",String(marks.has(current)));byId("bookmark").title=marks.has(current)?"북마크 해제":"이 연습 북마크";byId("bookmark").setAttribute("aria-label",byId("bookmark").title);byId("complete").setAttribute("aria-pressed",String(completed.has(current)));byId("complete").lastElementChild.textContent=completed.has(current)?"복습 완료":"복습 완료 표시";}
-  function tab(key,focus=false){allTabs.forEach(item=>{const button=byId("t-"+item);const active=item===key;button.classList.toggle("selected",active);button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1;byId("panel-"+item).hidden=!active;if(active&&focus)button.focus();});}
+  function tab(key,focus=false){if(!allTabs.includes(key))key="record";save("tab-"+current,key);allTabs.forEach(item=>{const button=byId("t-"+item);const active=item===key;button.classList.toggle("selected",active);button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1;byId("panel-"+item).hidden=!active;if(active&&focus)button.focus();});}
   document.querySelectorAll("[data-tab]").forEach((button,index)=>{
     button.onclick=()=>tab(button.dataset.tab);button.onkeydown=e=>{let i=index;if(e.key==="ArrowLeft")i=(i+3)%4;else if(e.key==="ArrowRight")i=(i+1)%4;else if(e.key==="Home")i=0;else if(e.key==="End")i=3;else return;e.preventDefault();tab(allTabs[i],true);};
   });
   function model(){
     const lesson=currentLesson(),options=[{label:lesson.answerLabel||settings.baseLabel||"모범답안",answer:lesson.answer,translation:lesson.translation},...(lesson.variants||[])];
     const root=byId("panel-model");root.replaceChildren();
-    if(options.length>1){const wrap=el("div","variant-list");for(const [i,option] of options.entries()){const b=btn(option.label,"pill",()=>{audio.stop();variant=i;model();});b.setAttribute("aria-pressed",String(i===variant));wrap.append(b);}root.append(wrap);}
+    if(options.length>1){const wrap=el("div","variant-list");for(const [i,option] of options.entries()){const b=btn(option.label,"pill",()=>{audio.stop();variant=i;save("variant-"+current,i);model();});b.setAttribute("aria-pressed",String(i===variant));wrap.append(b);}root.append(wrap);}
+    if(!Number.isInteger(variant)||!options[variant])variant=0;
     const choice=options[variant],answer=ja("p",choice.answer,"model-text");root.append(el("h3","","모범답안"),answer,el("p","translation",choice.translation));
     const play=btn("","plain",()=>audio.play(choice.answer,play,audioPath(variant?"v"+pad(variant):"answer")));const label=el("span","","답안 듣기");label.dataset.audioLabel="";play.append(icon("headphones"),label);
     const speed=el("select","");
@@ -544,12 +545,12 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
     root.append(el("h4","","사용된 어휘"));const v=el("div","vocab");lesson.words.forEach(([jp,reading,ko])=>{const item=el("div","vocab-item");item.append(ja("b",jp),ja("small",reading),el("span","",ko));v.append(item);});root.append(v);
   }
   function swaps(){const root=byId("panel-swap");root.replaceChildren(el("h3","","바꿔 말하기"));currentLesson().swaps.forEach(([a,b,note])=>{const row=el("div","swap-row"),pair=el("div","swap-pair");pair.append(ja("b",a),icon("swap"),ja("b",b,"swap-target"));row.append(pair,el("p","",note));root.append(row);});}
-  function showView(notes){byId("notesView").hidden=!notes;byId("practiceView").hidden=notes;byId("navNotes").classList.toggle("active",notes);byId("navPractice").classList.toggle("active",!notes);if(notes){closeMenu();audio.reset();clearTimer();drawNotes();}}
+  function showView(notes){save("view",notes?"notes":"practice");byId("notesView").hidden=!notes;byId("practiceView").hidden=notes;byId("navNotes").classList.toggle("active",notes);byId("navPractice").classList.toggle("active",!notes);if(notes){closeMenu();audio.reset();clearTimer();drawNotes();}}
   function pick(i,move){if(!Number.isInteger(i)||!lessons[i])i=0;
-    const changed=i!==current;current=i;variant=0;if(changed)audio.reset();else audio.stop();clearTimer();save("last",i);closeMenu();showView(false);
+    const changed=i!==current;current=i;variant=saved("variant-"+i,0);if(changed)audio.reset();else audio.stop();clearTimer();save("last",i);closeMenu();showView(false);
     const l=currentLesson();byId("groupName").textContent=l.group;byId("page").textContent="교재 "+l.page;byId("lessonTitle").textContent=l.title;byId("situation").textContent=l.situation;byId("jPrompt").textContent=l.prompt;byId("transcript").open=false;
     const label=pad(i+1)+" / "+pad(lessons.length);byId("pageIndex").textContent=label;byId("mobCounter").textContent="연습 "+label;byId("prev").disabled=i===0;byId("next").disabled=i===lessons.length-1;
-    updateMarks();drawTOC();model();terms();swaps();tab("record");setFragment("#lesson-"+(i+1));
+    updateMarks();drawTOC();model();terms();swaps();tab(saved("tab-"+i,"record"));setFragment("#lesson-"+(i+1));
     if(move){byId("work").focus({preventScroll:true});byId("work").scrollIntoView({block:"start"});}
   }
   byId("listenPrompt").onclick=()=>audio.play(currentLesson().prompt,byId("listenPrompt"),audioPath("prompt"));
@@ -576,7 +577,10 @@ window.course = {"settings":{"key":"intermediate","title":"상황별 실전 말�
   }
   byId("noteSearch").oninput=()=>{noteLimit=24;drawNotes();};byId("moreNotes").onclick=()=>{noteLimit+=24;drawNotes();};
   function notes(){setFragment("#notes");showView(true);}
-  function route(){const hash=location.hash;if(hash==="#notes"){pick(saved("last",0),false);notes();}else {const match=hash.match(/^#lesson-(\d+)$/);pick(match?Number(match[1])-1:saved("last",0),false);}}
+  function route(){const hash=location.hash;if(hash==="#notes"||(!hash&&saved("view","practice")==="notes")){pick(saved("last",0),false);notes();}else {const match=hash.match(/^#lesson-(\d+)$/);pick(match?Number(match[1])-1:saved("last",0),false);}}
+  const questionSpeed=byId("speed"), storedQuestionSpeed=saved("questionSpeed","1");
+  questionSpeed.value=["0.85","1","1.15"].includes(storedQuestionSpeed)?storedQuestionSpeed:"1";
+  questionSpeed.addEventListener("change",()=>save("questionSpeed",questionSpeed.value));
   byId("navNotes").onclick=notes;byId("navPractice").onclick=()=>pick(current,false);document.querySelector(".brand").onclick=e=>{e.preventDefault();pick(current,false);};window.addEventListener("hashchange",route);route();
 })();
 
