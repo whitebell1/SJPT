@@ -442,7 +442,10 @@
     .settings-options #card-settings{flex-basis:100%;flex-wrap:wrap}
     .settings-options #card-settings.hidden{display:none}
     @media(max-width:540px){.filter-row:has(.study-settings[open]){flex-wrap:wrap}.filter-row:has(.study-settings[open])>*{flex:0 0 100%}}
-</style>
+
+    .card-face .rating-bar{display:flex;flex:none;justify-content:center;gap:6px;margin:6px 0 0}
+    .card-face .rating-bar > .rate-btn{width:auto;height:auto;min-height:26px;padding:2px 10px;border-radius:999px;font-size:.75rem;line-height:1.4}
+  </style>
 </head>
 <body>
   <header>
@@ -536,10 +539,21 @@
               </div>
               <div class="face-center" id="front-content"></div>
               <div class="face-footer">카드를 클릭하거나 <kbd>Space</kbd>를 눌러 뒷면 확인</div>
+        <div class="rating-bar" role="group" aria-label="암기 상태">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>모름</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>헷갈림</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>암기</span>
+          </button>
+        </div>
             </div>
 
             <!-- BACK -->
-            <div class="card-face back">
+            <div class="card-face back" inert>
               <div class="face-header">
                 <div class="badge-group">
                   <span class="deck-badge" id="back-deck">1회 복습</span>
@@ -552,21 +566,21 @@
               </div>
               <div class="back-body" id="back-content"></div>
               <div class="face-footer">다시 클릭하면 앞면으로 돌아갑니다</div>
+        <div class="rating-bar" role="group" aria-label="암기 상태">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>모름</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>헷갈림</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>암기</span>
+          </button>
+        </div>
             </div>
           </div>
         </div>
 
-        <div class="rating-bar">
-          <button class="rate-btn unknown" data-status="unknown" onclick="rateCurrent('unknown')">
-            <span>모름</span>
-          </button>
-          <button class="rate-btn unsure" data-status="unsure" onclick="rateCurrent('unsure')">
-            <span>헷갈림</span>
-          </button>
-          <button class="rate-btn known" data-status="known" onclick="rateCurrent('known')">
-            <span>암기</span>
-          </button>
-        </div>
 
         <div class="nav-bar">
           <button class="btn" id="btn-prev">← 이전</button>
@@ -785,7 +799,7 @@
       const dInfo = deckMap[card.deck];
 
       document.getElementById("card-counter").textContent = `${state.currentIndex + 1} / ${deck.length}`;
-      document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+      updateCardFace();
 
       document.getElementById("front-deck").textContent = dInfo.badge;
       document.getElementById("back-deck").textContent = dInfo.badge;
@@ -841,6 +855,7 @@
 
       document.querySelectorAll(".rate-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.status === st);
+        btn.setAttribute("aria-pressed", String(btn.dataset.status === st));
       });
     }
 
@@ -942,9 +957,16 @@
       renderFlashcard();
     }
 
+    function updateCardFace() {
+      const card = document.getElementById("flashcard");
+      card.classList.toggle("flipped", state.flipped);
+      card.querySelector(".front").inert = state.flipped;
+      card.querySelector(".back").inert = !state.flipped;
+    }
+
     function flipCard() {
       state.flipped = !state.flipped;
-      document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+      updateCardFace();
     }
 
     // Quiz Mode
