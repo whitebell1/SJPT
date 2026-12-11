@@ -86,7 +86,6 @@
 
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -453,15 +452,6 @@
         </div>
       </div>
 
-      <div class="header-actions">
-        <select id="tts-rate" class="select-control" title="음성 재생 속도">
-          <option value="0.75">0.75×</option>
-          <option value="0.95" selected>0.95×</option>
-          <option value="1.2">1.2×</option>
-        </select>
-        <button id="btn-print" class="btn btn-sm">인쇄</button>
-        <button id="btn-reset-progress" aria-label="진도 초기화" title="진도 초기화" class="btn btn-sm">초기화</button>
-      </div>
     </div>
   </header>
 
@@ -776,7 +766,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ja-JP";
-      utter.rate = parseFloat(document.getElementById("tts-rate").value || "0.95");
+      utter.rate = 0.95;
       const voices = window.speechSynthesis.getVoices();
       const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
       if (jpVoice) utter.voice = jpVoice;
@@ -1281,18 +1271,7 @@
 
     document.getElementById("btn-quiz-restart").addEventListener("click", buildQuiz);
 
-    document.getElementById("btn-print").addEventListener("click", () => {
-      switchMode("list");
-      setTimeout(() => window.print(), 100);
-    });
 
-    document.getElementById("btn-reset-progress").addEventListener("click", () => {
-      if (!confirm("저장된 모든 암기 상태 기록을 초기화할까요?")) return;
-      state.progress = {};
-      saveProgress();
-      updateStats();
-      renderCurrentMode();
-    });
 
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
