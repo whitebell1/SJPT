@@ -432,7 +432,9 @@
       table { min-width: 680px; }
     }
   .study-filter{display:block;width:min(100%,360px);min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);font:inherit}.study-filter.hidden{display:none}
-  .toc-link{margin-left:auto;flex:none;white-space:nowrap;text-decoration:none}</style>
+  .toc-link{margin-left:auto;flex:none;white-space:nowrap;text-decoration:none}
+  header .header-inner{flex-wrap:nowrap;gap:8px;padding-bottom:7px}header .brand{min-width:0}header .mode-tabs{display:flex;max-width:1120px;margin:0 auto;padding:0 20px 9px;background:transparent;border-radius:0;flex-wrap:nowrap}header .mode-tab.active{background:var(--teal);color:#fff;box-shadow:none}
+  </style>
 </head>
 <body>
   <header>
@@ -448,6 +450,11 @@
 
       <a class="btn btn-sm toc-link" href="./index.html" aria-label="SJPT 학습 목차로 돌아가기">⌂ 목차</a>
     </div>
+    <nav class="mode-tabs" aria-label="학습 모드">
+      <button type="button" class="mode-tab active" data-mode="flashcard" aria-pressed="true">카드</button>
+      <button type="button" class="mode-tab" data-mode="quiz" aria-pressed="false">퀴즈</button>
+      <button type="button" class="mode-tab" data-mode="list" aria-pressed="false">단어장</button>
+    </nav>
   </header>
 
   <main>
@@ -468,11 +475,6 @@
     <!-- Toolbar -->
     <section class="toolbar">
       <div class="top-bar-row">
-        <div class="mode-tabs">
-          <button class="mode-tab active" data-mode="flashcard">🃏 카드</button>
-          <button class="mode-tab" data-mode="quiz">📝 퀴즈</button>
-          <button class="mode-tab" data-mode="list">📚 단어장</button>
-        </div>
 
         <select id="status-filter" class="select-control" title="암기 상태 필터">
           <option value="all">전체</option>
@@ -1123,7 +1125,9 @@
     function switchMode(mode) {
       state.mode = mode;
       document.querySelectorAll(".mode-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       document.getElementById("view-flashcard").classList.toggle("hidden", mode !== "flashcard");
       document.getElementById("view-quiz").classList.toggle("hidden", mode !== "quiz");
