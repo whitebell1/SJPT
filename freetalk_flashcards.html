@@ -471,10 +471,10 @@
     <section class="stats-strip">
       <div class="stats-top">
         <div class="stats-pills">
-          <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 진도 (267단어)</span>
-          <span class="stat-pill known">완벽 암기 <span id="stat-known">0</span></span>
+          <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (267단어)</span>
+          <span class="stat-pill known">암기 <span id="stat-known">0</span></span>
           <span class="stat-pill unsure">헷갈림 <span id="stat-unsure">0</span></span>
-          <span class="stat-pill unknown">아직 모름 <span id="stat-unknown">0</span></span>
+          <span class="stat-pill unknown">모름 <span id="stat-unknown">0</span></span>
           <span class="stat-pill unseen">미학습 <span id="stat-unseen">267</span></span>
         </div>
         <div style="font-size: 0.84rem; font-weight: 700; color: var(--emerald);" id="stat-percent">암기율 0%</div>
@@ -808,7 +808,7 @@
         else unseen++;
       });
       const total = scopeItems.length || 1;
-      const scopeName = state.deck === "all" ? "전체 진도" : `${deckMap[state.deck].short} 진도`;
+      const scopeName = state.deck === "all" ? "전체" : `${deckMap[state.deck].short} 진도`;
       document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length}단어)`;
       document.getElementById("stat-known").textContent = known;
       document.getElementById("stat-unsure").textContent = unsure;
