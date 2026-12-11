@@ -456,12 +456,12 @@
 
       <div class="header-actions">
         <select id="tts-rate" class="select-control" title="음성 재생 속도">
-          <option value="0.75">음성 0.75x (천천히)</option>
-          <option value="0.95" selected>음성 1.0x (보통)</option>
-          <option value="1.2">음성 1.2x (빠르게)</option>
+          <option value="0.75">0.75×</option>
+          <option value="0.95" selected>0.95×</option>
+          <option value="1.2">1.2×</option>
         </select>
-        <button id="btn-print" class="btn btn-sm">인쇄하기</button>
-        <button id="btn-reset-progress" class="btn btn-sm">진도 초기화</button>
+        <button id="btn-print" class="btn btn-sm">인쇄</button>
+        <button id="btn-reset-progress" aria-label="진도 초기화" title="진도 초기화" class="btn btn-sm">초기화</button>
       </div>
     </div>
   </header>
@@ -492,15 +492,15 @@
         <div class="mode-tabs">
           <button class="mode-tab active" data-mode="flashcard">🃏 카드</button>
           <button class="mode-tab" data-mode="quiz">📝 퀴즈</button>
-          <button class="mode-tab" data-mode="list">📚 단어&amp;표현 체크</button>
+          <button class="mode-tab" data-mode="list">📚 단어장</button>
         </div>
 
         <select id="status-filter" class="select-control" title="암기 상태 필터">
-          <option value="all">모든 상태 보기</option>
-          <option value="review">복습 필요 (모름 + 헷갈림 + 미학습)</option>
-          <option value="unknown">아직 모름만</option>
-          <option value="unsure">헷갈림만</option>
-          <option value="known">완벽 암기만</option>
+          <option value="all">전체</option>
+          <option value="review">복습</option>
+          <option value="unknown">모름</option>
+          <option value="unsure">헷갈림</option>
+          <option value="known">암기</option>
         </select>
       </div>
 
@@ -516,8 +516,8 @@
       <div class="card-controls-top">
         <div class="card-counter" id="card-counter">1 / 267</div>
         <div class="toggle-group">
-          <button id="btn-direction" class="btn btn-sm">방향: 일본어 → 뜻</button>
-          <button id="btn-reading-toggle" class="btn btn-sm">앞면 읽기: ON</button>
+          <button id="btn-direction" class="btn btn-sm">일본어 → 뜻</button>
+          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
           <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
           <button id="btn-order-reset" class="btn btn-sm">번호순</button>
         </div>
@@ -526,7 +526,7 @@
       <div id="flashcard-empty" class="empty-state hidden">
         <p style="font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px;">선택한 조건에 해당하는 단어가 없습니다.</p>
         <p style="font-size: 0.86rem; margin-bottom: 14px;">상태 필터를 "모든 상태 보기"로 변경해 보세요.</p>
-        <button class="btn btn-primary btn-sm" onclick="resetFilters()">필터 초기화</button>
+        <button class="btn btn-primary btn-sm" onclick="resetFilters()" aria-label="필터 초기화" title="필터 초기화">초기화</button>
       </div>
 
       <div id="flashcard-container">
@@ -568,23 +568,23 @@
 
         <div class="rating-bar">
           <button class="rate-btn unknown" data-status="unknown" onclick="rateCurrent('unknown')">
-            <span>😅 아직 모름</span>
-            <span class="kbd">키보드 1</span>
+            <span>😅 모름</span>
+            <span class="kbd">1</span>
           </button>
           <button class="rate-btn unsure" data-status="unsure" onclick="rateCurrent('unsure')">
             <span>🤔 헷갈림</span>
-            <span class="kbd">키보드 2</span>
+            <span class="kbd">2</span>
           </button>
           <button class="rate-btn known" data-status="known" onclick="rateCurrent('known')">
-            <span>✅ 완벽 암기</span>
-            <span class="kbd">키보드 3</span>
+            <span>✅ 암기</span>
+            <span class="kbd">3</span>
           </button>
         </div>
 
         <div class="nav-bar">
-          <button class="btn" id="btn-prev">← 이전 카드</button>
-          <button class="btn btn-primary" id="btn-flip">카드 뒤집기 (Space)</button>
-          <button class="btn" id="btn-next">다음 카드 →</button>
+          <button class="btn" id="btn-prev">← 이전</button>
+          <button class="btn btn-primary" id="btn-flip" title="카드 뒤집기 (Space)">뒤집기</button>
+          <button class="btn" id="btn-next">다음 →</button>
         </div>
 
         <div class="shortcut-hint">
@@ -603,10 +603,10 @@
               <option value="10">10문제</option>
               <option value="20" selected>20문제</option>
               <option value="40">40문제</option>
-              <option value="all">전체 출제</option>
+              <option value="all">전체</option>
             </select>
-            <button id="btn-quiz-dir" class="btn btn-sm">출제: 일본어 → 뜻</button>
-            <button id="btn-quiz-restart" class="btn btn-sm">새 퀴즈</button>
+            <button id="btn-quiz-dir" class="btn btn-sm">일본어 → 뜻</button>
+            <button id="btn-quiz-restart" class="btn btn-sm">새로</button>
           </div>
           <span id="quiz-score" style="color: var(--emerald);">정답 0 · 연속 0</span>
         </div>
@@ -763,7 +763,7 @@
         }
       }
       container.classList.remove("hidden");
-      let html = `<button class="pill-btn ${state.catId === "all" ? "active" : ""}" data-cat="all">전체 주제 (${items.length})</button>`;
+      let html = `<button class="pill-btn ${state.catId === "all" ? "active" : ""}" data-cat="all">전체 (${items.length})</button>`;
       for (const c of cats) {
         html += `<button class="pill-btn ${state.catId === c.id ? "active" : ""}" data-cat="${c.id}">${escapeHtml(c.name)} (${c.count})</button>`;
       }
@@ -864,7 +864,7 @@
           <div class="word-main jp">${escapeHtml(card.word)}</div>
           ${card.subWord ? `<div class="word-sub jp">${escapeHtml(card.subWord)}</div>` : ""}
           ${state.showFrontReading ? `<div class="word-reading jp">${escapeHtml(card.reading)}</div>` : ""}
-          <button class="tts-btn" onclick="speakCurrentWord(event)">🔊 발음 듣기</button>
+          <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
         `;
       } else {
         frontContent.innerHTML = `
@@ -881,13 +881,13 @@
             <span class="back-reading jp">${escapeHtml(card.reading)}</span>
             ${card.subWord ? `<div class="word-sub jp" style="display:inline-block; margin-left:6px;">${escapeHtml(card.subWord)}</div>` : ""}
           </div>
-          <button class="tts-btn" onclick="speakCurrentWord(event)">🔊 단어</button>
+          <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
         </div>
         <div class="back-meaning">${escapeHtml(card.meaning)}</div>
         <div class="example-box">
           <div class="example-header">
             <span class="example-label">예문 · 해석</span>
-            <button class="tts-btn" onclick="speakCurrentExample(event)">🔊 예문 듣기</button>
+            <button class="tts-btn" onclick="speakCurrentExample(event)" aria-label="예문 듣기" title="예문 듣기">🔊 듣기</button>
           </div>
           <div class="example-jp jp">${escapeHtml(card.exampleJp)}</div>
           <div class="example-kr">${escapeHtml(card.exampleKr)}</div>
@@ -1035,7 +1035,7 @@
           <div style="font-size: 2rem; margin-bottom: 8px;">🎉</div>
           <div style="font-size: 1.3rem; font-weight: 700; color: var(--navy);">총 ${qState.questions.length}문제 중 ${qState.score}문제 정답 (${pct}%)</div>
         `;
-        optEl.innerHTML = `<button class="btn btn-primary" style="justify-self: center;" onclick="buildQuiz()">다시 풀기</button>`;
+        optEl.innerHTML = `<button class="btn btn-primary" style="justify-self: center;" onclick="buildQuiz()">다시</button>`;
         fbEl.classList.add("hidden");
         return;
       }
@@ -1051,7 +1051,7 @@
           <div style="font-size: 0.78rem; color: var(--indigo); font-weight: 700; margin-bottom: 8px;">${escapeHtml(dInfo.short)} · ${escapeHtml(item.catName)}</div>
           <div class="word-main jp">${escapeHtml(item.word)}</div>
           <div class="word-reading jp" style="margin: 6px 0 10px;">${escapeHtml(item.reading)}</div>
-          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)">🔊 발음 듣기</button>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
         `;
       } else {
         promptEl.innerHTML = `
@@ -1107,7 +1107,7 @@
           <strong style="color:${isCorrect ? "var(--emerald)" : "var(--rose)"};">
             ${isCorrect ? "✅ 정답입니다!" : `❌ 오답입니다. 정답: ${escapeHtml(item.word)} (${escapeHtml(item.meaning)})`}
           </strong>
-          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.exampleJp)}', event)">🔊 예문 듣기</button>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.exampleJp)}', event)" aria-label="예문 듣기" title="예문 듣기">🔊 듣기</button>
         </div>
         <div style="position:relative; margin-bottom:10px; padding-right:34px;">
           <div class="jp" style="font-size:0.95rem; font-weight:600; color:var(--navy);">${escapeHtml(item.exampleJp)}</div>
@@ -1117,7 +1117,7 @@
           </button>
         </div>
         ${item.tip ? `<div class="tip-box" style="margin-bottom:10px;"><strong>표현 체크:</strong> ${escapeHtml(item.tip)}</div>` : ""}
-        <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">다음 문제 →</button>
+        <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">다음 →</button>
       `;
     }
 
@@ -1159,7 +1159,7 @@
               <td>
                 <div class="jp" style="font-weight:700; color:var(--navy); font-size:0.96rem;">${escapeHtml(item.word)}</div>
                 ${item.subWord ? `<div class="jp" style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.subWord)}</div>` : ""}
-                <button class="tts-btn" style="margin-top:4px; padding:3px 8px; font-size:0.72rem;" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)">🔊 발음</button>
+                <button class="tts-btn" style="margin-top:4px; padding:3px 8px; font-size:0.72rem;" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
               </td>
               <td class="jp" style="color:var(--teal); font-weight:600;">${escapeHtml(item.reading)}</td>
               <td style="font-weight:600;">${escapeHtml(item.meaning)}</td>
@@ -1246,7 +1246,7 @@
     document.getElementById("btn-direction").addEventListener("click", () => {
       state.direction = state.direction === "jp2kr" ? "kr2jp" : "jp2kr";
       document.getElementById("btn-direction").textContent =
-        state.direction === "jp2kr" ? "방향: 일본어 → 뜻" : "방향: 뜻 → 일본어";
+        state.direction === "jp2kr" ? "일본어 → 뜻" : "뜻 → 일본어";
       state.flipped = false;
       renderFlashcard();
     });
@@ -1254,7 +1254,7 @@
     document.getElementById("btn-reading-toggle").addEventListener("click", () => {
       state.showFrontReading = !state.showFrontReading;
       document.getElementById("btn-reading-toggle").textContent =
-        `앞면 읽기: ${state.showFrontReading ? "ON" : "OFF"}`;
+        `읽기 ${state.showFrontReading ? "ON" : "OFF"}`;
       renderFlashcard();
     });
 
@@ -1289,7 +1289,7 @@
     document.getElementById("btn-quiz-dir").addEventListener("click", () => {
       state.quiz.dir = state.quiz.dir === "jp2kr" ? "kr2jp" : "jp2kr";
       document.getElementById("btn-quiz-dir").textContent =
-        state.quiz.dir === "jp2kr" ? "출제: 일본어 → 뜻" : "출제: 뜻 → 일본어";
+        state.quiz.dir === "jp2kr" ? "일본어 → 뜻" : "뜻 → 일본어";
       buildQuiz();
     });
 
