@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SJPT 6부 필승문형</title>
+  <style>
+    :root {
+      --bg: #E3DED6;
+      --surface: #F1ECE3;
+      --surface-alt: #EAE3D8;
+      --border: #C6BAAC;
+      --text: #302C28;
+      --text-muted: #5D544B;
+      --navy: #302C28;
+      --teal: #33665b;
+      --teal-soft: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .jp {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--teal-soft); color: #0f766e;
+    }
+
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.84rem;
+      font-weight: 600; cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-primary:hover { background: #334155; border-color: #334155; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    main {
+      max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px; flex: 1;
+    }
+
+    .stats-strip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    }
+
+    .stats-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+
+    .stats-pills {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    .stat-pill {
+      padding: 4px 10px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .stat-pill.unknown, .rate-btn.unknown { background: var(--rose-soft); color: var(--rose); }
+    .stat-pill.unsure, .rate-btn.unsure { background: var(--amber-soft); color: var(--amber); }
+    .stat-pill.known, .rate-btn.known { background: var(--emerald-soft); color: var(--emerald); }
+    .stat-pill.unseen { background: var(--surface-alt); color: var(--text-muted); }
+
+
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+    .top-bar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: inline-flex; background: #e2e8f0; padding: 4px;
+      border-radius: 12px; gap: 4px; flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      border: none; background: transparent; padding: 8px 16px; border-radius: 9px;
+      font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    }
+
+    .mode-tab.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow-sm); }
+
+    .deck-pills, .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .deck-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--navy);
+      padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .deck-btn:hover { border-color: var(--teal); }
+    .deck-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .pill-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .select-control {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.82rem; font-weight: 600;
+      color: var(--text); font-family: inherit; cursor: pointer;
+    }
+
+    /* Flashcard Stage */
+    .flashcard-stage { max-width: 740px; margin: 0 auto; }
+
+    .card-controls-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+
+    .card-counter { font-size: 0.92rem; font-weight: 700; color: var(--navy); }
+
+    .toggle-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .card-scene { perspective: 1200px; margin-bottom: 16px; }
+
+    .flashcard {
+      position: relative; width: 100%; min-height: 370px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow-lg); padding: 24px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+      overflow-y: auto;
+    }
+
+    .face-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .badge-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .deck-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--teal-soft); color: #0f766e;
+    }
+
+    .cat-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--indigo-soft); color: var(--indigo);
+    }
+
+    .card-num-badge {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #cbd5e1; }
+    .status-dot.unknown { background: var(--rose); }
+    .status-dot.unsure { background: #f59e0b; }
+    .status-dot.known { background: var(--emerald); }
+
+    .face-center {
+      text-align: center; padding: 20px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; flex: 1;
+    }
+
+    .word-main {
+      font-size: clamp(1.8rem, 4.2vw, 2.65rem); font-weight: 700;
+      color: var(--navy); line-height: 1.3; word-break: keep-all;
+    }
+
+    .word-sub {
+      font-size: 0.84rem; color: var(--text-muted);
+      background: var(--surface-alt); padding: 3px 10px; border-radius: 6px;
+    }
+
+    .word-reading { font-size: 1.12rem; font-weight: 600; color: var(--teal); }
+
+    .word-meaning-front {
+      font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 700;
+      color: var(--navy); line-height: 1.45; max-width: 560px;
+    }
+
+    .tts-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: var(--surface-alt); color: var(--navy); font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .tts-btn:hover { background: var(--teal-soft); border-color: var(--teal); color: #0f766e; }
+
+    .face-footer { text-align: center; font-size: 0.76rem; color: var(--text-muted); }
+
+    .back-body { display: flex; flex-direction: column; gap: 14px; margin: 12px 0; }
+
+    .back-word-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+
+    .back-word-title { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+    .back-reading { display: block; margin-top: 4px; font-size: 0.98rem; font-weight: 600; line-height: 1.65; color: var(--teal); overflow-wrap: anywhere; }
+
+    .back-meaning {
+      font-size: 1.14rem; font-weight: 700; color: #0f172a;
+      background: var(--surface-alt); padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--teal);
+    }
+
+    .example-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      position: relative;
+    }
+
+    .example-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .example-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .example-jp { font-size: 1.02rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .example-kr { font-size: 0.88rem; color: #475569; padding-right: 34px; }
+
+    .copy-icon-btn {
+      position: absolute; right: 10px; bottom: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; border-radius: 7px;
+      border: 1px solid #cbd5e1; background: var(--surface); color: var(--text-muted);
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+    .copy-icon-btn:hover {
+      background: var(--teal-soft); border-color: var(--teal); color: #0f766e;
+    }
+    .copy-icon-btn.copied {
+      background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald);
+    }
+    .copy-icon-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .tip-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      padding: 10px 12px; font-size: 0.82rem; color: #92400e;
+    }
+    .tip-box strong { color: #78350f; }
+
+    .rating-bar,.nav-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .rating-bar{margin-bottom:12px}
+
+    .rate-btn {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 12px;
+      padding: 12px 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .rate-btn .kbd { font-size: 0.7rem; font-weight: 600; opacity: 0.7; }
+
+    .rate-btn:hover { background: var(--surface-alt); }
+    .rate-btn.active { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+    .rating-bar > button,.nav-bar > button { width:100%; min-width:0; height:44px; padding:0 4px; justify-content:center; align-items:center; }
+
+    .shortcut-hint { text-align: center; margin-top: 14px; font-size: 0.76rem; color: var(--text-muted); }
+
+    kbd {
+      display: inline-block; padding: 1px 6px; font-size: 0.72rem; font-family: inherit; font-weight: 700;
+      background: var(--surface); border: 1px solid #cbd5e1; border-radius: 5px;
+      box-shadow: 0 1px 0 #cbd5e1; color: var(--navy);
+    }
+
+    /* Quiz Mode */
+    .quiz-card {
+      max-width: 700px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-md);
+    }
+
+    .quiz-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .quiz-prompt {
+      text-align: center; padding: 18px 10px 22px;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+
+    .quiz-options { display: grid; gap: 10px; }
+
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.96rem; font-weight: 600; color: var(--text); cursor: pointer;
+      transition: all 0.15s ease; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-family: inherit;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+    .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #065f46; }
+    .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #9f1239; }
+
+    .quiz-feedback {
+      margin-top: 18px; padding: 14px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+
+    /* List & Notes */
+    .search-bar {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.9rem; margin-bottom: 16px; font-family: inherit;
+    }
+    .search-bar:focus { outline: 2px solid var(--teal); border-color: transparent; }
+
+    .vocab-table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 11px 14px; font-size: 0.8rem; font-weight: 700; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.88rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-alt); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .note-card h3 { font-size: 0.95rem; color: var(--navy); margin-bottom: 10px; }
+    .note-item { font-size: 0.84rem; color: #334155; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .note-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px; background: var(--surface);
+      border: 1px dashed #cbd5e1; border-radius: 18px; color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .stats-strip, .toolbar, .card-controls-top, .rating-bar, .nav-bar, .shortcut-hint, #view-flashcard, #view-quiz {
+        display: none !important;
+      }
+      body { background: #fff; }
+      #view-list { display: block !important; }
+      .search-bar, .tts-btn, .copy-icon-btn { display: none !important; }
+      .vocab-table-wrap { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+
+    @media (max-width: 640px) {
+      .card-face { padding: 18px; }
+      .flashcard { min-height: 340px; }
+      .rating-bar,.nav-bar { gap: 6px; }
+      .rate-btn { padding: 10px 4px; font-size: 0.78rem; }
+      .vocab-table-wrap { overflow-x: auto; }
+      table { min-width: 680px; }
+    }
+  .study-filter{display:block;width:min(100%,360px);min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}.study-filter.hidden{display:none}
+  .toc-link{margin-left:auto;flex:none;white-space:nowrap;text-decoration:none}
+  header .header-inner{flex-wrap:nowrap;gap:8px;padding-bottom:7px}header .brand{min-width:0}header .mode-tabs{display:flex;max-width:1120px;margin:0 auto;padding:0 20px 9px;background:transparent;border-radius:0;flex-wrap:nowrap}header .mode-tab.active{background:var(--teal);color:#fff;box-shadow:none}
+
+    .stats-strip summary,.study-settings summary{cursor:pointer;font-weight:700}
+    .stats-strip[open] summary{margin-bottom:8px}
+    .filter-row .study-filter{margin:0}
+    .study-settings{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41}
+    .study-settings summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--navy);font-size:22px;box-shadow:var(--shadow-sm)}
+    .study-settings summary::-webkit-details-marker{display:none}
+    .study-settings[open] summary{background:var(--navy);color:#fff}
+    .settings-options{position:absolute;right:0;bottom:calc(100% + 8px);width:min(310px,calc(100vw - 32px));max-height:65vh;overflow:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg)}
+    .settings-options #card-settings{flex-basis:100%;flex-wrap:wrap}
+    .settings-options #card-settings.hidden{display:none}
+    @media print{.study-settings{display:none}}
+
+    .card-face .rating-bar{display:flex;flex:none;justify-content:center;gap:6px;margin:6px 0 0}
+    .card-face .rating-bar > .rate-btn{width:auto;height:auto;min-height:26px;padding:2px 10px;border-radius:999px;font-size:.75rem;line-height:1.4}
+  .word-main.long-answer,.back-word-title.long-answer{font-size:clamp(1rem,3.5vw,1.2rem);line-height:1.65;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge jp">六</div>
+        <div>
+          <div class="brand-title">
+            SJPT 6부 필승문형
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn-sm toc-link" href="https://whitebell1.github.io/SJPT/index.html" aria-label="SJPT 학습 목차로 돌아가기">⌂ 목차</a>
+    </div>
+    <nav class="mode-tabs" aria-label="학습 모드">
+      <button type="button" class="mode-tab active" data-mode="flashcard" aria-pressed="true">카드</button>
+      <button type="button" class="mode-tab" data-mode="quiz" aria-pressed="false">퀴즈</button>
+      <button type="button" class="mode-tab" data-mode="list" aria-pressed="false">단어장</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Progress Summary Bar -->
+    <details class="stats-strip">
+      <summary id="stats-compact">암기 0 / 53 ( 0% )</summary>
+      <div class="stats-top">
+        <div class="stats-pills">
+          <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (53)</span>
+          <span class="stat-pill known">암기 <span id="stat-known">0</span></span>
+          <span class="stat-pill unsure">헷갈림 <span id="stat-unsure">0</span></span>
+          <span class="stat-pill unknown">모름 <span id="stat-unknown">0</span></span>
+          <span class="stat-pill unseen">미학습 <span id="stat-unseen">53</span></span>
+        </div>
+        <div style="font-size: 0.84rem; font-weight: 700; color: var(--emerald);" id="stat-percent">암기율 0%</div>
+      </div>
+    </details>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="filter-row">
+      <select class="study-filter" id="deck-filters" aria-label="학습 분류"></select>
+      </div>
+    </section>
+
+    <!-- VIEW 1: FLASHCARD -->
+    <section id="view-flashcard" class="flashcard-stage">
+      <div class="card-controls-top">
+        <div class="card-counter" id="card-counter">1 / 53</div>
+      </div>
+
+      <div id="flashcard-empty" class="empty-state hidden">
+        <p style="font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px;">선택한 조건에 해당하는 단어가 없습니다.</p>
+        <p style="font-size: 0.86rem; margin-bottom: 14px;">상태 필터를 "모든 상태 보기"로 변경해 보세요.</p>
+        <button class="btn btn-primary btn-sm" onclick="resetFilters()" aria-label="필터 초기화" title="필터 초기화">초기화</button>
+      </div>
+
+      <div id="flashcard-container">
+        <div class="card-scene">
+          <div class="flashcard" id="flashcard">
+            <!-- FRONT -->
+            <div class="card-face front">
+              <div class="face-header">
+                <div class="badge-group">
+                  <span class="deck-badge" id="front-deck">1회 복습</span>
+                  <span class="cat-badge" id="front-cat">01 미용실 · 모발 상태</span>
+                </div>
+                <span class="card-num-badge">
+                  <span id="front-num">#01</span>
+                  <span class="status-dot" id="front-status-dot"></span>
+                </span>
+              </div>
+              <div class="face-center" id="front-content"></div>
+        <div class="rating-bar" role="group" aria-label="암기 상태">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>모름</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>헷갈림</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>암기</span>
+          </button>
+        </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face back" inert>
+              <div class="face-header">
+                <div class="badge-group">
+                  <span class="deck-badge" id="back-deck">1회 복습</span>
+                  <span class="cat-badge" id="back-cat">01 미용실 · 모발 상태</span>
+                </div>
+                <span class="card-num-badge">
+                  <span id="back-num">#01</span>
+                  <span class="status-dot" id="back-status-dot"></span>
+                </span>
+              </div>
+              <div class="back-body" id="back-content"></div>
+              <div class="face-footer">다시 클릭하면 앞면으로 돌아갑니다</div>
+        <div class="rating-bar" role="group" aria-label="암기 상태">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>모름</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>헷갈림</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>암기</span>
+          </button>
+        </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-bar">
+          <button class="btn" id="btn-prev">← 이전</button>
+          <button class="btn btn-primary" id="btn-flip" title="카드 뒤집기 (Space)">뒤집기</button>
+          <button class="btn" id="btn-next">다음 →</button>
+        </div>
+
+        <div class="shortcut-hint">
+          단축키: <kbd>Space</kbd> 뒤집기 · <kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 암기 체크 · <kbd>S</kbd> 단어 발음 · <kbd>E</kbd> 예문 발음
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="quiz-progress">문제 1 / 15</span>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <select id="quiz-count" class="select-control" title="문항 수">
+              <option value="10">10문제</option>
+              <option value="20" selected>20문제</option>
+              <option value="40">40문제</option>
+              <option value="all">전체</option>
+            </select>
+            <button id="btn-quiz-dir" class="btn btn-sm">일본어 → 뜻</button>
+            <button id="btn-quiz-restart" class="btn btn-sm">새로</button>
+          </div>
+          <span id="quiz-score" style="color: var(--emerald);">정답 0 · 연속 0</span>
+        </div>
+
+        <div id="quiz-body">
+          <div class="quiz-prompt" id="quiz-prompt"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: VOCAB LIST & NOTES -->
+    <section id="view-list" class="hidden">
+      <input type="text" id="list-search" class="search-bar" placeholder="한자, 발음(히라가나/가타카나), 한국어 뜻, 예문으로 검색 (총 53장)...">
+
+      <div class="vocab-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 96px;">회차 · 번호</th>
+              <th style="width: 175px;">일본어 표기</th>
+              <th style="width: 150px;">발음 (읽기)</th>
+              <th style="width: 185px;">뜻</th>
+              <th>예문 · 해석</th>
+              <th style="width: 92px;">상태</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 12px;">📌 수업 노트 핵심 정리 (표현 체크 &amp; 문형 비교)</h2>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+  </main>
+        <details class="study-settings">
+          <summary aria-label="학습 설정" title="학습 설정">⚙</summary>
+          <div class="settings-options">
+            <label for="status-filter">암기 상태</label>
+        <select id="status-filter" class="select-control" title="암기 상태 필터">
+          <option value="all">전체</option>
+          <option value="review">복습</option>
+          <option value="unknown">모름</option>
+          <option value="unsure">헷갈림</option>
+          <option value="known">암기</option>
+        </select>
+        <div class="toggle-group" id="card-settings">
+          <button id="btn-direction" class="btn btn-sm">뜻 → 일본어</button>
+          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
+          <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
+          <button id="btn-order-reset" class="btn btn-sm">번호순</button>
+        </div>
+          </div>
+        </details>
+
+
+  <script>
+    const DECKS = [{"id": "P6-0", "label": "사과·양해", "short": "사과·양해", "badge": "사과·양해"}, {"id": "P6-1", "label": "부탁·요청", "short": "부탁·요청", "badge": "부탁·요청"}, {"id": "P6-2", "label": "돌발 상황·문제 해결", "short": "돌발 상황·문제 해결", "badge": "돌발 상황·문제 해결"}, {"id": "P6-3", "label": "일정 변경·약속 조정", "short": "일정 변경·약속 조정", "badge": "일정 변경·약속 조정"}, {"id": "P6-4", "label": "실수·반성·재발 방지", "short": "실수·반성·재발 방지", "badge": "실수·반성·재발 방지"}, {"id": "P6-5", "label": "배려·위로·감사", "short": "배려·위로·감사", "badge": "배려·위로·감사"}, {"id": "P6-6", "label": "직장·비즈니스", "short": "직장·비즈니스", "badge": "직장·비즈니스"}, {"id": "P6-7", "label": "40초 답변 구성", "short": "40초 답변 구성", "badge": "40초 답변 구성"}, {"id": "P6-8", "label": "상황별 실전 연습", "short": "상황별 실전 연습", "badge": "상황별 실전 연습"}];
+    const VOCAB_DATA = [{"id": "P6-01", "deck": "P6-0", "num": "01", "catId": "P6-0", "catName": "사과·양해", "word": "ご迷惑をおかけする", "reading": "ごめいわくをおかけする", "ttsWord": "ご迷惑をおかけする", "meaning": "폐를 끼치다", "exampleJp": "ご迷惑をおかけして、申し訳ございません。", "exampleKr": "폐를 끼쳐 죄송합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-02", "deck": "P6-0", "num": "02", "catId": "P6-0", "catName": "사과·양해", "word": "お手数をおかけする", "reading": "おてすうをおかけする", "ttsWord": "お手数をおかけする", "meaning": "번거롭게 하다", "exampleJp": "お手数をおかけしますが、ご確認をお願いします。", "exampleKr": "번거로우시겠지만 확인 부탁드립니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-03", "deck": "P6-0", "num": "03", "catId": "P6-0", "catName": "사과·양해", "word": "ご心配をおかけする", "reading": "ごしんぱいをおかけする", "ttsWord": "ご心配をおかけする", "meaning": "걱정을 끼치다", "exampleJp": "ご心配をおかけして、すみませんでした。", "exampleKr": "걱정을 끼쳐 죄송했습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-04", "deck": "P6-0", "num": "04", "catId": "P6-0", "catName": "사과·양해", "word": "大目に見る", "reading": "おおめにみる", "ttsWord": "大目に見る", "meaning": "잘못을 너그럽게 봐주다", "exampleJp": "今回だけは大目に見てもらえると助かります。", "exampleKr": "이번만 너그럽게 봐주시면 감사하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-05", "deck": "P6-0", "num": "05", "catId": "P6-0", "catName": "사과·양해", "word": "ご理解いただく", "reading": "ごりかいいただく", "ttsWord": "ご理解いただく", "meaning": "이해해 주시다", "exampleJp": "事情をご理解いただけると幸いです。", "exampleKr": "사정을 이해해 주시면 감사하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-06", "deck": "P6-0", "num": "06", "catId": "P6-0", "catName": "사과·양해", "word": "申し訳ない", "reading": "もうしわけない", "ttsWord": "申し訳ない", "meaning": "죄송하다", "exampleJp": "急なお願いで、大変申し訳ございません。", "exampleKr": "갑작스러운 부탁을 드려 대단히 죄송합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-07", "deck": "P6-1", "num": "07", "catId": "P6-1", "catName": "부탁·요청", "word": "手を貸す", "reading": "てをかす", "ttsWord": "手を貸す", "meaning": "도와주다, 일손을 보태다", "exampleJp": "荷物を運ぶのに、少し手を貸していただけませんか。", "exampleKr": "짐을 옮기는 데 조금 도와주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-08", "deck": "P6-1", "num": "08", "catId": "P6-1", "catName": "부탁·요청", "word": "力を貸す", "reading": "ちからをかす", "ttsWord": "力を貸す", "meaning": "힘을 보태다, 협력하다", "exampleJp": "この企画に力を貸していただけませんか。", "exampleKr": "이 기획에 힘을 보태 주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-09", "deck": "P6-1", "num": "09", "catId": "P6-1", "catName": "부탁·요청", "word": "力になる", "reading": "ちからになる", "ttsWord": "力になる", "meaning": "도움이 되다", "exampleJp": "私でよければ、力になりますよ。", "exampleKr": "저라도 괜찮다면 도와드릴게요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-10", "deck": "P6-1", "num": "10", "catId": "P6-1", "catName": "부탁·요청", "word": "無理を言う", "reading": "むりをいう", "ttsWord": "無理を言う", "meaning": "무리한 부탁을 하다", "exampleJp": "無理を言ってすみませんが、今日中にお願いできますか。", "exampleKr": "무리한 부탁을 드려 죄송하지만 오늘 중으로 부탁드려도 될까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-11", "deck": "P6-1", "num": "11", "catId": "P6-1", "catName": "부탁·요청", "word": "相談に乗る", "reading": "そうだんにのる", "ttsWord": "相談に乗る", "meaning": "고민을 들어주고 조언하다", "exampleJp": "少し相談に乗っていただけませんか。", "exampleKr": "잠시 제 고민을 들어주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-12", "deck": "P6-1", "num": "12", "catId": "P6-1", "catName": "부탁·요청", "word": "融通を利かせる", "reading": "ゆうずうをきかせる", "ttsWord": "融通を利かせる", "meaning": "융통성을 발휘하다", "exampleJp": "少し融通を利かせてもらえないでしょうか。", "exampleKr": "조금 융통성 있게 처리해 주실 수 없을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-13", "deck": "P6-2", "num": "13", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "手を打つ", "reading": "てをうつ", "ttsWord": "手を打つ", "meaning": "대책을 마련하다", "exampleJp": "問題が大きくなる前に、早めに手を打ちましょう。", "exampleKr": "문제가 커지기 전에 미리 대책을 마련합시다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-14", "deck": "P6-2", "num": "14", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "手を尽くす", "reading": "てをつくす", "ttsWord": "手を尽くす", "meaning": "가능한 방법을 모두 동원하다", "exampleJp": "手を尽くしたのですが、まだ解決できていません。", "exampleKr": "가능한 방법을 모두 동원했지만 아직 해결하지 못했습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-15", "deck": "P6-2", "num": "15", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "手に負えない", "reading": "てにおえない", "ttsWord": "手に負えない", "meaning": "감당할 수 없다", "exampleJp": "私一人では手に負えないので、相談させてください。", "exampleKr": "저 혼자서는 감당하기 어려우니 상의하게 해 주세요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-16", "deck": "P6-2", "num": "16", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "頭を抱える", "reading": "あたまをかかえる", "ttsWord": "頭を抱える", "meaning": "골머리를 앓다", "exampleJp": "急な変更にどう対応すべきか、頭を抱えています。", "exampleKr": "갑작스러운 변경에 어떻게 대응해야 할지 골머리를 앓고 있습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-17", "deck": "P6-2", "num": "17", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "途方に暮れる", "reading": "とほうにくれる", "ttsWord": "途方に暮れる", "meaning": "어찌할 바를 모르다", "exampleJp": "財布をなくして、途方に暮れています。", "exampleKr": "지갑을 잃어버려 어찌할 바를 모르겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-18", "deck": "P6-2", "num": "18", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "最善を尽くす", "reading": "さいぜんをつくす", "ttsWord": "最善を尽くす", "meaning": "최선을 다하다", "exampleJp": "間に合うよう、最善を尽くします。", "exampleKr": "시간에 맞출 수 있도록 최선을 다하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-19", "deck": "P6-2", "num": "19", "catId": "P6-2", "catName": "돌발 상황·문제 해결", "word": "万が一", "reading": "まんがいち", "ttsWord": "万が一", "meaning": "만일, 혹시라도", "exampleJp": "万が一遅れる場合は、すぐに連絡します。", "exampleKr": "혹시라도 늦게 된다면 바로 연락하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-20", "deck": "P6-3", "num": "20", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "都合をつける", "reading": "つごうをつける", "ttsWord": "都合をつける", "meaning": "일정을 조정하여 시간을 내다", "exampleJp": "午後なら、何とか都合をつけられそうです。", "exampleKr": "오후라면 어떻게든 시간을 낼 수 있을 것 같습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-21", "deck": "P6-3", "num": "21", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "都合がつく", "reading": "つごうがつく", "ttsWord": "都合がつく", "meaning": "시간이 되다", "exampleJp": "ご都合がつく日時を教えていただけますか。", "exampleKr": "시간이 되시는 날짜와 시간을 알려 주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-22", "deck": "P6-3", "num": "22", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "時間を割く", "reading": "じかんをさく", "ttsWord": "時間を割く", "meaning": "시간을 할애하다", "exampleJp": "お忙しい中、時間を割いてくださり、ありがとうございます。", "exampleKr": "바쁘신 와중에 시간을 내 주셔서 감사합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-23", "deck": "P6-3", "num": "23", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "時間に余裕を持つ", "reading": "じかんによゆうをもつ", "ttsWord": "時間に余裕を持つ", "meaning": "시간적 여유를 두다", "exampleJp": "次回は時間に余裕を持って出発します。", "exampleKr": "다음에는 시간적 여유를 두고 출발하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-24", "deck": "P6-3", "num": "24", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "足を運ぶ", "reading": "あしをはこぶ", "ttsWord": "足を運ぶ", "meaning": "직접 방문하다, 찾아가다", "exampleJp": "明日なら、そちらへ足を運ぶこともできます。", "exampleKr": "내일이라면 그쪽으로 직접 찾아갈 수도 있습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-25", "deck": "P6-3", "num": "25", "catId": "P6-3", "catName": "일정 변경·약속 조정", "word": "めどが立つ（目処が立つ）", "reading": "めどがたつ", "ttsWord": "めどが立つ（目処が立つ）", "meaning": "예상 시점이나 해결 전망이 잡히다", "exampleJp": "到着のめどが立ち次第、ご連絡いたします。", "exampleKr": "도착 시점이 파악되는 대로 연락드리겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-26", "deck": "P6-4", "num": "26", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "うっかり（する）", "reading": "うっかり（する）", "ttsWord": "うっかり（する）", "meaning": "무심코, 깜빡하다", "exampleJp": "うっかり予約日を間違えてしまいました。", "exampleKr": "깜빡하고 예약 날짜를 착각했습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-27", "deck": "P6-4", "num": "27", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "気を抜く", "reading": "きをぬく", "ttsWord": "気を抜く", "meaning": "방심하다, 주의를 늦추다", "exampleJp": "最後まで気を抜かずに確認します。", "exampleKr": "끝까지 방심하지 않고 확인하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-28", "deck": "P6-4", "num": "28", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "気が緩む", "reading": "きがゆるむ", "ttsWord": "気が緩む", "meaning": "긴장이 풀리다, 해이해지다", "exampleJp": "慣れた仕事だったので、気が緩んでいました。", "exampleKr": "익숙한 일이어서 긴장이 풀려 있었습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-29", "deck": "P6-4", "num": "29", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "念を入れる", "reading": "ねんをいれる", "ttsWord": "念を入れる", "meaning": "세심하게 신경 쓰다, 공을 들이다", "exampleJp": "念を入れて、もう一度確認します。", "exampleKr": "신경 써서 다시 한번 확인하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-30", "deck": "P6-4", "num": "30", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "念を押す", "reading": "ねんをおす", "ttsWord": "念を押す", "meaning": "재차 확인하다, 다짐받다", "exampleJp": "締め切りについて担当者に念を押しておきます。", "exampleKr": "마감일에 관해 담당자에게 재차 확인해 두겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-31", "deck": "P6-4", "num": "31", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "肝に銘じる", "reading": "きもにめいじる", "ttsWord": "肝に銘じる", "meaning": "마음에 깊이 새기다, 명심하다", "exampleJp": "今回のことを肝に銘じます。", "exampleKr": "이번 일을 마음에 깊이 새기겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-32", "deck": "P6-4", "num": "32", "catId": "P6-4", "catName": "실수·반성·재발 방지", "word": "同じ過ちを繰り返す", "reading": "おなじあやまちをくりかえす", "ttsWord": "同じ過ちを繰り返す", "meaning": "같은 잘못을 반복하다", "exampleJp": "同じ過ちを繰り返さないように注意します。", "exampleKr": "같은 잘못을 반복하지 않도록 주의하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-33", "deck": "P6-5", "num": "33", "catId": "P6-5", "catName": "배려·위로·감사", "word": "気を遣う", "reading": "きをつかう", "ttsWord": "気を遣う", "meaning": "신경을 쓰다, 배려하다", "exampleJp": "私には気を遣わなくても大丈夫ですよ。", "exampleKr": "저한테는 신경 쓰지 않으셔도 괜찮아요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-34", "deck": "P6-5", "num": "34", "catId": "P6-5", "catName": "배려·위로·감사", "word": "気にかける", "reading": "きにかける", "ttsWord": "気にかける", "meaning": "마음을 쓰다, 걱정하다", "exampleJp": "いつも気にかけてくださり、ありがとうございます。", "exampleKr": "항상 신경 써 주셔서 감사합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-35", "deck": "P6-5", "num": "35", "catId": "P6-5", "catName": "배려·위로·감사", "word": "気を落とす", "reading": "きをおとす", "ttsWord": "気を落とす", "meaning": "낙담하다", "exampleJp": "あまり気を落とさないでください。", "exampleKr": "너무 낙담하지 마세요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-36", "deck": "P6-5", "num": "36", "catId": "P6-5", "catName": "배려·위로·감사", "word": "気を取り直す", "reading": "きをとりなおす", "ttsWord": "気を取り直す", "meaning": "기운을 차리다, 마음을 다잡다", "exampleJp": "気を取り直して、もう一度挑戦してみましょう。", "exampleKr": "마음을 다잡고 다시 한번 도전해 봅시다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-37", "deck": "P6-5", "num": "37", "catId": "P6-5", "catName": "배려·위로·감사", "word": "肩の荷が下りる", "reading": "かたのにがおりる", "ttsWord": "肩の荷が下りる", "meaning": "마음의 부담이 덜어지다", "exampleJp": "無事に終わって、肩の荷が下りました。", "exampleKr": "무사히 끝나서 마음의 부담이 덜어졌습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-38", "deck": "P6-5", "num": "38", "catId": "P6-5", "catName": "배려·위로·감사", "word": "胸をなで下ろす", "reading": "むねをなでおろす", "ttsWord": "胸をなで下ろす", "meaning": "안도하다, 안도의 한숨을 쉬다", "exampleJp": "無事だと聞いて、胸をなで下ろしました。", "exampleKr": "무사하다는 말을 듣고 안도했습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-39", "deck": "P6-5", "num": "39", "catId": "P6-5", "catName": "배려·위로·감사", "word": "お互い様", "reading": "おたがいさま", "ttsWord": "お互い様", "meaning": "서로 마찬가지다, 서로 돕는 사이다", "exampleJp": "困ったときはお互い様ですから、遠慮しないでください。", "exampleKr": "곤란할 때는 서로 돕는 사이니까 사양하지 마세요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-40", "deck": "P6-6", "num": "40", "catId": "P6-6", "catName": "직장·비즈니스", "word": "目を通す", "reading": "めをとおす", "ttsWord": "目を通す", "meaning": "훑어보다, 읽어 확인하다", "exampleJp": "お時間のあるときに、資料に目を通していただけますか。", "exampleKr": "시간이 되실 때 자료를 읽어 확인해 주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-41", "deck": "P6-6", "num": "41", "catId": "P6-6", "catName": "직장·비즈니스", "word": "耳を傾ける", "reading": "みみをかたむける", "ttsWord": "耳を傾ける", "meaning": "귀를 기울이다", "exampleJp": "お客様のご意見に耳を傾け、改善に努めます。", "exampleKr": "고객의 의견에 귀를 기울여 개선에 힘쓰겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-42", "deck": "P6-6", "num": "42", "catId": "P6-6", "catName": "직장·비즈니스", "word": "話を詰める", "reading": "はなしをつめる", "ttsWord": "話を詰める", "meaning": "세부 사항을 구체적으로 협의하다", "exampleJp": "日程について、もう少し話を詰めましょう。", "exampleKr": "일정에 관해 세부 사항을 조금 더 협의합시다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-43", "deck": "P6-6", "num": "43", "catId": "P6-6", "catName": "직장·비즈니스", "word": "足並みをそろえる", "reading": "あしなみをそろえる", "ttsWord": "足並みをそろえる", "meaning": "보조를 맞추다", "exampleJp": "関係者と足並みをそろえて進めます。", "exampleKr": "관계자들과 보조를 맞추어 진행하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-44", "deck": "P6-6", "num": "44", "catId": "P6-6", "catName": "직장·비즈니스", "word": "引き継ぎを行う", "reading": "ひきつぎをおこなう", "ttsWord": "引き継ぎを行う", "meaning": "인수인계를 하다", "exampleJp": "明日の朝までに引き継ぎを行います。", "exampleKr": "내일 아침까지 인수인계를 하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-45", "deck": "P6-6", "num": "45", "catId": "P6-6", "catName": "직장·비즈니스", "word": "責任を持つ", "reading": "せきにんをもつ", "ttsWord": "責任を持つ", "meaning": "책임을 지다", "exampleJp": "私が責任を持って対応いたします。", "exampleKr": "제가 책임지고 대응하겠습니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-46", "deck": "P6-7", "num": "46", "catId": "P6-7", "catName": "40초 답변 구성", "word": "お忙しいところ、すみません。", "reading": "おいそがしいところ、すみません。", "ttsWord": "お忙しいところ、すみません。", "meaning": "말 걸기", "exampleJp": "", "exampleKr": "바쁘신데 죄송합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-47", "deck": "P6-7", "num": "47", "catId": "P6-7", "catName": "40초 답변 구성", "word": "実は、～という事情がありまして…。", "reading": "じつは、～というじじょうがありまして…。", "ttsWord": "実は、～という事情がありまして…。", "meaning": "상황과 이유", "exampleJp": "", "exampleKr": "사실 ～라는 사정이 있어서요.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-48", "deck": "P6-7", "num": "48", "catId": "P6-7", "catName": "40초 답변 구성", "word": "ご迷惑をおかけして申し訳ありません。", "reading": "ごめいわくをおかけしてもうしわけありません。", "ttsWord": "ご迷惑をおかけして申し訳ありません。", "meaning": "사과·양해", "exampleJp": "", "exampleKr": "폐를 끼쳐 죄송합니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-49", "deck": "P6-7", "num": "49", "catId": "P6-7", "catName": "40초 답변 구성", "word": "可能でしたら、～していただけないでしょうか。", "reading": "かのうでしたら、～していただけないでしょうか。", "ttsWord": "可能でしたら、～していただけないでしょうか。", "meaning": "요청·해결책", "exampleJp": "", "exampleKr": "가능하시다면 ～해 주실 수 있을까요?", "subWord": null, "tip": null, "practice": false}, {"id": "P6-50", "deck": "P6-7", "num": "50", "catId": "P6-7", "catName": "40초 답변 구성", "word": "お手数をおかけしますが、よろしくお願いいたします。", "reading": "おてすうをおかけしますが、よろしくおねがいいたします。", "ttsWord": "お手数をおかけしますが、よろしくお願いいたします。", "meaning": "마무리", "exampleJp": "", "exampleKr": "번거로우시겠지만 잘 부탁드립니다.", "subWord": null, "tip": null, "practice": false}, {"id": "P6-51", "deck": "P6-8", "num": "51", "catId": "P6-8", "catName": "상황별 실전 연습", "word": "お世話になっております。キムです。実は、電車が遅れておりまして、約束の時間に間に合いそうにありません。ご迷惑をおかけして、大変申し訳ございません。到着のめどが立ち次第、改めてご連絡いたします。可能でしたら、打ち合わせの時間を少し遅らせていただけないでしょうか。", "reading": "おせわになっております。きむです。じつは、でんしゃがおくれておりまして、やくそくのじかんにまにあいそうにありません。ごめいわくをおかけして、たいへんもうしわけございません。とうちゃくのめどがたちしだい、あらためてごれんらくいたします。かのうでしたら、うちあわせのじかんをすこしおくらせていただけないでしょうか。", "ttsWord": "お世話になっております。キムです。実は、電車が遅れておりまして、約束の時間に間に合いそうにありません。ご迷惑をおかけして、大変申し訳ございません。到着のめどが立ち次第、改めてご連絡いたします。可能でしたら、打ち合わせの時間を少し遅らせていただけないでしょうか。", "meaning": "전철 지연으로 거래처 미팅에 늦는 상황 · 거래처 담당자에게 전화하여 사정을 설명하고 미팅 시간 변경을 요청하세요.", "exampleJp": "", "exampleKr": "안녕하세요. 김입니다. 사실 전철이 지연되어 약속 시간에 맞추기 어려울 것 같습니다. 폐를 끼쳐 대단히 죄송합니다. 도착 시점이 파악되는 대로 다시 연락드리겠습니다. 가능하시다면 미팅 시간을 조금 늦춰 주실 수 있을까요?", "subWord": null, "tip": "지각 사유 → 사과 → 다시 연락할 시점 → 구체적 요청", "practice": true}, {"id": "P6-52", "deck": "P6-8", "num": "52", "catId": "P6-8", "catName": "상황별 실전 연습", "word": "すみません。来週の金曜日に予約しているキムと申します。急な仕事が入ってしまい、当日伺うことが難しくなりました。予約を翌週の月曜日に変更していただけないでしょうか。無理を言って申し訳ありません。もし難しければ、空いている日を教えていただけますか。お手数をおかけしますが、よろしくお願いいたします。", "reading": "すみません。らいしゅうのきんようびによやくしているきむともうします。きゅうなしごとがはいってしまい、とうじつうかがうことがむずかしくなりました。よやくをよくしゅうのげつようびにへんこうしていただけないでしょうか。むりをいってもうしわけありません。もしむずかしければ、あいているひをおしえていただけますか。おてすうをおかけしますが、よろしくおねがいいたします。", "ttsWord": "すみません。来週の金曜日に予約しているキムと申します。急な仕事が入ってしまい、当日伺うことが難しくなりました。予約を翌週の月曜日に変更していただけないでしょうか。無理を言って申し訳ありません。もし難しければ、空いている日を教えていただけますか。お手数をおかけしますが、よろしくお願いいたします。", "meaning": "예약 날짜를 변경하고 싶은 상황 · 예약한 곳에 전화하여 날짜 변경을 요청하세요.", "exampleJp": "", "exampleKr": "실례합니다. 다음 주 금요일에 예약한 김이라고 합니다. 갑작스러운 일이 생겨 당일 방문하기 어려워졌습니다. 예약을 그다음 주 월요일로 변경해 주실 수 있을까요? 무리한 부탁을 드려 죄송합니다. 어렵다면 예약 가능한 날짜를 알려 주실 수 있을까요? 번거로우시겠지만 잘 부탁드립니다.", "subWord": null, "tip": "예약자 정보 → 변경 사유 → 희망 날짜 → 대안", "practice": true}, {"id": "P6-53", "deck": "P6-8", "num": "53", "catId": "P6-8", "catName": "상황별 실전 연습", "word": "申し訳ございません。私の確認不足で、先ほど提出した資料に誤りがありました。すぐに修正し、本日中に提出し直します。今後は同じ過ちを繰り返さないよう、提出前に必ず内容を確認いたします。今回のことを肝に銘じ、最後まで責任を持って対応いたします。", "reading": "もうしわけございません。わたしのかくにんぶそくで、さきほどていしゅつしたしりょうにあやまりがありました。すぐにしゅうせいし、ほんじつちゅうにていしゅつしなおします。こんごはおなじあやまちをくりかえさないよう、ていしゅつまえにかならずないようをかくにんいたします。こんかいのことをきもにめいじ、さいごまでせきにんをもってたいおういたします。", "ttsWord": "申し訳ございません。私の確認不足で、先ほど提出した資料に誤りがありました。すぐに修正し、本日中に提出し直します。今後は同じ過ちを繰り返さないよう、提出前に必ず内容を確認いたします。今回のことを肝に銘じ、最後まで責任を持って対応いたします。", "meaning": "업무 중 실수하여 상사에게 사과하는 상황 · 제출한 자료에 오류가 있음을 알리고 해결 방법을 제시하세요.", "exampleJp": "", "exampleKr": "죄송합니다. 제 확인 부족으로 조금 전에 제출한 자료에 오류가 있었습니다. 바로 수정하여 오늘 중으로 다시 제출하겠습니다. 앞으로는 같은 잘못을 반복하지 않도록 제출 전에 반드시 내용을 확인하겠습니다. 이번 일을 명심하고 끝까지 책임지고 대응하겠습니다.", "subWord": null, "tip": "실수 인정 → 수정 방법·기한 → 재발 방지 → 책임 있는 마무리", "practice": true}];
+    const EXPRESSION_NOTES = [{"deck": "P6-7", "title": "40초 답변 구성", "items": ["실전 연습 기준은 준비 30초, 답변 40초입니다. 상황에 맞춰 답변 단계를 골라 연습하세요."]}, {"deck": "P6-8", "title": "상황별 실전 연습", "items": ["상대에 맞는 존댓말로 사정을 설명하고, 구체적인 요청이나 해결책을 제시합니다. 관용구는 상황에 맞게 2~3개 활용합니다."]}];
+
+    const PRIORITY_IDS = [1, 2, 6, 10, 7, 13, 18, 20, 25, 45].map(id => "P6-" + String(id).padStart(2, "0"));
+
+    const STORAGE_KEY = "sjpt_p6_winning_patterns_progress_v1";
+
+    const deckMap = Object.fromEntries(DECKS.map(d => [d.id, d]));
+
+    const state = {
+      mode: "flashcard",
+      deck: "all",
+      statusFilter: "all",
+      direction: "kr2jp",
+      showFrontReading: true,
+      order: VOCAB_DATA.map(v => v.id),
+      currentIndex: 0,
+      flipped: false,
+      progress: loadProgress(),
+      quiz: {
+        dir: "jp2kr",
+        questions: [],
+        idx: 0,
+        score: 0,
+        streak: 0,
+        answered: false
+      }
+    };
+
+    function loadProgress() {
+      let data = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch {}
+      return data;
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch {}
+    }
+
+    function getDeckBaseItems() {
+      return VOCAB_DATA.filter(item => {
+        if (state.deck === "top" ? !PRIORITY_IDS.includes(item.id) : state.deck !== "all" && item.deck !== state.deck) return false;
+        return true;
+      });
+    }
+
+    function getFilteredDeck() {
+      const byId = new Map(VOCAB_DATA.map(item => [item.id, item]));
+      return state.order
+        .map(id => byId.get(id))
+        .filter(item => {
+          if (state.deck === "top" ? !PRIORITY_IDS.includes(item.id) : state.deck !== "all" && item.deck !== state.deck) return false;
+          const st = state.progress[item.id] || "unseen";
+          if (state.statusFilter === "review") return st !== "known";
+          if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+          return true;
+        });
+    }
+
+    function renderDeckFilters() {
+      const select = document.getElementById("deck-filters");
+      select.replaceChildren(new Option("전체 (" + VOCAB_DATA.length + ")", "all"));
+      select.add(new Option("최우선 암기 TOP 10", "top"));
+      for (const deck of DECKS) {
+        const count = VOCAB_DATA.filter(item => item.deck === deck.id).length;
+        select.add(new Option(deck.label + " (" + count + ")", deck.id));
+      }
+      select.value = state.deck;
+      select.onchange = () => {
+        state.deck = select.value;
+        state.currentIndex = 0;
+        state.flipped = false;
+        updateStats();
+        renderCurrentMode();
+      };
+    }
+
+
+    function speakJP(text, e) {
+      if (e) e.stopPropagation();
+      if (!("speechSynthesis" in window)) {
+        alert("이 브라우저는 음성 재생(TTS)을 지원하지 않습니다.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = 0.95;
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+      if (jpVoice) utter.voice = jpVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateStats() {
+      const scopeItems = getDeckBaseItems();
+      let known = 0, unsure = 0, unknown = 0, unseen = 0;
+      scopeItems.forEach(item => {
+        const st = state.progress[item.id];
+        if (st === "known") known++;
+        else if (st === "unsure") unsure++;
+        else if (st === "unknown") unknown++;
+        else unseen++;
+      });
+      const total = scopeItems.length || 1;
+      const scopeName = state.deck === "all" ? "전체" : state.deck === "top" ? "최우선 암기" : `${deckMap[state.deck].short} 진도`;
+      document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length})`;
+      const percent = Math.round((known / total) * 100);
+      document.getElementById("stats-compact").textContent = "암기 " + known + " / " + scopeItems.length + " ( " + percent + "% )";
+      document.getElementById("stat-known").textContent = known;
+      document.getElementById("stat-unsure").textContent = unsure;
+      document.getElementById("stat-unknown").textContent = unknown;
+      document.getElementById("stat-unseen").textContent = unseen;
+      document.getElementById("stat-percent").textContent = `암기율 ${percent}%`;
+
+    }
+
+    function renderFlashcard() {
+      const deck = getFilteredDeck();
+      const emptyEl = document.getElementById("flashcard-empty");
+      const contEl = document.getElementById("flashcard-container");
+
+      if (deck.length === 0) {
+        emptyEl.classList.remove("hidden");
+        contEl.classList.add("hidden");
+        document.getElementById("card-counter").textContent = "0 / 0";
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      contEl.classList.remove("hidden");
+
+      if (state.currentIndex >= deck.length) state.currentIndex = deck.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const card = deck[state.currentIndex];
+      const st = state.progress[card.id] || "unseen";
+      const dInfo = deckMap[card.deck];
+
+      document.getElementById("card-counter").textContent = `${state.currentIndex + 1} / ${deck.length}`;
+      updateCardFace();
+
+      document.getElementById("front-deck").textContent = dInfo.badge;
+      document.getElementById("back-deck").textContent = dInfo.badge;
+      document.getElementById("front-cat").textContent = card.catName;
+      document.getElementById("back-cat").textContent = card.catName;
+      document.getElementById("front-num").textContent = `#${card.num}`;
+      document.getElementById("back-num").textContent = `#${card.num}`;
+
+      ["front-status-dot", "back-status-dot"].forEach(id => {
+        const dot = document.getElementById(id);
+        dot.className = "status-dot" + (st !== "unseen" ? ` ${st}` : "");
+      });
+
+      const frontContent = document.getElementById("front-content");
+      if (state.direction === "jp2kr") {
+        frontContent.innerHTML = `
+          <div class="word-main jp ${card.practice ? "long-answer" : ""}">${escapeHtml(card.word)}</div>
+          ${card.subWord ? `<div class="word-sub jp">${escapeHtml(card.subWord)}</div>` : ""}
+          ${state.showFrontReading ? `<div class="word-reading jp">${escapeHtml(card.reading)}</div>` : ""}
+          <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
+        `;
+      } else {
+        frontContent.innerHTML = `
+          <div class="word-meaning-front">${escapeHtml(card.meaning)}</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted);">${card.practice ? "" : "이 뜻에 해당하는 일본어 표현은?"}</div>
+        `;
+      }
+
+      const backContent = document.getElementById("back-content");
+      backContent.innerHTML = `
+        <div class="back-word-row">
+          <div>
+            <span class="back-word-title jp ${card.practice ? "long-answer" : ""}">${escapeHtml(card.word)}</span>
+            <span class="back-reading jp">${escapeHtml(card.reading)}</span>
+            ${card.subWord ? `<div class="word-sub jp" style="display:inline-block; margin-left:6px;">${escapeHtml(card.subWord)}</div>` : ""}
+          </div>
+          <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
+        </div>
+        <div class="back-meaning">${escapeHtml(card.meaning)}</div>
+        <div class="example-box">
+          <div class="example-header">
+            <span class="example-label">${card.exampleJp ? "예문 · 해석" : "해석"}</span>
+            ${card.exampleJp ? '<button class="tts-btn" onclick="speakCurrentExample(event)" aria-label="예문 듣기">🔊 듣기</button>' : ""}
+          </div>
+          <div class="example-jp jp">${escapeHtml(card.exampleJp)}</div>
+          <div class="example-kr">${escapeHtml(card.exampleKr)}</div>
+          <button type="button" class="copy-icon-btn" title="예문 복사" aria-label="예문 복사" onclick="copyExampleById('${escapeAttr(card.id)}', this, event)">
+            ${COPY_ICON_SVG}
+          </button>
+        </div>
+        ${card.tip ? `<div class="tip-box"><strong>표현 체크:</strong> ${escapeHtml(card.tip)}</div>` : ""}
+      `;
+
+      document.querySelectorAll(".rate-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === st);
+        btn.setAttribute("aria-pressed", String(btn.dataset.status === st));
+      });
+    }
+
+    const COPY_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      }
+      return fallbackCopyText(text);
+    }
+
+    function fallbackCopyText(text) {
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    function copyExampleById(id, btn, e) {
+      if (e) e.stopPropagation();
+      const found = VOCAB_DATA.find(v => v.id === id);
+      if (!found) return;
+      copyTextToClipboard(found.exampleJp || found.word).then(() => {
+        if (!btn) return;
+        clearTimeout(btn._copyTimer);
+        btn.classList.add("copied");
+        btn.title = "복사됨!";
+        btn.innerHTML = CHECK_ICON_SVG;
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.title = "예문 복사";
+          btn.innerHTML = COPY_ICON_SVG;
+        }, 1500);
+      });
+    }
+
+    function speakCurrentWord(e) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      speakJP(deck[state.currentIndex].ttsWord, e);
+    }
+
+    function speakCurrentExample(e) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      speakJP(deck[state.currentIndex].exampleJp, e);
+    }
+
+    function rateCurrent(status) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      const card = deck[state.currentIndex];
+      state.progress[card.id] = status;
+      saveProgress();
+      updateStats();
+
+      const wasLast = state.currentIndex >= deck.length - 1;
+      if (state.statusFilter === "review" && status === "known") {
+        state.flipped = false;
+        renderFlashcard();
+      } else if (!wasLast) {
+        state.currentIndex++;
+        state.flipped = false;
+        renderFlashcard();
+      } else {
+        renderFlashcard();
+      }
+    }
+
+    function nextCard() {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      state.currentIndex = (state.currentIndex + 1) % deck.length;
+      state.flipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      state.currentIndex = (state.currentIndex - 1 + deck.length) % deck.length;
+      state.flipped = false;
+      renderFlashcard();
+    }
+
+    function updateCardFace() {
+      const card = document.getElementById("flashcard");
+      card.classList.toggle("flipped", state.flipped);
+      card.querySelector(".front").inert = state.flipped;
+      card.querySelector(".back").inert = !state.flipped;
+    }
+
+    function flipCard() {
+      state.flipped = !state.flipped;
+      updateCardFace();
+    }
+
+    // Quiz Mode
+    function buildQuiz() {
+      const pool = getFilteredDeck();
+      const source = pool.length > 0 ? pool : VOCAB_DATA;
+      const shuffled = [...source].sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById("quiz-count").value;
+      const limit = countVal === "all" ? shuffled.length : Math.min(Number(countVal), shuffled.length);
+      state.quiz.questions = shuffled.slice(0, limit);
+      state.quiz.idx = 0;
+      state.quiz.score = 0;
+      state.quiz.streak = 0;
+      state.quiz.answered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const qState = state.quiz;
+      const promptEl = document.getElementById("quiz-prompt");
+      const optEl = document.getElementById("quiz-options");
+      const fbEl = document.getElementById("quiz-feedback");
+      document.getElementById("quiz-score").textContent = `정답 ${qState.score} · 연속 ${qState.streak}`;
+
+      if (qState.idx >= qState.questions.length) {
+        document.getElementById("quiz-progress").textContent = `퀴즈 완료!`;
+        const pct = Math.round((qState.score / qState.questions.length) * 100);
+        promptEl.innerHTML = `
+          <div style="font-size: 2rem; margin-bottom: 8px;">🎉</div>
+          <div style="font-size: 1.3rem; font-weight: 700; color: var(--navy);">총 ${qState.questions.length}문제 중 ${qState.score}문제 정답 (${pct}%)</div>
+        `;
+        optEl.innerHTML = `<button class="btn btn-primary" style="justify-self: center;" onclick="buildQuiz()">다시</button>`;
+        fbEl.classList.add("hidden");
+        return;
+      }
+
+      const item = qState.questions[qState.idx];
+      const dInfo = deckMap[item.deck];
+      document.getElementById("quiz-progress").textContent = `문제 ${qState.idx + 1} / ${qState.questions.length}`;
+      fbEl.classList.add("hidden");
+      qState.answered = false;
+
+      if (qState.dir === "jp2kr") {
+        promptEl.innerHTML = `
+          <div style="font-size: 0.78rem; color: var(--indigo); font-weight: 700; margin-bottom: 8px;">${escapeHtml(dInfo.short)} · ${escapeHtml(item.catName)}</div>
+          <div class="word-main jp ${item.practice ? "long-answer" : ""}">${escapeHtml(item.word)}</div>
+          <div class="word-reading jp" style="margin: 6px 0 10px;">${escapeHtml(item.reading)}</div>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
+        `;
+      } else {
+        promptEl.innerHTML = `
+          <div style="font-size: 0.78rem; color: var(--indigo); font-weight: 700; margin-bottom: 8px;">${escapeHtml(dInfo.short)} · ${escapeHtml(item.catName)}</div>
+          <div class="word-meaning-front" style="margin: 0 auto;">${escapeHtml(item.meaning)}</div>
+        `;
+      }
+
+      const distractors = VOCAB_DATA.filter(v => v.id !== item.id && v.word !== item.word && v.meaning !== item.meaning)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
+
+      optEl.innerHTML = choices.map(c => {
+        const label = qState.dir === "jp2kr"
+          ? escapeHtml(c.meaning)
+          : `<span class="jp">${escapeHtml(c.word)}</span> <span class="jp" style="color:var(--teal); font-size:0.86rem; margin-left:6px;">(${escapeHtml(c.reading)})</span>`;
+        return `<button class="quiz-opt" data-id="${escapeHtml(c.id)}" onclick="answerQuiz('${escapeAttr(c.id)}')"><span>${label}</span></button>`;
+      }).join("");
+    }
+
+    function answerQuiz(chosenId) {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+      const item = state.quiz.questions[state.quiz.idx];
+      const isCorrect = chosenId === item.id;
+
+      if (isCorrect) {
+        state.quiz.score++;
+        state.quiz.streak++;
+      } else {
+        state.quiz.streak = 0;
+        if (state.progress[item.id] !== "known") {
+          state.progress[item.id] = "unknown";
+          saveProgress();
+          updateStats();
+        }
+      }
+
+      document.getElementById("quiz-score").textContent = `정답 ${state.quiz.score} · 연속 ${state.quiz.streak}`;
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.disabled = true;
+        const bid = btn.dataset.id;
+        if (bid === item.id) btn.classList.add("correct");
+        else if (bid === chosenId && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const fbEl = document.getElementById("quiz-feedback");
+      fbEl.classList.remove("hidden");
+      fbEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+          <strong style="color:${isCorrect ? "var(--emerald)" : "var(--rose)"};">
+            ${isCorrect ? "✅ 정답입니다!" : `❌ 오답입니다. 정답: ${escapeHtml(item.word)} (${escapeHtml(item.meaning)})`}
+          </strong>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.exampleJp)}', event)" aria-label="예문 듣기" title="예문 듣기">🔊 듣기</button>
+        </div>
+        <div style="position:relative; margin-bottom:10px; padding-right:34px;">
+          <div class="jp" style="font-size:0.95rem; font-weight:600; color:var(--navy);">${escapeHtml(item.exampleJp)}</div>
+          <div style="font-size:0.84rem; color:#475569;">${escapeHtml(item.exampleKr)}</div>
+          <button type="button" class="copy-icon-btn" style="right:0; bottom:0;" title="예문 복사" aria-label="예문 복사" onclick="copyExampleById('${escapeAttr(item.id)}', this, event)">
+            ${COPY_ICON_SVG}
+          </button>
+        </div>
+        ${item.tip ? `<div class="tip-box" style="margin-bottom:10px;"><strong>표현 체크:</strong> ${escapeHtml(item.tip)}</div>` : ""}
+        <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">다음 →</button>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      state.quiz.idx++;
+      renderQuiz();
+    }
+
+    // List & Notes View
+    function renderList() {
+      const q = (document.getElementById("list-search").value || "").trim().toLowerCase();
+      const deck = getFilteredDeck().filter(item => {
+        if (!q) return true;
+        return (
+          item.word.toLowerCase().includes(q) ||
+          item.reading.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.exampleJp.toLowerCase().includes(q) ||
+          item.exampleKr.toLowerCase().includes(q) ||
+          item.catName.toLowerCase().includes(q)
+        );
+      });
+
+      const tbody = document.getElementById("vocab-table-body");
+      if (!deck.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">검색 결과가 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = deck.map(item => {
+          const st = state.progress[item.id] || "unseen";
+          const stLabel = st === "known" ? "완벽 암기" : st === "unsure" ? "헷갈림" : st === "unknown" ? "아직 모름" : "미학습";
+          const stClass = st === "known" ? "known" : st === "unsure" ? "unsure" : st === "unknown" ? "unknown" : "unseen";
+          const dInfo = deckMap[item.deck];
+          return `
+            <tr>
+              <td>
+                <div style="font-size:0.72rem; font-weight:700; color:var(--teal);">${escapeHtml(dInfo.short)}</div>
+                <div style="font-weight:700; color:var(--text-muted);">#${item.num}</div>
+              </td>
+              <td>
+                <div class="jp" style="font-weight:700; color:var(--navy); font-size:0.96rem;">${escapeHtml(item.word)}</div>
+                ${item.subWord ? `<div class="jp" style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.subWord)}</div>` : ""}
+                <button class="tts-btn" style="margin-top:4px; padding:3px 8px; font-size:0.72rem;" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="발음 듣기" title="발음 듣기">🔊 듣기</button>
+              </td>
+              <td class="jp" style="color:var(--teal); font-weight:600;">${escapeHtml(item.reading)}</td>
+              <td style="font-weight:600;">${escapeHtml(item.meaning)}</td>
+              <td>
+                <div style="position:relative; padding-right:34px;">
+                  <div class="jp" style="font-weight:600; color:var(--navy);">${escapeHtml(item.exampleJp)}</div>
+                  <div style="font-size:0.8rem; color:#475569; margin-top:2px;">${escapeHtml(item.exampleKr)}</div>
+                  <button type="button" class="copy-icon-btn" style="right:0; bottom:0;" title="예문 복사" aria-label="예문 복사" onclick="copyExampleById('${escapeAttr(item.id)}', this, event)">
+                    ${COPY_ICON_SVG}
+                  </button>
+                </div>
+                ${item.tip ? `<div style="font-size:0.76rem; color:#92400e; background:#fffbeb; padding:4px 8px; border-radius:6px; margin-top:5px;">💡 ${escapeHtml(item.tip)}</div>` : ""}
+              </td>
+              <td>
+                <span class="stat-pill ${stClass}" style="font-size:0.74rem;">${stLabel}</span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const notes = state.deck === "all"
+        ? EXPRESSION_NOTES
+        : EXPRESSION_NOTES.filter(n => n.deck === state.deck);
+      document.getElementById("notes-grid").innerHTML = (notes.length ? notes : EXPRESSION_NOTES).map(note => `
+        <div class="note-card">
+          <h3>${note.title}</h3>
+          ${note.items.map(i => `<div class="note-item">${i}</div>`).join("")}
+        </div>
+      `).join("");
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      document.getElementById("card-settings").classList.toggle("hidden", mode !== "flashcard");
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("view-flashcard").classList.toggle("hidden", mode !== "flashcard");
+      document.getElementById("view-quiz").classList.toggle("hidden", mode !== "quiz");
+      document.getElementById("view-list").classList.toggle("hidden", mode !== "list");
+
+      if (mode === "flashcard") renderFlashcard();
+      else if (mode === "quiz") buildQuiz();
+      else renderList();
+    }
+
+    function resetFilters() {
+      state.deck = "all";
+      state.statusFilter = "all";
+      document.getElementById("status-filter").value = "all";
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderDeckFilters();
+      updateStats();
+      renderCurrentMode();
+    }
+
+    function renderCurrentMode() {
+      if (state.mode === "flashcard") renderFlashcard();
+      else if (state.mode === "quiz") buildQuiz();
+      else renderList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // Event bindings
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("btn-flip").addEventListener("click", flipCard);
+    document.getElementById("btn-next").addEventListener("click", nextCard);
+    document.getElementById("btn-prev").addEventListener("click", prevCard);
+
+    document.getElementById("btn-direction").addEventListener("click", () => {
+      state.direction = state.direction === "jp2kr" ? "kr2jp" : "jp2kr";
+      document.getElementById("btn-direction").textContent =
+        state.direction === "jp2kr" ? "일본어 → 뜻" : "뜻 → 일본어";
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-reading-toggle").addEventListener("click", () => {
+      state.showFrontReading = !state.showFrontReading;
+      document.getElementById("btn-reading-toggle").textContent =
+        `읽기 ${state.showFrontReading ? "ON" : "OFF"}`;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      state.order = [...state.order].sort(() => Math.random() - 0.5);
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-order-reset").addEventListener("click", () => {
+      state.order = VOCAB_DATA.map(v => v.id);
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+    });
+
+    document.getElementById("status-filter").addEventListener("change", (e) => {
+      state.statusFilter = e.target.value;
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderCurrentMode();
+    });
+
+    document.getElementById("list-search").addEventListener("input", renderList);
+    document.getElementById("quiz-count").addEventListener("change", buildQuiz);
+
+    document.getElementById("btn-quiz-dir").addEventListener("click", () => {
+      state.quiz.dir = state.quiz.dir === "jp2kr" ? "kr2jp" : "jp2kr";
+      document.getElementById("btn-quiz-dir").textContent =
+        state.quiz.dir === "jp2kr" ? "일본어 → 뜻" : "뜻 → 일본어";
+      buildQuiz();
+    });
+
+    document.getElementById("btn-quiz-restart").addEventListener("click", buildQuiz);
+
+
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (state.mode !== "flashcard") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === "1") {
+        rateCurrent("unknown");
+      } else if (e.key === "2") {
+        rateCurrent("unsure");
+      } else if (e.key === "3") {
+        rateCurrent("known");
+      } else if (e.key.toLowerCase() === "s") {
+        speakCurrentWord();
+      } else if (e.key.toLowerCase() === "e") {
+        speakCurrentExample();
+      }
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    renderDeckFilters();
+    updateStats();
+    renderFlashcard();
+  </script>
+</body>
+</html>
