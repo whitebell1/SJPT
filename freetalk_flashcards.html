@@ -438,6 +438,7 @@
       .vocab-table-wrap { overflow-x: auto; }
       table { min-width: 680px; }
     }
+  .study-filter{display:block;width:min(100%,360px);min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);font:inherit}.study-filter.hidden{display:none}
   </style>
 </head>
 <body>
@@ -503,10 +504,10 @@
       </div>
 
       <!-- Deck Selector -->
-      <div class="deck-pills" id="deck-filters"></div>
+      <select class="study-filter" id="deck-filters" aria-label="학습 분류"></select>
 
       <!-- Subcategory Selector (appears when a specific deck is chosen) -->
-      <div class="cat-pills hidden" id="category-filters"></div>
+      <select class="study-filter hidden" id="category-filters" aria-label="세부 주제"></select>
     </section>
 
     <!-- VIEW 1: FLASHCARD -->
@@ -721,62 +722,49 @@
     }
 
     function renderDeckFilters() {
-      const container = document.getElementById("deck-filters");
-      const allCount = VOCAB_DATA.length;
-      let html = `<button class="deck-btn ${state.deck === "all" ? "active" : ""}" data-deck="all">전체 (${allCount})</button>`;
-      for (const d of DECKS) {
-        const cnt = VOCAB_DATA.filter(x => x.deck === d.id).length;
-        html += `<button class="deck-btn ${state.deck === d.id ? "active" : ""}" data-deck="${d.id}">${escapeHtml(d.label)} (${cnt})</button>`;
+      const select = document.getElementById("deck-filters");
+      select.replaceChildren(new Option("전체 (" + VOCAB_DATA.length + ")", "all"));
+      for (const deck of DECKS) {
+        const count = VOCAB_DATA.filter(item => item.deck === deck.id).length;
+        select.add(new Option(deck.label + " (" + count + ")", deck.id));
       }
-      container.innerHTML = html;
-
-      container.querySelectorAll(".deck-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.deck = btn.dataset.deck;
-          state.catId = "all";
-          state.currentIndex = 0;
-          state.flipped = false;
-          renderDeckFilters();
-          renderCategoryFilters();
-          updateStats();
-          renderCurrentMode();
-        });
-      });
+      select.value = state.deck;
+      select.onchange = () => {
+        state.deck = select.value;
+        state.catId = "all";
+        state.currentIndex = 0;
+        state.flipped = false;
+        renderCategoryFilters();
+        updateStats();
+        renderCurrentMode();
+      };
     }
 
     function renderCategoryFilters() {
-      const container = document.getElementById("category-filters");
+      const select = document.getElementById("category-filters");
+      select.classList.toggle("hidden", state.deck === "all");
       if (state.deck === "all") {
-        container.classList.add("hidden");
-        container.innerHTML = "";
+        select.replaceChildren();
         return;
       }
-      const items = VOCAB_DATA.filter(x => x.deck === state.deck);
-      const cats = [];
-      const seen = new Set();
-      for (const x of items) {
-        if (!seen.has(x.catId)) {
-          seen.add(x.catId);
-          cats.push({ id: x.catId, name: x.catName, count: items.filter(y => y.catId === x.catId).length });
-        }
+      const items = VOCAB_DATA.filter(item => item.deck === state.deck);
+      const categories = new Map();
+      for (const item of items) {
+        if (!categories.has(item.catId)) categories.set(item.catId, { name: item.catName, count: 0 });
+        categories.get(item.catId).count++;
       }
-      container.classList.remove("hidden");
-      let html = `<button class="pill-btn ${state.catId === "all" ? "active" : ""}" data-cat="all">전체 (${items.length})</button>`;
-      for (const c of cats) {
-        html += `<button class="pill-btn ${state.catId === c.id ? "active" : ""}" data-cat="${c.id}">${escapeHtml(c.name)} (${c.count})</button>`;
+      select.replaceChildren(new Option("전체 (" + items.length + ")", "all"));
+      for (const [id, category] of categories) {
+        select.add(new Option(category.name + " (" + category.count + ")", id));
       }
-      container.innerHTML = html;
-
-      container.querySelectorAll(".pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.catId = btn.dataset.cat;
-          state.currentIndex = 0;
-          state.flipped = false;
-          renderCategoryFilters();
-          updateStats();
-          renderCurrentMode();
-        });
-      });
+      select.value = state.catId;
+      select.onchange = () => {
+        state.catId = select.value;
+        state.currentIndex = 0;
+        state.flipped = false;
+        updateStats();
+        renderCurrentMode();
+      };
     }
 
     function speakJP(text, e) {
