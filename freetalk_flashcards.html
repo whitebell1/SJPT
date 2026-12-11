@@ -319,7 +319,7 @@
     }
     .tip-box strong { color: #78350f; }
 
-    .rating-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .rating-bar,.nav-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .rating-bar{margin-bottom:12px}
 
     .rate-btn {
       border: 1px solid var(--border); background: var(--surface); border-radius: 12px;
@@ -336,7 +336,7 @@
     .rate-btn.known { color: var(--emerald); border-color: #a7f3d0; background: #ecfdf5; }
     .rate-btn.known:hover, .rate-btn.known.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 
-    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rating-bar > button,.nav-bar > button { width:100%; min-width:0; height:44px; padding:0 4px; justify-content:center; align-items:center; }
 
     .shortcut-hint { text-align: center; margin-top: 14px; font-size: 0.76rem; color: var(--text-muted); }
 
@@ -426,7 +426,7 @@
     @media (max-width: 640px) {
       .card-face { padding: 18px; }
       .flashcard { min-height: 340px; }
-      .rating-bar { gap: 6px; }
+      .rating-bar,.nav-bar { gap: 6px; }
       .rate-btn { padding: 10px 4px; font-size: 0.78rem; }
       .vocab-table-wrap { overflow-x: auto; }
       table { min-width: 680px; }
