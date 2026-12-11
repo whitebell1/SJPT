@@ -434,7 +434,19 @@
   .study-filter{display:block;width:min(100%,360px);min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);font:inherit}.study-filter.hidden{display:none}
   .toc-link{margin-left:auto;flex:none;white-space:nowrap;text-decoration:none}
   header .header-inner{flex-wrap:nowrap;gap:8px;padding-bottom:7px}header .brand{min-width:0}header .mode-tabs{display:flex;max-width:1120px;margin:0 auto;padding:0 20px 9px;background:transparent;border-radius:0;flex-wrap:nowrap}header .mode-tab.active{background:var(--teal);color:#fff;box-shadow:none}
-  </style>
+
+    .stats-strip summary,.study-settings summary{cursor:pointer;font-weight:700}
+    .stats-strip[open] summary{margin-bottom:8px}
+    .filter-row{display:flex;align-items:flex-start;gap:8px}
+    .filter-row .study-filter{flex:1;margin:0}
+    .study-settings{flex:none}
+    .study-settings summary{padding:8px 10px;white-space:nowrap}
+    .study-settings[open]{flex:1;min-width:0}
+    .settings-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
+    .settings-options #card-settings{flex-basis:100%;flex-wrap:wrap}
+    .settings-options #card-settings.hidden{display:none}
+    @media(max-width:540px){.filter-row:has(.study-settings[open]){flex-wrap:wrap}.filter-row:has(.study-settings[open])>*{flex:0 0 100%}}
+</style>
 </head>
 <body>
   <header>
@@ -459,7 +471,8 @@
 
   <main>
     <!-- Progress Summary Bar -->
-    <section class="stats-strip">
+    <details class="stats-strip">
+      <summary id="stats-compact">암기 0 / 267</summary>
       <div class="stats-top">
         <div class="stats-pills">
           <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (267)</span>
@@ -470,12 +483,16 @@
         </div>
         <div style="font-size: 0.84rem; font-weight: 700; color: var(--emerald);" id="stat-percent">암기율 0%</div>
       </div>
-    </section>
+    </details>
 
     <!-- Toolbar -->
     <section class="toolbar">
-      <div class="top-bar-row">
-
+      <div class="filter-row">
+      <select class="study-filter" id="deck-filters" aria-label="학습 분류"></select>
+        <details class="study-settings">
+          <summary>⚙ 설정</summary>
+          <div class="settings-options">
+            <label for="status-filter">암기 상태</label>
         <select id="status-filter" class="select-control" title="암기 상태 필터">
           <option value="all">전체</option>
           <option value="review">복습</option>
@@ -483,24 +500,21 @@
           <option value="unsure">헷갈림</option>
           <option value="known">암기</option>
         </select>
+        <div class="toggle-group" id="card-settings">
+          <button id="btn-direction" class="btn btn-sm">일본어 → 뜻</button>
+          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
+          <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
+          <button id="btn-order-reset" class="btn btn-sm">번호순</button>
+        </div>
+          </div>
+        </details>
       </div>
-
-      <!-- Deck Selector -->
-      <select class="study-filter" id="deck-filters" aria-label="학습 분류"></select>
-
-      <!-- Subcategory Selector (appears when a specific deck is chosen) -->
     </section>
 
     <!-- VIEW 1: FLASHCARD -->
     <section id="view-flashcard" class="flashcard-stage">
       <div class="card-controls-top">
         <div class="card-counter" id="card-counter">1 / 267</div>
-        <div class="toggle-group">
-          <button id="btn-direction" class="btn btn-sm">일본어 → 뜻</button>
-          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
-          <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
-          <button id="btn-order-reset" class="btn btn-sm">번호순</button>
-        </div>
       </div>
 
       <div id="flashcard-empty" class="empty-state hidden">
@@ -743,6 +757,7 @@
       const total = scopeItems.length || 1;
       const scopeName = state.deck === "all" ? "전체" : `${deckMap[state.deck].short} 진도`;
       document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length})`;
+      document.getElementById("stats-compact").textContent = "암기 " + known + " / " + scopeItems.length;
       document.getElementById("stat-known").textContent = known;
       document.getElementById("stat-unsure").textContent = unsure;
       document.getElementById("stat-unknown").textContent = unknown;
@@ -1124,6 +1139,7 @@
 
     function switchMode(mode) {
       state.mode = mode;
+      document.getElementById("card-settings").classList.toggle("hidden", mode !== "flashcard");
       document.querySelectorAll(".mode-tab").forEach(btn => {
         const active = btn.dataset.mode === mode;
         btn.classList.toggle("active", active);
