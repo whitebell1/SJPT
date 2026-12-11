@@ -433,15 +433,15 @@
 
     .stats-strip summary,.study-settings summary{cursor:pointer;font-weight:700}
     .stats-strip[open] summary{margin-bottom:8px}
-    .filter-row{display:flex;align-items:flex-start;gap:8px}
-    .filter-row .study-filter{flex:1;margin:0}
-    .study-settings{flex:none}
-    .study-settings summary{padding:8px 10px;white-space:nowrap}
-    .study-settings[open]{flex:1;min-width:0}
-    .settings-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
+    .filter-row .study-filter{margin:0}
+    .study-settings{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41}
+    .study-settings summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--navy);font-size:22px;box-shadow:var(--shadow-sm)}
+    .study-settings summary::-webkit-details-marker{display:none}
+    .study-settings[open] summary{background:var(--navy);color:#fff}
+    .settings-options{position:absolute;right:0;bottom:calc(100% + 8px);width:min(310px,calc(100vw - 32px));max-height:65vh;overflow:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg)}
     .settings-options #card-settings{flex-basis:100%;flex-wrap:wrap}
     .settings-options #card-settings.hidden{display:none}
-    @media(max-width:540px){.filter-row:has(.study-settings[open]){flex-wrap:wrap}.filter-row:has(.study-settings[open])>*{flex:0 0 100%}}
+    @media print{.study-settings{display:none}}
 
     .card-face .rating-bar{display:flex;flex:none;justify-content:center;gap:6px;margin:6px 0 0}
     .card-face .rating-bar > .rate-btn{width:auto;height:auto;min-height:26px;padding:2px 10px;border-radius:999px;font-size:.75rem;line-height:1.4}
@@ -471,7 +471,7 @@
   <main>
     <!-- Progress Summary Bar -->
     <details class="stats-strip">
-      <summary id="stats-compact">암기 0 / 267</summary>
+      <summary id="stats-compact">암기 0 / 267 ( 0% )</summary>
       <div class="stats-top">
         <div class="stats-pills">
           <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (267)</span>
@@ -488,25 +488,6 @@
     <section class="toolbar">
       <div class="filter-row">
       <select class="study-filter" id="deck-filters" aria-label="학습 분류"></select>
-        <details class="study-settings">
-          <summary>⚙ 설정</summary>
-          <div class="settings-options">
-            <label for="status-filter">암기 상태</label>
-        <select id="status-filter" class="select-control" title="암기 상태 필터">
-          <option value="all">전체</option>
-          <option value="review">복습</option>
-          <option value="unknown">모름</option>
-          <option value="unsure">헷갈림</option>
-          <option value="known">암기</option>
-        </select>
-        <div class="toggle-group" id="card-settings">
-          <button id="btn-direction" class="btn btn-sm">일본어 → 뜻</button>
-          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
-          <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
-          <button id="btn-order-reset" class="btn btn-sm">번호순</button>
-        </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -643,6 +624,26 @@
       <div class="notes-grid" id="notes-grid"></div>
     </section>
   </main>
+        <details class="study-settings">
+          <summary aria-label="학습 설정" title="학습 설정">⚙</summary>
+          <div class="settings-options">
+            <label for="status-filter">암기 상태</label>
+        <select id="status-filter" class="select-control" title="암기 상태 필터">
+          <option value="all">전체</option>
+          <option value="review">복습</option>
+          <option value="unknown">모름</option>
+          <option value="unsure">헷갈림</option>
+          <option value="known">암기</option>
+        </select>
+        <div class="toggle-group" id="card-settings">
+          <button id="btn-direction" class="btn btn-sm">일본어 → 뜻</button>
+          <button id="btn-reading-toggle" class="btn btn-sm">읽기 ON</button>
+          <button id="btn-shuffle" class="btn btn-sm">🔀 섞기</button>
+          <button id="btn-order-reset" class="btn btn-sm">번호순</button>
+        </div>
+          </div>
+        </details>
+
 
   <script>
     const DECKS = [{"id": "L01", "label": "미용/관용/여행", "short": "1회 복습", "badge": "제 1 회 복습"}, {"id": "MEMO", "label": "수업 메모 · 영화/동음이의어/사회", "short": "수업 메모", "badge": "수업 메모"}, {"id": "L03", "label": "일상/성격/소지품/문법", "short": "3회차", "badge": "LESSON 03"}, {"id": "L04", "label": "책/독서/감상", "short": "4회차", "badge": "LESSON 04"}, {"id": "L05", "label": "주거/인테리어/생활", "short": "5회차", "badge": "LESSON 05"}];
@@ -766,12 +767,13 @@
       const total = scopeItems.length || 1;
       const scopeName = state.deck === "all" ? "전체" : `${deckMap[state.deck].short} 진도`;
       document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length})`;
-      document.getElementById("stats-compact").textContent = "암기 " + known + " / " + scopeItems.length;
+      const percent = Math.round((known / total) * 100);
+      document.getElementById("stats-compact").textContent = "암기 " + known + " / " + scopeItems.length + " ( " + percent + "% )";
       document.getElementById("stat-known").textContent = known;
       document.getElementById("stat-unsure").textContent = unsure;
       document.getElementById("stat-unknown").textContent = unknown;
       document.getElementById("stat-unseen").textContent = unseen;
-      document.getElementById("stat-percent").textContent = `암기율 ${Math.round((known / total) * 100)}%`;
+      document.getElementById("stat-percent").textContent = `암기율 ${percent}%`;
 
     }
 
