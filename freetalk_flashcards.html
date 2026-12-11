@@ -131,13 +131,7 @@
     .stat-pill.known { background: var(--emerald-soft); color: var(--emerald); }
     .stat-pill.unseen { background: #f1f5f9; color: var(--text-muted); }
 
-    .progress-track {
-      height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex;
-    }
 
-    .progress-seg-known { background: var(--emerald); transition: width 0.3s ease; }
-    .progress-seg-unsure { background: #f59e0b; transition: width 0.3s ease; }
-    .progress-seg-unknown { background: var(--rose); transition: width 0.3s ease; }
 
     .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
 
@@ -460,18 +454,13 @@
     <section class="stats-strip">
       <div class="stats-top">
         <div class="stats-pills">
-          <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (267단어)</span>
+          <span style="color: var(--navy); font-weight: 700;" id="stats-scope-label">전체 (267)</span>
           <span class="stat-pill known">암기 <span id="stat-known">0</span></span>
           <span class="stat-pill unsure">헷갈림 <span id="stat-unsure">0</span></span>
           <span class="stat-pill unknown">모름 <span id="stat-unknown">0</span></span>
           <span class="stat-pill unseen">미학습 <span id="stat-unseen">267</span></span>
         </div>
         <div style="font-size: 0.84rem; font-weight: 700; color: var(--emerald);" id="stat-percent">암기율 0%</div>
-      </div>
-      <div class="progress-track">
-        <div id="bar-known" class="progress-seg-known" style="width: 0%"></div>
-        <div id="bar-unsure" class="progress-seg-unsure" style="width: 0%"></div>
-        <div id="bar-unknown" class="progress-seg-unknown" style="width: 0%"></div>
       </div>
     </section>
 
@@ -785,16 +774,13 @@
       });
       const total = scopeItems.length || 1;
       const scopeName = state.deck === "all" ? "전체" : `${deckMap[state.deck].short} 진도`;
-      document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length}단어)`;
+      document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length})`;
       document.getElementById("stat-known").textContent = known;
       document.getElementById("stat-unsure").textContent = unsure;
       document.getElementById("stat-unknown").textContent = unknown;
       document.getElementById("stat-unseen").textContent = unseen;
       document.getElementById("stat-percent").textContent = `암기율 ${Math.round((known / total) * 100)}%`;
 
-      document.getElementById("bar-known").style.width = `${(known / total) * 100}%`;
-      document.getElementById("bar-unsure").style.width = `${(unsure / total) * 100}%`;
-      document.getElementById("bar-unknown").style.width = `${(unknown / total) * 100}%`;
     }
 
     function renderFlashcard() {
