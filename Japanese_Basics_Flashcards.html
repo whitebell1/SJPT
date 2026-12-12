@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초등 기초 일본어 회화 &amp; 단어 플래시카드</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #f0f7ff 0%, #fffaf0 55%, #fdf2f8 100%);
+      min-height: 100vh;
+    }
+    .jp-font {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    }
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+  <div class="max-w-3xl mx-auto px-4 py-5 sm:py-8">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-1.5">
+          <span>🇯🇵</span>
+          <span id="header-badge-text">11단계 감정과 상태 표현 8단어</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          일본어 말하기 플래시카드
+        </h1>
+      </div>
+
+      <!-- Mode Switcher -->
+      <nav class="inline-flex p-1 rounded-xl bg-white/90 shadow-sm border border-slate-200/80 self-start sm:self-auto" aria-label="학습 모드">
+        <button id="tab-cards" type="button" class="mode-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+          플래시카드
+        </button>
+        <button id="tab-quiz" type="button" class="mode-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+          미니 퀴즈
+        </button>
+        <button id="tab-list" type="button" class="mode-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+          한눈에 보기
+        </button>
+      </nav>
+    </header>
+
+    <!-- Category Selector (17 Themes) -->
+    <section class="bg-white/85 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-5" aria-label="학습 주제 선택">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-0.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">📚 학습 주제 선택</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">총 17개</span>
+        </div>
+        <span id="total-mastered-badge" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">전체 누적 0 / 142개 외움</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-48 sm:max-h-none overflow-y-auto pr-0.5">
+        <button id="cat-greetings" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">💬</span>
+          <span class="truncate">기초 회화 (10)</span>
+        </button>
+        <button id="cat-requests" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🙏</span>
+          <span class="truncate">부탁·대답 (10)</span>
+        </button>
+        <button id="cat-family" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">👨‍👩‍👧‍👦</span>
+          <span class="truncate">가족 명칭 (10)</span>
+        </button>
+        <button id="cat-animals" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🐶</span>
+          <span class="truncate">동물 단어 (10)</span>
+        </button>
+        <button id="cat-numbers" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🔢</span>
+          <span class="truncate">숫자 세기 (10)</span>
+        </button>
+        <button id="cat-counters" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🍎</span>
+          <span class="truncate">개수 세기 (10)</span>
+        </button>
+        <button id="cat-colors" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🌈</span>
+          <span class="truncate">색깔 (8)</span>
+        </button>
+        <button id="cat-food" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🍓</span>
+          <span class="truncate">음식·과일 (8)</span>
+        </button>
+        <button id="cat-days" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">📅</span>
+          <span class="truncate">요일 (7)</span>
+        </button>
+        <button id="cat-body" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">👀</span>
+          <span class="truncate">몸 부위 (8)</span>
+        </button>
+        <button id="cat-school" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">✏️</span>
+          <span class="truncate">학용품 (6)</span>
+        </button>
+        <button id="cat-emotions" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 font-extrabold text-xs sm:text-sm transition shadow-sm">
+          <span class="text-base shrink-0">😊</span>
+          <span class="truncate">감정·상태 (8)</span>
+        </button>
+        <button id="cat-actions" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🏃</span>
+          <span class="truncate">기초 동작 (8)</span>
+        </button>
+        <button id="cat-weather" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">☀️</span>
+          <span class="truncate">날씨·계절 (8)</span>
+        </button>
+        <button id="cat-vehicles" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🚗</span>
+          <span class="truncate">탈것 (6)</span>
+        </button>
+        <button id="cat-places" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🏫</span>
+          <span class="truncate">장소 (7)</span>
+        </button>
+        <button id="cat-countries" type="button" class="cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition">
+          <span class="text-base shrink-0">🌍</span>
+          <span class="truncate">나라명 (8)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl p-4 shadow-sm border border-slate-200/80 mb-5">
+      <div class="flex items-center justify-between text-sm font-bold mb-2">
+        <span class="text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+          <span id="progress-label">감정·상태 형용사 외우기 목표</span>
+        </span>
+        <span id="progress-text" class="text-indigo-600">0 / 8 외웠어요!</span>
+      </div>
+      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: FLASHCARDS -->
+    <main id="view-cards" class="space-y-4">
+      <!-- Controls Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex rounded-xl bg-white/80 p-1 border border-slate-200/80 shadow-sm">
+          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white transition">
+            전체 (<span id="count-all">8</span>)
+          </button>
+          <button data-filter="learning" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+            연습 중 (<span id="count-learning">8</span>)
+          </button>
+          <button data-filter="mastered" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+            외웠어요 (<span id="count-mastered">0</span>)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200/80 shadow-sm cursor-pointer select-none text-xs sm:text-sm font-semibold text-slate-700">
+            <input id="toggle-pron" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>앞면 발음 힌트</span>
+          </label>
+          <button id="btn-shuffle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 border border-slate-200/80 shadow-sm hover:bg-indigo-50 text-xs sm:text-sm font-bold text-slate-700 transition" title="카드 순서 섞기">
+            <i data-lucide="shuffle" class="w-4 h-4 text-indigo-600"></i>
+            <span>섞기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-filter-state" class="hidden bg-white rounded-3xl p-10 text-center shadow-md border border-slate-200/80">
+        <div class="text-5xl mb-3">🎉</div>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1" id="empty-title">모두 외웠어요!</h2>
+        <p class="text-sm text-slate-600 mb-5" id="empty-desc">대단해요! '전체' 탭으로 돌아가서 다시 복습하거나 미니 퀴즈에 도전해 보세요.</p>
+        <button id="btn-reset-filter" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+          전체 카드 보기
+        </button>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="card-stage">
+        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" id="flashcard-wrapper" role="button" tabindex="0" aria-label="플래시카드 뒤집기">
+          <div id="flashcard-inner" class="card-inner">
+            <!-- Front -->
+            <div class="card-face bg-white rounded-3xl shadow-lg border-2 border-indigo-100 p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="card-situation-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold">
+                  <span id="card-emoji">😄</span>
+                  <span id="card-situation">선물을 받거나 칭찬받았을 때</span>
+                </span>
+                <span id="card-index-badge" class="text-xs font-bold text-slate-400">1 / 8</span>
+              </div>
+
+              <div class="text-center my-auto py-2">
+                <p id="card-jp" class="jp-font text-4xl sm:text-6xl font-black text-slate-900 tracking-tight mb-3 break-keep">
+                  うれしい
+                </p>
+                <p id="card-pron-front" class="text-lg sm:text-2xl font-bold text-indigo-600">
+                  우레시이
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button id="btn-speak-front" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>소리 듣기</span>
+                </button>
+                <span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  눌러서 뜻 확인
+                </span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="card-face card-back bg-gradient-to-br from-indigo-600 to-violet-600 text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs sm:text-sm font-bold">
+                  <span id="back-emoji">😄</span>
+                  <span>한국어 뜻 &amp; 활용 팁</span>
+                </span>
+                <span id="back-jp-small" class="jp-font text-sm font-bold text-indigo-100">うれしい</span>
+              </div>
+
+              <div class="text-center my-auto py-2">
+                <p id="card-kr" class="text-3xl sm:text-4xl font-extrabold mb-2 break-keep">
+                  기쁘다
+                </p>
+                <p id="card-pron-back" class="text-lg font-bold text-amber-300 mb-4">
+                  [ 우레시이 ]
+                </p>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-3 text-xs sm:text-sm text-indigo-50 leading-relaxed max-w-md mx-auto">
+                  <span id="card-tip">기분 좋은 일이 생겼을 때 활짝 웃으며 'うれしい！(우레시이!)' 하고 외쳐보세요.</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/15">
+                <button id="btn-speak-back" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>다시 듣기</span>
+                </button>
+                <span class="text-xs font-semibold text-indigo-200 flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  다시 뒤집기
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Mastery Actions -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <button id="btn-prev" type="button" class="order-1 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 shadow-sm font-bold text-slate-700 text-sm transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>이전</span>
+          </button>
+
+          <button id="btn-mark-learning" type="button" class="order-3 sm:order-2 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-sm transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>더 연습할래요</span>
+          </button>
+
+          <button id="btn-mark-mastered" type="button" class="order-4 sm:order-3 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm font-bold text-sm transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>외웠어요!</span>
+          </button>
+
+          <button id="btn-next" type="button" class="order-2 sm:order-4 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 shadow-sm font-bold text-slate-700 text-sm transition">
+            <span>다음</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-3 hidden sm:block">
+          키보드 단축키: <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">Space</kbd> 뒤집기 · <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">→</kbd> 이동
+        </p>
+      </div>
+    </main>
+
+    <!-- VIEW 2: MINI QUIZ -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 p-6 sm:p-8 animate-pop">
+        <div class="flex items-center justify-between mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs sm:text-sm font-bold">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="quiz-topic-badge">감정·상태 형용사 뜻 맞히기 퀴즈</span>
+          </span>
+          <div class="text-sm font-bold text-slate-600">
+            점수: <span id="quiz-score" class="text-indigo-600">0</span> · 연속 정답: <span id="quiz-streak" class="text-amber-500">0</span>🔥
+          </div>
+        </div>
+
+        <div class="text-center py-4 mb-6 bg-slate-50 rounded-2xl border border-slate-100 px-4">
+          <p id="quiz-situation" class="text-xs sm:text-sm font-bold text-slate-500 mb-2">😄 선물을 받거나 칭찬받았을 때</p>
+          <p id="quiz-jp" class="jp-font text-3xl sm:text-5xl font-black text-slate-900 mb-2">うれしい</p>
+          <p id="quiz-pron" class="text-base sm:text-lg font-bold text-indigo-600 mb-3">우레시이</p>
+          <button id="btn-quiz-speak" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm hover:bg-indigo-50 text-xs font-bold text-indigo-700 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+            <span>발음 듣기</span>
+          </button>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-center font-bold text-sm"></div>
+
+        <div class="mt-5 flex justify-end">
+          <button id="btn-quiz-next" type="button" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+            <span>다음 문제</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ALL LIST -->
+    <section id="view-list" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <p class="text-sm font-semibold text-slate-600">카드를 누르면 해당 카드로 이동하고, 스피커를 누르면 소리가 나요.</p>
+        <button id="btn-reset-progress" type="button" class="text-xs font-bold text-slate-400 hover:text-rose-500 transition">
+          전체 학습 기록 초기화
+        </button>
+      </div>
+      <div id="all-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+      알림 메시지
+    </div>
+  </div>
+
+  <script>
+    // 전체 16개 주제 학습 데이터
+    const DECKS = {
+      greetings: {
+        title: "기초 회화",
+        badge: "1단계 기초 회화 10문장",
+        cards: [
+          {
+            id: 1,
+            emoji: "☀️",
+            situation: "아침에 일어났을 때",
+            jp: "おはよう！",
+            pron: "오하요!",
+            kr: "좋은 아침! / 안녕!",
+            tip: "아침에 눈 뜨자마자 서로 웃으면서 가장 먼저 인사해 보세요."
+          },
+          {
+            id: 2,
+            emoji: "🎒",
+            situation: "등교·외출할 때",
+            jp: "いってきます！",
+            pron: "잇테키마스!",
+            kr: "다녀오겠습니다!",
+            tip: "아이가 외치면 부모님은 'いってらっしゃい！(잇테랏샤이 / 잘 다녀와!)'로 받아주세요."
+          },
+          {
+            id: 3,
+            emoji: "🍚",
+            situation: "밥 먹기 직전",
+            jp: "いただきます！",
+            pron: "이타다키마스!",
+            kr: "잘 먹겠습니다!",
+            tip: "두 손을 모으고 크게 외친 뒤 숟가락을 드는 습관을 만들어 보세요."
+          },
+          {
+            id: 4,
+            emoji: "😋",
+            situation: "음식이 맛있을 때",
+            jp: "おいしい！",
+            pron: "오이시이!",
+            kr: "맛있다!",
+            tip: "좋아하는 간식이나 반찬을 먹을 때 엄지척과 함께 외쳐보세요."
+          },
+          {
+            id: 5,
+            emoji: "🙏",
+            situation: "다 먹고 난 뒤",
+            jp: "ごちそうさま！",
+            pron: "고치소사마!",
+            kr: "잘 먹었습니다!",
+            tip: "식사를 마치고 그릇을 정리할 때 쓰는 기분 좋은 마무리 인사입니다."
+          },
+          {
+            id: 6,
+            emoji: "🌟",
+            situation: "멋지거나 잘했을 때",
+            jp: "すごい！",
+            pron: "스고이!",
+            kr: "대단해! / 짱이다!",
+            tip: "숙제나 심부름을 잘 해냈을 때 하이파이브하면서 크게 칭찬해 주세요."
+          },
+          {
+            id: 7,
+            emoji: "💪",
+            situation: "응원할 때",
+            jp: "がんばれ！",
+            pron: "간바레!",
+            kr: "힘내! / 화이팅!",
+            tip: "시험 볼 때나 어려운 문제를 풀 때 주먹을 쥐며 응원해 주세요."
+          },
+          {
+            id: 8,
+            emoji: "💛",
+            situation: "고마울 때",
+            jp: "ありがとう！",
+            pron: "아리가토!",
+            kr: "고마워!",
+            tip: "작은 도움이라도 서로 주고받을 때 바로 써먹기 가장 좋은 말입니다."
+          },
+          {
+            id: 9,
+            emoji: "🙇",
+            situation: "실수·장난쳤을 때",
+            jp: "ごめんね！",
+            pron: "고멘네!",
+            kr: "미안해!",
+            tip: "가볍게 실수하거나 장난쳤을 때 귀엽게 사과하는 표현입니다."
+          },
+          {
+            id: 10,
+            emoji: "🌙",
+            situation: "밤에 잘 시간",
+            jp: "おやすみ！",
+            pron: "오야스미!",
+            kr: "잘 자!",
+            tip: "불을 끄고 이불 덮어주며 하루를 마무리하는 인사입니다."
+          }
+        ]
+      },
+      requests: {
+        title: "부탁·대답 회화",
+        badge: "필수 부탁·대답 기초 회화 10문장",
+        cards: [
+          {
+            id: 51,
+            emoji: "🙏",
+            situation: "무언가 부탁할 때",
+            jp: "おねがい！",
+            pron: "오네가이!",
+            kr: "부탁해! / 제발!",
+            tip: "가족이나 친구에게 부탁할 때 써요. 어른이나 선생님께는 공손하게 'おねがいします(오네가이시마스)'라고 해요!"
+          },
+          {
+            id: 52,
+            emoji: "🤲",
+            situation: "물건이나 음식을 달라고 할 때",
+            jp: "ください！",
+            pron: "쿠다사이!",
+            kr: "주세요!",
+            tip: "앞에 원하는 물건을 붙여서 'みず ください(물 주세요)', 'りんご ください(사과 주세요)'처럼 바로 쓸 수 있어요!"
+          },
+          {
+            id: 53,
+            emoji: "🙋",
+            situation: "긍정으로 대답할 때",
+            jp: "はい！",
+            pron: "하이!",
+            kr: "네! / 응!",
+            tip: "이름을 부르거나 질문받았을 때 밝고 큰 목소리로 'はい！(하이!)' 하고 대답해 보세요."
+          },
+          {
+            id: 54,
+            emoji: "🙅",
+            situation: "부정하거나 사양할 때",
+            jp: "いいえ",
+            pron: "이이에",
+            kr: "아니요 / 괜찮아요",
+            tip: "아닐 때 쓰는 기본 대답이에요. 친구끼리 편하게 말할 땐 'ううん(으응)'이라고도 해요."
+          },
+          {
+            id: 55,
+            emoji: "🙇",
+            situation: "길을 비켜달라거나 부를 때",
+            jp: "すみません！",
+            pron: "스미마셍!",
+            kr: "실례합니다! / 죄송합니다!",
+            tip: "사람 많은 곳을 지나갈 때, 모르는 사람에게 말을 걸 때, 사과할 때 모두 쓰는 만능 표현이에요!"
+          },
+          {
+            id: 56,
+            emoji: "👌",
+            situation: "괜찮다고 안심시킬 때",
+            jp: "だいじょうぶ！",
+            pron: "다이죠-부!",
+            kr: "괜찮아!",
+            tip: "친구가 넘어졌을 때 'だいじょうぶ？(괜찮아?)'라고 묻고, 'うん、だいじょうぶ！(응, 괜찮아!)'로 대답해요."
+          },
+          {
+            id: 57,
+            emoji: "💡",
+            situation: "설명을 이해했을 때",
+            jp: "わかった！",
+            pron: "와캇타!",
+            kr: "알았어! / 이해했어!",
+            tip: "공손하게 말할 때는 'わかりました(와카리마시타 / 알겠습니다)'라고 해요."
+          },
+          {
+            id: 58,
+            emoji: "🤔",
+            situation: "잘 모르겠을 때",
+            jp: "わからない",
+            pron: "와카라나이",
+            kr: "모르겠어",
+            tip: "문제가 어렵거나 뜻을 모를 때 써요. 공손하게는 'わかりません(와카리마셍 / 모르겠습니다)'이에요."
+          },
+          {
+            id: 59,
+            emoji: "✋",
+            situation: "잠깐 기다려 달라고 할 때",
+            jp: "ちょっと まって！",
+            pron: "촛토 맛테!",
+            kr: "잠깐만 기다려!",
+            tip: "신발을 신거나 준비할 때 쓰기 좋아요. 공손하게는 'ちょっと まって ください(잠깐 기다려 주세요)'예요."
+          },
+          {
+            id: 60,
+            emoji: "🤝",
+            situation: "처음 만났을 때 인사",
+            jp: "はじめまして",
+            pron: "하지메마시테",
+            kr: "처음 뵙겠습니다",
+            tip: "자기소개를 시작할 때 가장 먼저 하는 인사예요! 뒤에 'よろしく(요로시쿠 / 잘 부탁해)'를 이어 말해요."
+          }
+        ]
+      },
+      family: {
+        title: "가족 명칭",
+        badge: "2단계 우리 가족 명칭 10단어",
+        cards: [
+          {
+            id: 101,
+            emoji: "👨",
+            situation: "아빠를 부를 때",
+            jp: "おとうさん",
+            pron: "오토-상",
+            kr: "아빠 / 아버지",
+            tip: "'おとう(오토-)' 부분을 길게 발음해요. 집에서는 편하게 'パパ(파파)'라고 부르기도 해요."
+          },
+          {
+            id: 102,
+            emoji: "👩",
+            situation: "엄마를 부를 때",
+            jp: "おかあさん",
+            pron: "오카-상",
+            kr: "엄마 / 어머니",
+            tip: "'おかあ(오카-)'를 길게 늘여 발음해요. 어린아이들은 'ママ(마마)'라고도 많이 불러요."
+          },
+          {
+            id: 103,
+            emoji: "👦",
+            situation: "형이나 오빠를 부를 때",
+            jp: "おにいさん",
+            pron: "오니-상",
+            kr: "형 / 오빠",
+            tip: "남자 형제에게 쓰는 말이에요. 귀엽게 부를 때는 'おにいちゃん(오니-짱)'이라고 해요."
+          },
+          {
+            id: 104,
+            emoji: "👧",
+            situation: "누나나 언니를 부를 때",
+            jp: "おねえさん",
+            pron: "오네-상",
+            kr: "누나 / 언니",
+            tip: "여자 형제에게 쓰는 말이에요. 친근하게는 'おねえちゃん(오네-짱)'이라고 불러요."
+          },
+          {
+            id: 105,
+            emoji: "🧒",
+            situation: "남동생을 소개할 때",
+            jp: "おとうと",
+            pron: "오토-토",
+            kr: "남동생",
+            tip: "동생은 이름을 부르지만, 다른 사람에게 내 동생을 소개할 때 'おとうと'라고 해요."
+          },
+          {
+            id: 106,
+            emoji: "👧",
+            situation: "여동생을 소개할 때",
+            jp: "いもうと",
+            pron: "이모-토",
+            kr: "여동생",
+            tip: "'이모'가 아니라 '여동생'이라는 뜻이에요! 발음이 비슷하니 헷갈리지 않게 주의해요."
+          },
+          {
+            id: 107,
+            emoji: "👴",
+            situation: "할아버지를 부를 때",
+            jp: "おじいさん",
+            pron: "오지-상",
+            kr: "할아버지",
+            tip: "'じい(지-)'를 길게 발음해요! 짧게 'おじさん(오지상)'이라고 하면 '아저씨/삼촌'이 돼요."
+          },
+          {
+            id: 108,
+            emoji: "👵",
+            situation: "할머니를 부를 때",
+            jp: "おばあさん",
+            pron: "오바-상",
+            kr: "할머니",
+            tip: "'ばあ(바-)'를 길게 발음해요! 짧게 'おばさん(오바상)'이라고 하면 '아주머니/이모'가 돼요."
+          },
+          {
+            id: 109,
+            emoji: "👶",
+            situation: "어린 아기를 부를 때",
+            jp: "あかちゃん",
+            pron: "아카짱",
+            kr: "아기",
+            tip: "태어난 지 얼마 안 된 아기는 얼굴이 발그레해서 '빨강(あか) + ちゃん'이라고 불러요."
+          },
+          {
+            id: 110,
+            emoji: "🏠",
+            situation: "우리 식구 모두",
+            jp: "かぞく",
+            pron: "카조쿠",
+            kr: "가족",
+            tip: "우리 가족은 'わたしの かぞく(와타시노 카조쿠)'라고 말해요!"
+          }
+        ]
+      },
+      animals: {
+        title: "동물 단어",
+        badge: "3단계 귀여운 동물 10단어",
+        cards: [
+          {
+            id: 201,
+            emoji: "🐶",
+            situation: "멍멍 짖는 단짝 친구",
+            jp: "いぬ",
+            pron: "이누",
+            kr: "개 / 강아지",
+            tip: "일본 강아지는 'ワンワン(왕왕)'하고 짖어요! 강아지는 'こいぬ(코이누)'라고 해요."
+          },
+          {
+            id: 202,
+            emoji: "🐱",
+            situation: "야옹야옹 귀여운 친구",
+            jp: "ねこ",
+            pron: "네코",
+            kr: "고양이",
+            tip: "일본 고양이는 'ニャーニャー(냐-냐-)'하고 울어요! 아기 고양이는 'こねこ(코네코)'예요."
+          },
+          {
+            id: 203,
+            emoji: "🐰",
+            situation: "깡총깡총 긴 귀 친구",
+            jp: "うさぎ",
+            pron: "우사기",
+            kr: "토끼",
+            tip: "일본에서는 달에 토끼가 떡방아를 찧고 있다고 이야기해요."
+          },
+          {
+            id: 204,
+            emoji: "🐻",
+            situation: "숲속의 힘센 친구",
+            jp: "くま",
+            pron: "쿠마",
+            kr: "곰",
+            tip: "인형 곰돌이는 귀엽게 'くまちゃん(쿠마짱)'이라고 부르기도 해요."
+          },
+          {
+            id: 205,
+            emoji: "🐘",
+            situation: "코가 아주 긴 친구",
+            jp: "ぞう",
+            pron: "조-",
+            kr: "코끼리",
+            tip: "'조'를 길게 '조-'라고 발음해요! 코끼리 코는 'ぞうの はな(조-노 하나)'예요."
+          },
+          {
+            id: 206,
+            emoji: "🦁",
+            situation: "멋진 갈기의 동물의 왕",
+            jp: "ライオン",
+            pron: "라이온",
+            kr: "사자",
+            tip: "영어 'Lion'에서 온 말이라서 가타카나(ライオン)로 적어요."
+          },
+          {
+            id: 207,
+            emoji: "🐼",
+            situation: "대나무를 좋아하는 친구",
+            jp: "パンダ",
+            pron: "판다",
+            kr: "판다",
+            tip: "한국어 발음과 똑같아서 외우기 쉬워요! 가타카나로 'パンダ'라고 써요."
+          },
+          {
+            id: 208,
+            emoji: "🐵",
+            situation: "나무를 잘 타는 장난꾸러기",
+            jp: "さる",
+            pron: "사루",
+            kr: "원숭이",
+            tip: "일본 원숭이는 겨울에 따뜻한 온천에 들어가는 것으로 유명해요!"
+          },
+          {
+            id: 209,
+            emoji: "🐦",
+            situation: "하늘을 훨훨 나는 친구",
+            jp: "とり",
+            pron: "토리",
+            kr: "새",
+            tip: "병아리는 'ひよこ(히요코)', 닭은 'にわとり(니와토리)'라고 불러요."
+          },
+          {
+            id: 210,
+            emoji: "🐟",
+            situation: "물속에서 헤엄치는 친구",
+            jp: "さかな",
+            pron: "사카나",
+            kr: "물고기",
+            tip: "금붕어는 'きんぎょ(킨교)'라고 부른답니다!"
+          }
+        ]
+      },
+      numbers: {
+        title: "숫자 세기",
+        badge: "4단계 숫자 세기 1~10",
+        cards: [
+          {
+            id: 301,
+            emoji: "1️⃣",
+            situation: "숫자 1",
+            jp: "いち",
+            pron: "이치",
+            kr: "1 (일)",
+            tip: "달리기 출발할 때 'いち、に、さん！(이치, 니, 산!)' 하고 세어 보세요."
+          },
+          {
+            id: 302,
+            emoji: "2️⃣",
+            situation: "숫자 2",
+            jp: "に",
+            pron: "니",
+            kr: "2 (이)",
+            tip: "짧고 경쾌하게 '니'라고 발음해요. 브이(V) 포즈와 함께 외쳐보세요!"
+          },
+          {
+            id: 303,
+            emoji: "3️⃣",
+            situation: "숫자 3",
+            jp: "さん",
+            pron: "산",
+            kr: "3 (삼)",
+            tip: "우리말 '산'과 소리가 똑같아서 가장 외우기 쉬운 숫자예요."
+          },
+          {
+            id: 304,
+            emoji: "4️⃣",
+            situation: "숫자 4",
+            jp: "よん / し",
+            pron: "욘 / 시",
+            kr: "4 (사)",
+            tip: "숫자를 셀 때는 보통 'よん(욘)'을 더 많이 쓰고, 4월(しがつ)에는 'し'를 써요."
+          },
+          {
+            id: 305,
+            emoji: "5️⃣",
+            situation: "숫자 5",
+            jp: "ご",
+            pron: "고",
+            kr: "5 (오)",
+            tip: "한 손가락 다섯 개를 쫙 펴면서 'ご(고)!'라고 말해 보세요."
+          },
+          {
+            id: 306,
+            emoji: "6️⃣",
+            situation: "숫자 6",
+            jp: "ろく",
+            pron: "로쿠",
+            kr: "6 (육)",
+            tip: "6부터 10까지 리듬을 타며 '로쿠, 나나, 하치, 큐-, 쥬-'로 연결해 보세요!"
+          },
+          {
+            id: 307,
+            emoji: "7️⃣",
+            situation: "숫자 7",
+            jp: "なな / しち",
+            pron: "나나 / 시치",
+            kr: "7 (칠)",
+            tip: "행운의 7은 보통 'なな(나나)'를 많이 쓰고, 7월(しちがつ)에는 'しち'를 써요."
+          },
+          {
+            id: 308,
+            emoji: "8️⃣",
+            situation: "숫자 8",
+            jp: "はち",
+            pron: "하치",
+            kr: "8 (팔)",
+            tip: "벌을 뜻하는 단어 'はち(하치)'와 발음이 똑같아요!"
+          },
+          {
+            id: 309,
+            emoji: "9️⃣",
+            situation: "숫자 9",
+            jp: "きゅう / く",
+            pron: "큐- / 쿠",
+            kr: "9 (구)",
+            tip: "평소 숫자 세기에는 'きゅう(큐-)'를 주로 쓰고, 9월(くがつ)에는 'く'를 써요."
+          },
+          {
+            id: 310,
+            emoji: "🔟",
+            situation: "숫자 10",
+            jp: "じゅう",
+            pron: "쥬-",
+            kr: "10 (십)",
+            tip: "두 손가락 열 개를 모두 펴면서 길게 'じゅう(쥬-)!'라고 외쳐보세요."
+          }
+        ]
+      },
+      counters: {
+        title: "개수 세기",
+        badge: "5단계 물건 개수 세기 1~10개",
+        cards: [
+          {
+            id: 401,
+            emoji: "🍎",
+            situation: "물건 1개 세기",
+            jp: "ひとつ",
+            pron: "히토츠",
+            kr: "1개 / 한 개",
+            tip: "사과 1개, 사탕 1개처럼 작은 물건의 개수를 셀 때 쓰는 가장 기본 표현이에요!"
+          },
+          {
+            id: 402,
+            emoji: "🍒",
+            situation: "물건 2개 세기",
+            jp: "ふたつ",
+            pron: "후타츠",
+            kr: "2개 / 두 개",
+            tip: "히토츠(1개) - 후타츠(2개) 리듬으로 입에 익혀보세요."
+          },
+          {
+            id: 403,
+            emoji: "🍡",
+            situation: "물건 3개 세기",
+            jp: "みっつ",
+            pron: "밋츠",
+            kr: "3개 / 세 개",
+            tip: "가운데 작은 'っ'가 들어가서 잠깐 멈췄다가 '밋-츠!' 하고 힘주어 발음해요."
+          },
+          {
+            id: 404,
+            emoji: "🍀",
+            situation: "물건 4개 세기",
+            jp: "よっつ",
+            pron: "욧츠",
+            kr: "4개 / 네 개",
+            tip: "작은 'っ' 받침을 살려 '욧-츠!'라고 경쾌하게 발음해요."
+          },
+          {
+            id: 405,
+            emoji: "⭐",
+            situation: "물건 5개 세기",
+            jp: "いつつ",
+            pron: "이츠츠",
+            kr: "5개 / 다섯 개",
+            tip: "'츠'가 두 번 연속 나와요! '이-츠-츠' 하고 또박또박 말해 보세요."
+          },
+          {
+            id: 406,
+            emoji: "🧁",
+            situation: "물건 6개 세기",
+            jp: "むっつ",
+            pron: "뭇츠",
+            kr: "6개 / 여섯 개",
+            tip: "작은 'っ'가 들어가서 '뭇-츠!'라고 짧고 강하게 발음해요."
+          },
+          {
+            id: 407,
+            emoji: "🌈",
+            situation: "물건 7개 세기",
+            jp: "ななつ",
+            pron: "나나츠",
+            kr: "7개 / 일곱 개",
+            tip: "숫자 7(なな) 뒤에 'つ(츠)'만 붙이면 7개가 돼서 외우기 쉬워요!"
+          },
+          {
+            id: 408,
+            emoji: "🐙",
+            situation: "물건 8개 세기",
+            jp: "やっつ",
+            pron: "얏츠",
+            kr: "8개 / 여덟 개",
+            tip: "문어 다리 8개! 작은 'っ'를 살려 '얏-츠!'라고 발음해요."
+          },
+          {
+            id: 409,
+            emoji: "🎈",
+            situation: "물건 9개 세기",
+            jp: "ここのつ",
+            pron: "코코노츠",
+            kr: "9개 / 아홉 개",
+            tip: "'코코노츠'는 리듬감이 재미있어서 몇 번 따라 하면 금방 외워져요."
+          },
+          {
+            id: 410,
+            emoji: "🎁",
+            situation: "물건 10개 세기",
+            jp: "とお",
+            pron: "토-",
+            kr: "10개 / 열 개",
+            tip: "중요! 1개~9개는 모두 '~つ'로 끝나지만, 10개만 'つ'가 없이 'とお(토-)'라고 읽어요!"
+          }
+        ]
+      },
+      colors: {
+        title: "색깔",
+        badge: "6단계 알록달록 색깔 8단어",
+        cards: [
+          {
+            id: 501,
+            emoji: "🔴",
+            situation: "사과와 소방차 색깔",
+            jp: "あか",
+            pron: "아카",
+            kr: "빨강",
+            tip: "뒤에 'い'를 붙여 'あかい(아카이)'라고 하면 '빨갛다 / 빨간'이라는 뜻이 돼요!"
+          },
+          {
+            id: 502,
+            emoji: "🔵",
+            situation: "맑은 하늘과 바다 색깔",
+            jp: "あお",
+            pron: "아오",
+            kr: "파랑",
+            tip: "파란 하늘은 'あおい そら(아오이 소라)'라고 불러요."
+          },
+          {
+            id: 503,
+            emoji: "🟡",
+            situation: "병아리와 바나나 색깔",
+            jp: "きいろ",
+            pron: "키이로",
+            kr: "노랑",
+            tip: "노란색 물건을 가리키며 'きいろい！(키이로이 / 노랗다!)'라고 말해보세요."
+          },
+          {
+            id: 504,
+            emoji: "🟢",
+            situation: "나뭇잎과 풀밭 색깔",
+            jp: "みどり",
+            pron: "미도리",
+            kr: "초록",
+            tip: "초록색을 뜻하는 예쁜 단어로 일본 사람 이름으로도 많이 쓰여요."
+          },
+          {
+            id: 505,
+            emoji: "⚪",
+            situation: "하얀 눈과 구름 색깔",
+            jp: "しろ",
+            pron: "시로",
+            kr: "하양",
+            tip: "만화 <짱구는 못말려>의 강아지 '흰둥이'의 일본 이름도 'シロ(시로)'예요!"
+          },
+          {
+            id: 506,
+            emoji: "⚫",
+            situation: "밤하늘과 까마귀 색깔",
+            jp: "くろ",
+            pron: "쿠로",
+            kr: "검정",
+            tip: "검은 고양이는 'くろねこ(쿠로네코)'라고 부른답니다."
+          },
+          {
+            id: 507,
+            emoji: "🩷",
+            situation: "벚꽃과 복숭아 색깔",
+            jp: "ピンク",
+            pron: "핑크",
+            kr: "분홍",
+            tip: "영어 'Pink'에서 온 외래어라서 가타카나(ピンク)로 적어요."
+          },
+          {
+            id: 508,
+            emoji: "🟠",
+            situation: "귤과 당근 색깔",
+            jp: "オレンジ",
+            pron: "오렌지",
+            kr: "주황",
+            tip: "과일 오렌지와 주황색 모두 똑같이 'オレンジ'라고 해요."
+          }
+        ]
+      },
+      food: {
+        title: "음식과 과일",
+        badge: "7단계 맛있는 음식과 과일 8단어",
+        cards: [
+          {
+            id: 601,
+            emoji: "🍎",
+            situation: "아삭아삭 빨간 과일",
+            jp: "りんご",
+            pron: "링고",
+            kr: "사과",
+            tip: "일본 끝말잇기(しりとり)에서 가장 자주 등장하는 대표 단어예요!"
+          },
+          {
+            id: 602,
+            emoji: "🍌",
+            situation: "길쭉하고 달콤한 과일",
+            jp: "バナナ",
+            pron: "바나나",
+            kr: "바나나",
+            tip: "우리말 발음과 거의 똑같아서 외우기 아주 쉬워요. 가타카나로 써요."
+          },
+          {
+            id: 603,
+            emoji: "🍓",
+            situation: "새콤달콤 인기 과일",
+            jp: "いちご",
+            pron: "이치고",
+            kr: "딸기",
+            tip: "숫자 1(いち)과 5(ご)를 합친 소리와 같아서 외우기 재미있어요!"
+          },
+          {
+            id: 604,
+            emoji: "💧",
+            situation: "목마를 때 마시는 것",
+            jp: "みず",
+            pron: "미즈",
+            kr: "물",
+            tip: "식당에서 물을 부탁할 땐 'おみず ください(오미즈 쿠다사이)'라고 해요."
+          },
+          {
+            id: 605,
+            emoji: "🥛",
+            situation: "키가 쑥쑥 크는 음료",
+            jp: "ぎゅうにゅう",
+            pron: "규-뉴-",
+            kr: "우유",
+            tip: "길게 늘여서 '규-뉴-'라고 발음해요. 영어식으로는 'ミルク(미루쿠)'라고도 해요."
+          },
+          {
+            id: 606,
+            emoji: "🍞",
+            situation: "고소하고 부드러운 간식",
+            jp: "パン",
+            pron: "팡",
+            kr: "빵",
+            tip: "식빵은 'しょくパン(쇼쿠팡)', 단팥빵은 'あんパン(앙팡)'이라고 불러요!"
+          },
+          {
+            id: 607,
+            emoji: "🍚",
+            situation: "매일 먹는 따끈한 식사",
+            jp: "ごはん",
+            pron: "고항",
+            kr: "밥 / 식사",
+            tip: "아침밥은 'あさごはん(아사고항)', 저녁밥은 'ばんごはん(방고항)'이에요."
+          },
+          {
+            id: 608,
+            emoji: "🍪",
+            situation: "신나는 간식 시간",
+            jp: "おかし",
+            pron: "오카시",
+            kr: "과자 / 간식",
+            tip: "과자 가게는 'おかしやさん(오카시야상)'이라고 부른답니다."
+          }
+        ]
+      },
+      days: {
+        title: "요일",
+        badge: "8단계 일주일 요일 노래 7단어",
+        cards: [
+          {
+            id: 701,
+            emoji: "🌙",
+            situation: "한 주의 시작 (달 월)",
+            jp: "げつようび",
+            pron: "게츠요-비",
+            kr: "월요일",
+            tip: "요일 뒤에는 모두 '~ようび(요-비)'가 붙어요. 월·화·수·목·금·토·일 리듬을 타보세요!"
+          },
+          {
+            id: 702,
+            emoji: "🔥",
+            situation: "일주일의 둘째 날 (불 화)",
+            jp: "かようび",
+            pron: "카요-비",
+            kr: "화요일",
+            tip: "한자로는 '火曜日'라고 써요. 불(火)처럼 에너지 넘치는 화요일!"
+          },
+          {
+            id: 703,
+            emoji: "💧",
+            situation: "일주일의 가운데 날 (물 수)",
+            jp: "すいようび",
+            pron: "스이요-비",
+            kr: "수요일",
+            tip: "한자로는 '水曜日'라고 써요. 물(水)처럼 시원한 수요일!"
+          },
+          {
+            id: 704,
+            emoji: "🌳",
+            situation: "일주일의 넷째 날 (나무 목)",
+            jp: "もくようび",
+            pron: "모쿠요-비",
+            kr: "목요일",
+            tip: "한자로는 '木曜日'라고 써요. 나무(木)처럼 쑥쑥 자라는 목요일!"
+          },
+          {
+            id: 705,
+            emoji: "✨",
+            situation: "주말이 기다려지는 날 (쇠 금)",
+            jp: "きんようび",
+            pron: "킨요-비",
+            kr: "금요일",
+            tip: "한자로는 '金曜日'라고 써요. 반짝반짝 금빛 금요일!"
+          },
+          {
+            id: 706,
+            emoji: "⛰️",
+            situation: "신나는 주말 첫날 (흙 토)",
+            jp: "どようび",
+            pron: "도요-비",
+            kr: "토요일",
+            tip: "한자로는 '土曜日'라고 써요. 학교에 가지 않는 즐거운 토요일!"
+          },
+          {
+            id: 707,
+            emoji: "☀️",
+            situation: "가족과 쉬는 휴일 (해 일)",
+            jp: "にちようび",
+            pron: "니치요-비",
+            kr: "일요일",
+            tip: "한자로는 '日曜日'라고 써요. 해(日)가 반짝이는 일요일!"
+          }
+        ]
+      },
+      body: {
+        title: "몸 부위",
+        badge: "9단계 우리 몸 가리키기 8단어",
+        cards: [
+          {
+            id: 801,
+            emoji: "🙆",
+            situation: "생각을 하는 곳",
+            jp: "あたま",
+            pron: "아타마",
+            kr: "머리",
+            tip: "일본 동요 'あたま・かた・ひざ・ぽん(머리 어깨 무릎 발)' 놀이로 익혀보세요!"
+          },
+          {
+            id: 802,
+            emoji: "👀",
+            situation: "반짝반짝 보는 곳",
+            jp: "め",
+            pron: "메",
+            kr: "눈",
+            tip: "한 글자로 짧아서 외우기 쉬워요! 안경은 'めがね(메가네)'라고 해요."
+          },
+          {
+            id: 803,
+            emoji: "👃",
+            situation: "킁킁 냄새 맡는 곳",
+            jp: "はな",
+            pron: "하나",
+            kr: "코",
+            tip: "꽃을 뜻하는 'はな(하나)'와 발음이 똑같아요. 코끼리 코는 'ぞうの はな'!"
+          },
+          {
+            id: 804,
+            emoji: "👄",
+            situation: "맛있게 먹고 말하는 곳",
+            jp: "くち",
+            pron: "쿠치",
+            kr: "입",
+            tip: "입을 크게 벌릴 땐 'おおきな くち(오-키나 쿠치)'라고 말해요."
+          },
+          {
+            id: 805,
+            emoji: "👂",
+            situation: "소리를 잘 듣는 곳",
+            jp: "みみ",
+            pron: "미미",
+            kr: "귀",
+            tip: "'미미' 두 번 반복되는 귀여운 소리라서 아이들이 금방 외워요!"
+          },
+          {
+            id: 806,
+            emoji: "✋",
+            situation: "반갑게 흔들고 잡는 곳",
+            jp: "て",
+            pron: "테",
+            kr: "손",
+            tip: "손을 씻을 땐 'てを あらう(테오 아라우)'라고 말해요."
+          },
+          {
+            id: 807,
+            emoji: "🦶",
+            situation: "씩씩하게 걷고 달리는 곳",
+            jp: "あし",
+            pron: "아시",
+            kr: "발 / 다리",
+            tip: "일본어 'あし'는 발과 다리를 모두 가리키는 편리한 단어예요."
+          },
+          {
+            id: 808,
+            emoji: "🤰",
+            situation: "꼬르륵 소리가 나는 곳",
+            jp: "おなか",
+            pron: "오나카",
+            kr: "배",
+            tip: "배고플 때 쓰는 필수 회화: 'おなか すいた！(오나카 스이타 / 배고파!)'"
+          }
+        ]
+      },
+      school: {
+        title: "학용품",
+        badge: "10단계 가방 속 학용품 6단어",
+        cards: [
+          {
+            id: 901,
+            emoji: "📕",
+            situation: "재미있는 이야기가 담긴 것",
+            jp: "ほん",
+            pron: "홍",
+            kr: "책",
+            tip: "그림책은 'えほん(에홍)', 서점은 'ほんやさん(홍야상)'이라고 불러요."
+          },
+          {
+            id: 902,
+            emoji: "✏️",
+            situation: "사각사각 글씨 쓰는 도구",
+            jp: "えんぴつ",
+            pron: "엔피츠",
+            kr: "연필",
+            tip: "색연필은 앞에 색깔(いろ)을 붙여서 'いろえんぴつ(이로엔피츠)'라고 해요!"
+          },
+          {
+            id: 903,
+            emoji: "🧽",
+            situation: "틀린 글씨를 쓱싹 지우는 도구",
+            jp: "けしゴム",
+            pron: "케시고무",
+            kr: "지우개",
+            tip: "'지우다(けす)' + '고무(ゴム)'가 합쳐져 '지우는 고무(けしゴム)'가 되었어요!"
+          },
+          {
+            id: 904,
+            emoji: "📓",
+            situation: "필기하고 그림 그리는 공책",
+            jp: "ノート",
+            pron: "노-토",
+            kr: "공책 / 노트",
+            tip: "영어 'Note'에서 온 외래어라서 가타카나(ノート)로 써요."
+          },
+          {
+            id: 905,
+            emoji: "🎒",
+            situation: "학용품을 쏙 넣는 것",
+            jp: "かばん",
+            pron: "카방",
+            kr: "가방",
+            tip: "우리말 '가방'과 소리가 거의 똑같아서 한 번 들으면 절대 안 잊어버려요!"
+          },
+          {
+            id: 906,
+            emoji: "⏰",
+            situation: "째깍째깍 시간을 알려주는 것",
+            jp: "とけい",
+            pron: "토케이",
+            kr: "시계",
+            tip: "손목시계는 'うでどけい(우데도케이)', 알람시계는 'めざましどけい'라고 해요."
+          }
+        ]
+      },
+      emotions: {
+        title: "감정·상태 형용사",
+        badge: "11단계 감정과 상태 표현 8단어",
+        cards: [
+          {
+            id: 1001,
+            emoji: "😄",
+            situation: "선물을 받거나 칭찬받았을 때",
+            jp: "うれしい",
+            pron: "우레시이",
+            kr: "기쁘다",
+            tip: "기분 좋은 일이 생겼을 때 활짝 웃으며 'うれしい！(우레시이!)' 하고 외쳐보세요."
+          },
+          {
+            id: 1002,
+            emoji: "🥳",
+            situation: "놀이나 수업이 신날 때",
+            jp: "たのしい",
+            pron: "타노시이",
+            kr: "즐겁다 / 재미있다",
+            tip: "친구들과 신나게 놀고 나서 'たのしかった！(타노시캇타 / 즐거웠어!)'라고 말할 수 있어요."
+          },
+          {
+            id: 1003,
+            emoji: "😢",
+            situation: "눈물이 날 것처럼 속상할 때",
+            jp: "かなしい",
+            pron: "카나시이",
+            kr: "슬프다",
+            tip: "슬픈 영화를 보거나 마음이 아플 때 쓰는 표현이에요."
+          },
+          {
+            id: 1004,
+            emoji: "🥰",
+            situation: "강아지나 인형을 보았을 때",
+            jp: "かわいい",
+            pron: "카와이이",
+            kr: "귀엽다",
+            tip: "앞에서 배운 동물 단어 뒤에 붙여서 'ねこが かわいい(고양이가 귀여워)!'처럼 써보세요!"
+          },
+          {
+            id: 1005,
+            emoji: "😎",
+            situation: "번쩍번쩍 근사할 때",
+            jp: "かっこいい",
+            pron: "캇코이이",
+            kr: "멋있다 / 잘생겼다",
+            tip: "작은 'っ' 받침을 살려 '캇-코이이!'라고 힘주어 발음해요."
+          },
+          {
+            id: 1006,
+            emoji: "🐘",
+            situation: "코끼리처럼 덩치가 클 때",
+            jp: "おおきい",
+            pron: "오-키이",
+            kr: "크다",
+            tip: "'おお(오-)'를 길게 늘여서 발음해요! 'おおきい ぞう(큰 코끼리)'처럼 명사를 꾸밀 수도 있어요."
+          },
+          {
+            id: 1007,
+            emoji: "🐜",
+            situation: "개미나 아기처럼 조그마할 때",
+            jp: "ちいさい",
+            pron: "치이사이",
+            kr: "작다",
+            tip: "'おおきい(크다)'의 반대말이에요! 두 손으로 작은 모양을 만들며 외워보세요."
+          },
+          {
+            id: 1008,
+            emoji: "🌡️",
+            situation: "날씨가 덥거나 추울 때",
+            jp: "あつい / さむい",
+            pron: "아츠이 / 사무이",
+            kr: "덥다 / 춥다",
+            tip: "여름에는 땀을 닦으며 'あつい！(더워!)', 겨울에는 손을 비비며 'さむい！(추워!)'라고 해요."
+          }
+        ]
+      },
+      actions: {
+        title: "기초 동작",
+        badge: "12단계 매일 하는 기초 동작 8단어",
+        cards: [
+          {
+            id: 1101,
+            emoji: "🍽️",
+            situation: "맛있는 밥을 냠냠",
+            jp: "たべる",
+            pron: "타베루",
+            kr: "먹다",
+            tip: "'りんごを たべる(사과를 먹다)', 'ごはんを たべる(밥을 먹다)'처럼 음식 단어와 짝꿍이에요!"
+          },
+          {
+            id: 1102,
+            emoji: "🥤",
+            situation: "물이나 우유를 꿀꺽꿀꺽",
+            jp: "のむ",
+            pron: "노무",
+            kr: "마시다",
+            tip: "'みずを のむ(물을 마시다)', 'ぎゅうにゅうを のむ(우유를 마시다)'로 연결해 보세요."
+          },
+          {
+            id: 1103,
+            emoji: "👀",
+            situation: "책이나 TV를 눈으로",
+            jp: "みる",
+            pron: "미루",
+            kr: "보다",
+            tip: "눈을 뜻하는 'め(메)'와 함께 외우면 금방 기억나요!"
+          },
+          {
+            id: 1104,
+            emoji: "🎧",
+            situation: "음악이나 이야기를 귀로",
+            jp: "きく",
+            pron: "키쿠",
+            kr: "듣다 / 묻다",
+            tip: "귀를 기울이며 'よく きく(잘 듣다)'처럼 쓸 수 있어요."
+          },
+          {
+            id: 1105,
+            emoji: "🚶",
+            situation: "학교나 공원으로 출발",
+            jp: "いく",
+            pron: "이쿠",
+            kr: "가다",
+            tip: "'がっこうに いく(학교에 가다)'처럼 장소 단어와 함께 자주 쓰여요."
+          },
+          {
+            id: 1106,
+            emoji: "🏃",
+            situation: "이쪽으로 다가올 때",
+            jp: "くる",
+            pron: "쿠루",
+            kr: "오다",
+            tip: "'いく(가다)'의 반대말이에요! 친구가 우리 집에 놀러 올 때 'ともだちが くる'라고 해요."
+          },
+          {
+            id: 1107,
+            emoji: "😴",
+            situation: "이불 덮고 쿨쿨",
+            jp: "ねる",
+            pron: "네루",
+            kr: "자다 / 눕다",
+            tip: "밤에 인사할 때 쓰는 'おやすみ(잘 자)'와 함께 외워두면 좋아요."
+          },
+          {
+            id: 1108,
+            emoji: "⚽",
+            situation: "친구들과 신나게",
+            jp: "あそぶ",
+            pron: "아소부",
+            kr: "놀다",
+            tip: "방과 후에 'いっしょに あそぼう！(같이 놀자!)' 하고 친구를 초대해 보세요!"
+          }
+        ]
+      },
+      weather: {
+        title: "날씨·계절",
+        badge: "13단계 날씨와 사계절 8단어",
+        cards: [
+          {
+            id: 1201,
+            emoji: "☀️",
+            situation: "구름 없이 해가 쨍쨍한 날씨",
+            jp: "はれ",
+            pron: "하레",
+            kr: "맑음",
+            tip: "창밖을 보며 'きょうは はれ！(오늘은 맑음!)' 하고 아침 인사를 해보세요."
+          },
+          {
+            id: 1202,
+            emoji: "☔",
+            situation: "우산을 쓰고 나가는 날씨",
+            jp: "あめ",
+            pron: "아메",
+            kr: "비",
+            tip: "비가 내릴 때는 'あめが ふる(비가 내리다)'라고 말해요. (사탕도 발음이 같은 'あめ'예요!)"
+          },
+          {
+            id: 1203,
+            emoji: "⛄",
+            situation: "하얀 눈이 펑펑 내리는 날씨",
+            jp: "ゆき",
+            pron: "유키",
+            kr: "눈",
+            tip: "눈사람은 일본어로 'ゆきだるま(유키다루마 / 눈 오뚝이)'라고 불러요!"
+          },
+          {
+            id: 1204,
+            emoji: "☁️",
+            situation: "하늘에 구름이 가득한 날씨",
+            jp: "くもり",
+            pron: "쿠모리",
+            kr: "흐림",
+            tip: "구름은 'くも(쿠모)', 흐린 날씨는 'くもり(쿠모리)'라고 해요."
+          },
+          {
+            id: 1205,
+            emoji: "🌸",
+            situation: "예쁜 벚꽃이 피는 계절",
+            jp: "はる",
+            pron: "하루",
+            kr: "봄",
+            tip: "봄바람은 'はるかぜ(하루카제)', 봄방학은 'はるやすみ(하루야스미)'예요!"
+          },
+          {
+            id: 1206,
+            emoji: "🌻",
+            situation: "시원한 바다와 수박의 계절",
+            jp: "なつ",
+            pron: "나츠",
+            kr: "여름",
+            tip: "신나는 여름방학은 'なつやすみ(나츠야스미)'라고 부른답니다."
+          },
+          {
+            id: 1207,
+            emoji: "🍁",
+            situation: "알록달록 단풍이 드는 계절",
+            jp: "あき",
+            pron: "아키",
+            kr: "가을",
+            tip: "하늘이 높고 독서하기 좋은 계절 'あき(아키)'!"
+          },
+          {
+            id: 1208,
+            emoji: "❄️",
+            situation: "눈싸움하고 스키 타는 계절",
+            jp: "ふゆ",
+            pron: "후유",
+            kr: "겨울",
+            tip: "겨울방학은 'ふゆやすみ(후유야스미)'예요! 봄·여름·가을·겨울을 이어 외워보세요."
+          }
+        ]
+      },
+      vehicles: {
+        title: "탈것",
+        badge: "14단계 신나는 탈것 6단어",
+        cards: [
+          {
+            id: 1301,
+            emoji: "🚗",
+            situation: "부릉부릉 도로를 달리는 것",
+            jp: "くるま",
+            pron: "쿠루마",
+            kr: "자동차",
+            tip: "경찰차는 'パトカー(파토카-)', 소방차는 'しょうぼうしゃ(쇼-보-샤)'라고 해요."
+          },
+          {
+            id: 1302,
+            emoji: "🚃",
+            situation: "칙칙폭폭 철길을 달리는 것",
+            jp: "でんしゃ",
+            pron: "덴샤",
+            kr: "전철 / 기차",
+            tip: "일본 여행을 가면 가장 많이 타게 되는 교통수단 'でんしゃ(덴샤)'예요!"
+          },
+          {
+            id: 1303,
+            emoji: "🚌",
+            situation: "정류장에서 다 같이 타는 것",
+            jp: "バス",
+            pron: "바스",
+            kr: "버스",
+            tip: "영어 'Bus'에서 온 말이라 가타카나(バス)로 쓰고 '바스'라고 발음해요."
+          },
+          {
+            id: 1304,
+            emoji: "✈️",
+            situation: "구름 위 하늘을 날아가는 것",
+            jp: "ひこうき",
+            pron: "히코-키",
+            kr: "비행기",
+            tip: "'こう(코-)' 부분을 길게 발음해요! 공항은 'くうこう(쿠-코-)'라고 해요."
+          },
+          {
+            id: 1305,
+            emoji: "🚢",
+            situation: "파도를 가르며 바다를 건너는 것",
+            jp: "ふね",
+            pron: "후네",
+            kr: "배",
+            tip: "큰 배도, 작은 나룻배도 모두 'ふね(후네)'라고 불러요."
+          },
+          {
+            id: 1306,
+            emoji: "🚲",
+            situation: "페달을 밟아 씽씽 달리는 것",
+            jp: "じてんしゃ",
+            pron: "지텐샤",
+            kr: "자전거",
+            tip: "한자로 '自転車'라고 쓰며, 아이들이 가장 좋아하는 동네 탈것이에요!"
+          }
+        ]
+      },
+      places: {
+        title: "장소",
+        badge: "15단계 우리 동네 장소 7단어",
+        cards: [
+          {
+            id: 1401,
+            emoji: "🏠",
+            situation: "가족과 함께 사는 곳",
+            jp: "いえ / うち",
+            pron: "이에 / 우치",
+            kr: "집",
+            tip: "건물 모양의 집은 'いえ(이에)', 우리 가족이 사는 포근한 집은 'うち(우치)'를 많이 써요."
+          },
+          {
+            id: 1402,
+            emoji: "🏫",
+            situation: "친구들과 공부하고 급식 먹는 곳",
+            jp: "がっこう",
+            pron: "갓코-",
+            kr: "학교",
+            tip: "작은 'っ'와 길게 발음하는 'こう(코-)'를 살려 '갓-코-!'라고 발음해요."
+          },
+          {
+            id: 1403,
+            emoji: "🛝",
+            situation: "미끄럼틀과 그네가 있는 곳",
+            jp: "こうえん",
+            pron: "코-엔",
+            kr: "공원",
+            tip: "'こう(코-)'를 길게 발음해요! 'こうえんで あそぶ(공원에서 놀다)'처럼 써보세요."
+          },
+          {
+            id: 1404,
+            emoji: "🏥",
+            situation: "아플 때 의사 선생님을 만나는 곳",
+            jp: "びょういん",
+            pron: "뵤-인",
+            kr: "병원",
+            tip: "'びょう(뵤-)'를 길게 발음해요! (짧게 'びよういん(비요-인)'이라고 하면 '미용실'이 되니 주의!)"
+          },
+          {
+            id: 1405,
+            emoji: "📚",
+            situation: "조용히 책을 읽고 빌리는 곳",
+            jp: "としょかん",
+            pron: "토쇼칸",
+            kr: "도서관",
+            tip: "책(ほん)이 가득 모여 있는 곳 'としょかん(토쇼칸)'!"
+          },
+          {
+            id: 1406,
+            emoji: "🛒",
+            situation: "맛있는 과자와 반찬을 사는 곳",
+            jp: "スーパー",
+            pron: "스-파-",
+            kr: "슈퍼마켓 / 마트",
+            tip: "영어 'Supermarket'을 줄여서 가타카나로 'スーパー(스-파-)'라고 불러요."
+          },
+          {
+            id: 1407,
+            emoji: "🏪",
+            situation: "언제든 간식과 음료를 살 수 있는 곳",
+            jp: "コンビニ",
+            pron: "콘비니",
+            kr: "편의점",
+            tip: "영어 'Convenience store'를 줄여서 'コンビニ(콘비니)'라고 불러요. 일본 여행 갈 때 가장 자주 들르는 곳이에요!"
+          }
+        ]
+      },
+      countries: {
+        title: "나라명",
+        badge: "16단계 세계 여러 나라 이름 8단어",
+        cards: [
+          {
+            id: 1501,
+            emoji: "🇰🇷",
+            situation: "우리가 살고 있는 자랑스런 나라",
+            jp: "かんこく",
+            pron: "칸코쿠",
+            kr: "한국",
+            tip: "뒤에 'じん(진)'을 붙이면 'かんこくじん(한국인)', 'ご(고)'를 붙이면 'かんこくご(한국어)'가 돼요!"
+          },
+          {
+            id: 1502,
+            emoji: "🇯🇵",
+            situation: "가깝고 친근한 이웃 나라",
+            jp: "にほん",
+            pron: "니혼",
+            kr: "일본",
+            tip: "'にっぽん(닛폰)'이라고 읽기도 해요. 일본어는 'にほんご(니혼고)'라고 부릅니다!"
+          },
+          {
+            id: 1503,
+            emoji: "🇺🇸",
+            situation: "자유의 여신상이 있는 나라",
+            jp: "アメリカ",
+            pron: "아메리카",
+            kr: "미국",
+            tip: "외래어라서 가타카나(アメリカ)로 적어요! 영어는 'えいご(에이고)'라고 해요."
+          },
+          {
+            id: 1504,
+            emoji: "🇨🇳",
+            situation: "만리장성과 판다의 나라",
+            jp: "ちゅうごく",
+            pron: "츄-고쿠",
+            kr: "중국",
+            tip: "'ちゅう(츄-)'를 길게 발음해요! 중국어는 'ちゅうごくご(츄-고쿠고)'라고 해요."
+          },
+          {
+            id: 1505,
+            emoji: "🇫🇷",
+            situation: "에펠탑과 맛있는 빵의 나라",
+            jp: "フランス",
+            pron: "후란스",
+            kr: "프랑스",
+            tip: "일본어에는 'F' 발음이 없어서 '후' 소리로 'フランス(후란스)'라고 발음해요!"
+          },
+          {
+            id: 1506,
+            emoji: "🇬🇧",
+            situation: "빅벤과 빨간 2층 버스의 나라",
+            jp: "イギリス",
+            pron: "이기리스",
+            kr: "영국",
+            tip: "영어 'England'가 아니라 옛 포르투갈어에서 온 말이라 가타카나로 'イギリス(이기리스)'라고 불러요."
+          },
+          {
+            id: 1507,
+            emoji: "🇦🇺",
+            situation: "코알라와 캥거루가 사는 나라",
+            jp: "オーストラリア",
+            pron: "오-스토라리아",
+            kr: "호주",
+            tip: "영어 'Australia'에서 온 말로, 길지만 리듬을 타며 '오-스토라리아'라고 읽어보세요!"
+          },
+          {
+            id: 1508,
+            emoji: "🇨🇦",
+            situation: "빨간 단풍잎 국기의 나라",
+            jp: "カナダ",
+            pron: "카나다",
+            kr: "캐나다",
+            tip: "우리말 '캐나다'와 비슷하게 'カナダ(카나다)'라고 읽고 가타카나로 써요."
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "jp_kids_flashcards_mastered_v2";
+    const TOTAL_ALL_CARDS = Object.values(DECKS).reduce((acc, deck) => acc + deck.cards.length, 0);
+
+    let state = {
+      category: "emotions",
+      mode: "cards", // 'cards' | 'quiz' | 'list'
+      filter: "all", // 'all' | 'learning' | 'mastered'
+      deckIds: DECKS.emotions.cards.map(c => c.id),
+      currentIdx: 0,
+      isFlipped: false,
+      showFrontPron: true,
+      masteredIds: new Set(),
+      quiz: {
+        currentCard: null,
+        answered: false,
+        score: 0,
+        streak: 0
+      }
+    };
+
+    // 저장된 학습 진도 불러오기
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          state.masteredIds = new Set(parsed);
+        }
+      }
+    } catch (e) {}
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.masteredIds]));
+      } catch (e) {}
+    }
+
+    function getCurrentDeck() {
+      return DECKS[state.category] || DECKS.emotions;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function speakJapanese(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저에서는 음성 재생을 지원하지 않아요.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // 슬래시(/)로 병기된 단어는 자연스럽게 끊어 읽도록 쉼표 변환
+        const cleanText = text.replace(/\s*\/\s*/g, "、 ");
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "ja-JP";
+        utter.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices();
+        const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+        if (jpVoice) utter.voice = jpVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("음성을 재생할 수 없어요.");
+      }
+    }
+
+    function getFilteredCards() {
+      const cards = getCurrentDeck().cards;
+      const ordered = state.deckIds.map(id => cards.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "mastered") {
+        return ordered.filter(c => state.masteredIds.has(c.id));
+      }
+      if (state.filter === "learning") {
+        return ordered.filter(c => !state.masteredIds.has(c.id));
+      }
+      return ordered;
+    }
+
+    function updateProgress() {
+      const deck = getCurrentDeck();
+      const total = deck.cards.length;
+      const masteredCount = deck.cards.filter(c => state.masteredIds.has(c.id)).length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      document.getElementById("progress-label").textContent = `${deck.title} 외우기 목표`;
+      document.getElementById("progress-text").textContent = `${masteredCount} / ${total} 외웠어요!`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-learning").textContent = total - masteredCount;
+      document.getElementById("count-mastered").textContent = masteredCount;
+
+      document.getElementById("total-mastered-badge").textContent = `전체 누적 ${state.masteredIds.size} / ${TOTAL_ALL_CARDS}개 외움`;
+    }
+
+    function renderCardView() {
+      updateProgress();
+
+      // 필터 버튼 스타일 업데이트
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? "filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white transition"
+          : "filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition";
+      });
+
+      const list = getFilteredCards();
+      const emptyEl = document.getElementById("empty-filter-state");
+      const stageEl = document.getElementById("card-stage");
+
+      if (list.length === 0) {
+        emptyEl.classList.remove("hidden");
+        stageEl.classList.add("hidden");
+        if (state.filter === "learning") {
+          document.getElementById("empty-title").textContent = `와! '${getCurrentDeck().title}' 주제를 모두 외웠어요!`;
+          document.getElementById("empty-desc").textContent = "연습 중인 카드가 하나도 없어요. 전체 보기나 미니 퀴즈로 복습해 보세요!";
+        } else {
+          document.getElementById("empty-title").textContent = "아직 외운 카드가 없어요";
+          document.getElementById("empty-desc").textContent = "카드를 넘기면서 '외웠어요!' 버튼을 눌러보세요.";
+        }
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      stageEl.classList.remove("hidden");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      const isMastered = state.masteredIds.has(card.id);
+
+      document.getElementById("card-emoji").textContent = card.emoji;
+      document.getElementById("card-situation").textContent = card.situation;
+      document.getElementById("card-index-badge").textContent = `${state.currentIdx + 1} / ${list.length}`;
+      document.getElementById("card-jp").textContent = card.jp;
+
+      const pronFront = document.getElementById("card-pron-front");
+      pronFront.textContent = card.pron;
+      pronFront.style.visibility = state.showFrontPron ? "visible" : "hidden";
+
+      document.getElementById("back-emoji").textContent = card.emoji;
+      document.getElementById("back-jp-small").textContent = card.jp;
+      document.getElementById("card-kr").textContent = card.kr;
+      document.getElementById("card-pron-back").textContent = `[ ${card.pron} ]`;
+      document.getElementById("card-tip").textContent = card.tip;
+
+      const inner = document.getElementById("flashcard-inner");
+      if (state.isFlipped) {
+        inner.classList.add("is-flipped");
+      } else {
+        inner.classList.remove("is-flipped");
+      }
+
+      const btnMastered = document.getElementById("btn-mark-mastered");
+      if (isMastered) {
+        btnMastered.innerHTML = `<i data-lucide="star" class="w-4 h-4 fill-current"></i><span>외운 카드예요!</span>`;
+        btnMastered.className = "order-4 sm:order-3 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-emerald-600 text-white shadow-sm font-bold text-sm transition";
+      } else {
+        btnMastered.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>외웠어요!</span>`;
+        btnMastered.className = "order-4 sm:order-3 flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm font-bold text-sm transition";
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setupQuizQuestion() {
+      const deck = getCurrentDeck();
+      const pool = [...deck.cards];
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = pool
+        .filter(c => c.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      state.quiz.currentCard = target;
+      state.quiz.answered = false;
+
+      document.getElementById("quiz-topic-badge").textContent = `${deck.title} 뜻 맞히기 퀴즈`;
+      document.getElementById("quiz-situation").textContent = `${target.emoji} ${target.situation}`;
+      document.getElementById("quiz-jp").textContent = target.jp;
+      document.getElementById("quiz-pron").textContent = target.pron;
+      document.getElementById("quiz-score").textContent = state.quiz.score;
+      document.getElementById("quiz-streak").textContent = state.quiz.streak;
+
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.classList.add("hidden");
+      document.getElementById("btn-quiz-next").classList.add("hidden");
+
+      const optionsEl = document.getElementById("quiz-options");
+      optionsEl.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/50 text-left font-bold text-slate-800 transition flex items-center justify-between";
+        btn.innerHTML = `<span>${opt.kr}</span><span class="text-lg">${opt.emoji}</span>`;
+        btn.addEventListener("click", () => handleQuizAnswer(opt.id, btn));
+        optionsEl.appendChild(btn);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleQuizAnswer(selectedId, clickedBtn) {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+
+      const target = state.quiz.currentCard;
+      const isCorrect = selectedId === target.id;
+      const feedback = document.getElementById("quiz-feedback");
+      const allBtns = document.querySelectorAll(".quiz-opt-btn");
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.remove("hover:border-indigo-400", "hover:bg-indigo-50/50");
+      });
+
+      if (isCorrect) {
+        state.quiz.score += 10;
+        state.quiz.streak += 1;
+        clickedBtn.className = "quiz-opt-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-900 flex items-center justify-between";
+        feedback.className = "mt-5 p-4 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-800";
+        feedback.textContent = `정답! 🎉 "${target.jp} (${target.pron})" = "${target.kr}"`;
+        if (window.confetti && state.quiz.streak % 3 === 0) {
+          confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+        }
+      } else {
+        state.quiz.streak = 0;
+        clickedBtn.className = "quiz-opt-btn p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-left font-bold text-rose-900 flex items-center justify-between";
+        feedback.className = "mt-5 p-4 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-800";
+        feedback.textContent = `아쉬워요! 정답은 "${target.kr}"입니다.`;
+      }
+
+      document.getElementById("quiz-score").textContent = state.quiz.score;
+      document.getElementById("quiz-streak").textContent = state.quiz.streak;
+      feedback.classList.remove("hidden");
+      document.getElementById("btn-quiz-next").classList.remove("hidden");
+    }
+
+    function renderAllListView() {
+      const deck = getCurrentDeck();
+      const grid = document.getElementById("all-cards-grid");
+      grid.innerHTML = "";
+
+      deck.cards.forEach((card, idx) => {
+        const isMastered = state.masteredIds.has(card.id);
+        const el = document.createElement("div");
+        el.className = `p-4 rounded-2xl bg-white border ${isMastered ? "border-emerald-300 bg-emerald-50/30" : "border-slate-200"} shadow-sm hover:shadow-md transition flex flex-col justify-between gap-2 cursor-pointer`;
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+              ${card.emoji} ${card.situation}
+            </span>
+            ${isMastered ? '<span class="text-xs font-bold text-emerald-600">⭐ 외움</span>' : '<span class="text-xs font-bold text-slate-400">연습 중</span>'}
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div>
+              <p class="jp-font text-2xl font-black text-slate-900">${card.jp}</p>
+              <p class="text-sm font-bold text-indigo-600">${card.pron} · <span class="text-slate-700 font-semibold">${card.kr}</span></p>
+            </div>
+            <button type="button" class="list-speak-btn shrink-0 w-10 h-10 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition" aria-label="${card.jp} 듣기">
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+        `;
+        el.querySelector(".list-speak-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakJapanese(card.jp);
+        });
+        el.addEventListener("click", () => {
+          state.filter = "all";
+          state.deckIds = deck.cards.map(c => c.id);
+          state.currentIdx = idx;
+          state.isFlipped = false;
+          switchMode("cards");
+        });
+        grid.appendChild(el);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      const views = {
+        cards: document.getElementById("view-cards"),
+        quiz: document.getElementById("view-quiz"),
+        list: document.getElementById("view-list")
+      };
+      const tabs = {
+        cards: document.getElementById("tab-cards"),
+        quiz: document.getElementById("tab-quiz"),
+        list: document.getElementById("tab-list")
+      };
+
+      Object.keys(views).forEach(k => {
+        if (k === mode) {
+          views[k].classList.remove("hidden");
+          tabs[k].className = "mode-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm";
+        } else {
+          views[k].classList.add("hidden");
+          tabs[k].className = "mode-tab px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+        }
+      });
+
+      if (mode === "cards") renderCardView();
+      if (mode === "quiz") setupQuizQuestion();
+      if (mode === "list") renderAllListView();
+    }
+
+    function switchCategory(catKey) {
+      if (!DECKS[catKey]) return;
+      state.category = catKey;
+      state.filter = "all";
+      state.deckIds = DECKS[catKey].cards.map(c => c.id);
+      state.currentIdx = 0;
+      state.isFlipped = false;
+
+      document.getElementById("header-badge-text").textContent = DECKS[catKey].badge;
+
+      // 주제 선택 버튼 활성 스타일 변경
+      Object.keys(DECKS).forEach(key => {
+        const btn = document.getElementById(`cat-${key}`);
+        if (!btn) return;
+        if (key === catKey) {
+          btn.className = "cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-900 font-extrabold text-xs sm:text-sm transition shadow-sm";
+        } else {
+          btn.className = "cat-btn flex items-center justify-start gap-2 py-2 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-600 font-bold text-xs sm:text-sm transition";
+        }
+      });
+
+      if (state.mode === "cards") renderCardView();
+      if (state.mode === "quiz") setupQuizQuestion();
+      if (state.mode === "list") renderAllListView();
+    }
+
+    // 주제 버튼 이벤트 바인딩
+    Object.keys(DECKS).forEach(key => {
+      const btn = document.getElementById(`cat-${key}`);
+      if (btn) {
+        btn.addEventListener("click", () => switchCategory(key));
+      }
+    });
+
+    // 모드 탭 이벤트
+    document.getElementById("tab-cards").addEventListener("click", () => switchMode("cards"));
+    document.getElementById("tab-quiz").addEventListener("click", () => switchMode("quiz"));
+    document.getElementById("tab-list").addEventListener("click", () => switchMode("list"));
+
+    // 카드 뒤집기
+    document.getElementById("flashcard-wrapper").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      state.isFlipped = !state.isFlipped;
+      renderCardView();
+    });
+
+    document.getElementById("flashcard-wrapper").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        state.isFlipped = !state.isFlipped;
+        renderCardView();
+      }
+    });
+
+    // 음성 듣기 버튼
+    document.getElementById("btn-speak-front").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const list = getFilteredCards();
+      if (list[state.currentIdx]) speakJapanese(list[state.currentIdx].jp);
+    });
+
+    document.getElementById("btn-speak-back").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const list = getFilteredCards();
+      if (list[state.currentIdx]) speakJapanese(list[state.currentIdx].jp);
+    });
+
+    // 이전 / 다음 버튼
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (list.length === 0) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      state.isFlipped = false;
+      renderCardView();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (list.length === 0) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      state.isFlipped = false;
+      renderCardView();
+    });
+
+    // 외웠어요 / 더 연습할래요 버튼
+    document.getElementById("btn-mark-mastered").addEventListener("click", () => {
+      const list = getFilteredCards();
+      const card = list[state.currentIdx];
+      if (!card) return;
+      const deck = getCurrentDeck();
+      const wasMastered = state.masteredIds.has(card.id);
+      if (!wasMastered) {
+        state.masteredIds.add(card.id);
+        saveMastered();
+        const deckMasteredCount = deck.cards.filter(c => state.masteredIds.has(c.id)).length;
+        if (deckMasteredCount === deck.cards.length && window.confetti) {
+          confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+          showToast(`축하합니다! '${deck.title}' 주제를 모두 외웠어요! 🎉`);
+        } else {
+          showToast("잘했어요! 외운 카드로 표시했어요 ⭐");
+        }
+      }
+      if (list.length > 1) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+      state.isFlipped = false;
+      renderCardView();
+    });
+
+    document.getElementById("btn-mark-learning").addEventListener("click", () => {
+      const list = getFilteredCards();
+      const card = list[state.currentIdx];
+      if (!card) return;
+      state.masteredIds.delete(card.id);
+      saveMastered();
+      showToast("연습 중으로 옮겼어요. 한 번 더 소리 내어 말해봐요!");
+      if (list.length > 1) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+      state.isFlipped = false;
+      renderCardView();
+    });
+
+    // 필터 및 기타 컨트롤
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        state.isFlipped = false;
+        renderCardView();
+      });
+    });
+
+    document.getElementById("btn-reset-filter").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      state.isFlipped = false;
+      renderCardView();
+    });
+
+    document.getElementById("toggle-pron").addEventListener("change", (e) => {
+      state.showFrontPron = e.target.checked;
+      renderCardView();
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      state.deckIds = [...state.deckIds].sort(() => Math.random() - 0.5);
+      state.currentIdx = 0;
+      state.isFlipped = false;
+      renderCardView();
+      showToast("카드 순서를 섞었어요!");
+    });
+
+    document.getElementById("btn-quiz-speak").addEventListener("click", () => {
+      if (state.quiz.currentCard) speakJapanese(state.quiz.currentCard.jp);
+    });
+
+    document.getElementById("btn-quiz-next").addEventListener("click", () => {
+      setupQuizQuestion();
+    });
+
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      state.masteredIds.clear();
+      saveMastered();
+      updateProgress();
+      renderAllListView();
+      showToast("전체 학습 기록을 초기화했어요.");
+    });
+
+    // 키보드 단축키
+    document.addEventListener("keydown", (e) => {
+      if (state.mode !== "cards") return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight") {
+        document.getElementById("btn-next").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btn-prev").click();
+      } else if (e.key === " " && document.activeElement !== document.getElementById("flashcard-wrapper")) {
+        e.preventDefault();
+        state.isFlipped = !state.isFlipped;
+        renderCardView();
+      }
+    });
+
+    // 초기화 실행
+    switchCategory("emotions");
+  </script>
+</body>
+</html>
