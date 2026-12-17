@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食堂の日本語｜語彙300</title>
+  <style>
+    :root {
+      --known-segment: #54765e;
+      --unsure-segment: #b28a47;
+      --unknown-segment: #ac6675;
+      --unseen-segment: #a8b5a5;
+      --font-ja: "Noto Sans JP", "BIZ UDPGothic", "Meiryo", "Hiragino Sans", sans-serif;
+      --font-ko: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --bg: #E1E7DE;
+      --surface: #F3F2E9;
+      --surface-alt: #EBEEE5;
+      --border: #B9C8B6;
+      --text: #25352D;
+      --text-muted: #4D6056;
+      --navy: #25352D;
+      --teal: #355B49;
+      --teal-soft: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ja);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .jp {
+      font-family: var(--font-ja);
+      letter-spacing: 0.02em;
+    }
+
+    [lang="ko"] { font-family: var(--font-ko); }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-title-row { background: #355B49; }
+    .header-title-row .brand-title { color: #FFFCF4; }
+    .header-title-row .brand-badge {
+      background: #486D5A;
+      color: #FFFCF4;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0d9488);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--teal-soft); color: #0f766e;
+    }
+
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.84rem;
+      font-weight: 600; cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-primary:hover { background: #334155; border-color: #334155; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    main {
+      max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px; flex: 1;
+    }
+
+    .stats-strip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    }
+
+    .stats-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+
+    .stats-pills {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    .stat-pill {
+      padding: 4px 10px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .stat-pill.unknown { background: var(--rose-soft); color: var(--rose); }
+    .stat-pill.unsure { background: var(--amber-soft); color: var(--amber); }
+    .stat-pill.known { background: var(--emerald-soft); color: var(--emerald); }
+    .stat-pill.unseen { background: var(--surface-alt); color: var(--text-muted); }
+
+
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+    .top-bar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: inline-flex; background: #e2e8f0; padding: 4px;
+      border-radius: 12px; gap: 4px; flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      border: none; background: transparent; padding: 8px 16px; border-radius: 9px;
+      font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: all 0.16s ease; font-family: inherit;
+    }
+
+    .mode-tab.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow-sm); }
+
+    .deck-pills, .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .deck-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--navy);
+      padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .deck-btn:hover { border-color: var(--teal); }
+    .deck-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .pill-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .pill-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .select-control {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.82rem; font-weight: 600;
+      color: var(--text); font-family: inherit; cursor: pointer;
+    }
+
+    /* Flashcard Stage */
+    .flashcard-stage { max-width: 740px; margin: 0 auto; }
+
+    .card-controls-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+
+    .card-counter { font-size: 0.92rem; font-weight: 700; color: var(--navy); }
+
+    .toggle-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .card-scene { perspective: 1200px; margin-bottom: 16px; }
+
+    .flashcard {
+      position: relative; width: 100%; min-height: 370px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow-lg); padding: 24px 28px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, var(--surface), var(--surface-alt));
+    }
+
+    .card-face > .face-center,
+    .card-face > .back-body {
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .card-face > .face-center { justify-content: safe center; }
+    .card-face > .back-body > * { flex-shrink: 0; }
+
+    .face-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .badge-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .deck-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--teal-soft); color: #0f766e;
+    }
+
+    .cat-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: var(--indigo-soft); color: var(--indigo);
+    }
+
+    .card-num-badge {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #cbd5e1; }
+    .status-dot.unknown { background: var(--rose); }
+    .status-dot.unsure { background: #f59e0b; }
+    .status-dot.known { background: var(--emerald); }
+
+    .face-center {
+      text-align: center; padding: 20px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; flex: 1;
+    }
+
+    .word-main {
+      font-size: clamp(1.8rem, 4.2vw, 2.65rem); font-weight: 600;
+      color: var(--navy); line-height: 1.3; word-break: keep-all;
+    }
+
+    .word-sub {
+      font-size: 0.84rem; color: var(--text-muted);
+      background: var(--surface-alt); padding: 3px 10px; border-radius: 6px;
+    }
+
+    .word-reading { font-size: 1.12rem; font-weight: 400; color: var(--teal); }
+
+    #front-content .word-meaning-front {
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      overflow-wrap: anywhere;
+    }
+
+    .word-meaning-front {
+      font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 700;
+      color: var(--navy); line-height: 1.45; max-width: 560px;
+    }
+
+    .tts-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: var(--surface-alt); color: var(--navy); font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .tts-btn:hover { background: var(--teal-soft); border-color: var(--teal); color: #0f766e; }
+
+
+    .back-body { display: flex; flex-direction: column; gap: 14px; margin: 12px 0; }
+
+    .back-word-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+
+    .back-word-title { display: block; font-size: clamp(1.5rem, 4vw, 1.85rem); font-weight: 600; color: var(--navy); }
+    .back-reading { display: block; margin-top: 2px; font-size: 0.9rem; font-weight: 400; line-height: 1.65; color: var(--text-muted); overflow-wrap: anywhere; }
+
+    .back-meaning {
+      font-size: 1.14rem; font-weight: 700; color: var(--text);
+      padding: 0 0 10px; border-bottom: 1px solid var(--border);
+    }
+
+    .example-box {
+      text-align: left;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      position: relative;
+    }
+
+    .example-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .example-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .example-jp { font-size: 1.02rem; font-weight: 400; color: var(--navy); line-height: 1.8; margin-bottom: 6px; }
+    .example-expression { color: inherit; background: #EEE2B6; border-radius: 3px; padding: 0 2px; }
+    .example-kr { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; padding-right: 34px; }
+
+    .copy-icon-btn {
+      position: absolute; right: 10px; bottom: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; border-radius: 7px;
+      border: 1px solid #cbd5e1; background: var(--surface); color: var(--text-muted);
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+    .copy-icon-btn:hover {
+      background: var(--teal-soft); border-color: var(--teal); color: #0f766e;
+    }
+    .copy-icon-btn.copied {
+      background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald);
+    }
+    .copy-icon-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .tip-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      padding: 10px 12px; font-size: 0.82rem; color: #92400e;
+    }
+    .tip-box strong { color: #78350f; }
+
+    .rating-bar,.nav-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } .rating-bar{margin-bottom:12px}
+
+    .rate-btn {
+      border: 1px solid var(--border); background: var(--surface); border-radius: 12px;
+      padding: 12px 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+
+    .rate-btn .kbd { font-size: 0.7rem; font-weight: 600; opacity: 0.7; }
+
+    .rate-btn {
+      color: var(--text);
+      background: color-mix(in srgb, var(--segment-color) 18%, var(--surface));
+      border-color: var(--segment-color);
+    }
+    .rate-btn:hover {
+      background: color-mix(in srgb, var(--segment-color) 28%, var(--surface));
+    }
+    .rate-btn.active {
+      background: color-mix(in srgb, var(--segment-color) 32%, var(--surface));
+      box-shadow: inset 0 0 0 1px var(--segment-color);
+    }
+    .rating-bar > button,.nav-bar > button { width:100%; min-width:0; height:44px; padding:0 4px; justify-content:center; align-items:center; }
+
+    .shortcut-hint {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: min(360px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      color: var(--text);
+      font-size: 0.8rem;
+      line-height: 1.9;
+    }
+
+    kbd {
+      display: inline-block; padding: 1px 6px; font-size: 0.72rem; font-family: inherit; font-weight: 700;
+      background: var(--surface); border: 1px solid #cbd5e1; border-radius: 5px;
+      box-shadow: 0 1px 0 #cbd5e1; color: var(--navy);
+    }
+
+    /* Quiz Mode */
+    .quiz-card {
+      max-width: 700px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-md);
+    }
+
+    .quiz-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .quiz-prompt {
+      text-align: center; padding: 18px 10px 22px;
+      border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+
+    .quiz-options { display: grid; gap: 10px; }
+
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.96rem; font-weight: 600; color: var(--text); cursor: pointer;
+      transition: all 0.15s ease; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-family: inherit;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+    .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #065f46; }
+    .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #9f1239; }
+
+    .quiz-feedback {
+      margin-top: 18px; padding: 14px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+
+    /* List & Notes */
+    .search-bar {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.9rem; margin-bottom: 16px; font-family: inherit;
+    }
+    .search-bar:focus { outline: 2px solid var(--teal); border-color: transparent; }
+
+    .vocab-table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 11px 14px; font-size: 0.8rem; font-weight: 700; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.88rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-alt); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .note-card h3 { font-size: 0.95rem; color: var(--navy); margin-bottom: 10px; }
+    .note-item { font-size: 0.84rem; color: #334155; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .note-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px; background: var(--surface);
+      border: 1px dashed #cbd5e1; border-radius: 18px; color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .stats-strip, .toolbar, .card-controls-top, .rating-bar, .nav-bar, .shortcut-hint, #view-flashcard, #view-quiz {
+        display: none !important;
+      }
+      body { background: #fff; }
+      #view-list { display: block !important; }
+      .search-bar, .tts-btn, .copy-icon-btn { display: none !important; }
+      .vocab-table-wrap { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+
+    @media (max-width: 640px) {
+      .card-face { padding: 18px; }
+      .flashcard { min-height: 340px; }
+      .rating-bar,.nav-bar { gap: 6px; }
+      .rate-btn { padding: 10px 4px; font-size: 0.78rem; }
+      .vocab-table-wrap { overflow-x: auto; }
+      table { min-width: 680px; }
+    }
+  .study-filter{display:block;width:min(100%,360px);min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}.study-filter.hidden{display:none}
+  .toc-link{margin-left:auto;flex:none;white-space:nowrap;text-decoration:none}
+    header .header-inner { flex-wrap: nowrap; gap: 8px; }
+    header .brand { min-width: 0; }
+    header .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 20px 0;
+      background: transparent;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+    }
+    header .mode-tab {
+      min-height: 40px;
+      padding: 6px 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    header .mode-tab.active {
+      background: var(--surface);
+      color: var(--teal);
+      border-bottom: 3px solid var(--teal);
+      box-shadow: none;
+    }
+    header .mode-tab:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: -4px;
+    }
+
+    .stats-strip summary,.study-settings summary,.shortcut-help summary{cursor:pointer;font-weight:700}
+    .stats-strip {
+      padding: 12px 14px;
+      background: var(--surface);
+    }
+    .stats-strip summary {
+      color: var(--navy);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+    #stats-compact { white-space: pre-wrap; }
+    .stats-strip[open] summary { margin-bottom: 8px; }
+    .stats-bar {
+      display: flex;
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      margin-top: 6px;
+    }
+    .stats-strip .stats-top { margin: 0; gap: 6px 10px; }
+    .stats-strip .stats-pills { gap: 4px 12px; }
+    .stats-strip #stats-scope-label { color: var(--text-muted); }
+    .stats-strip .stat-pill { padding: 0; background: transparent; color: var(--text); }
+    .stats-strip .stat-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--segment-color);
+    }
+    .stats-bar span { background: var(--segment-color); flex-basis: 0; }
+    .stats-strip .known, .rate-btn.known { --segment-color: var(--known-segment); }
+    .stats-strip .unsure, .rate-btn.unsure { --segment-color: var(--unsure-segment); }
+    .stats-strip .unknown, .rate-btn.unknown { --segment-color: var(--unknown-segment); }
+    .stats-strip .unseen { --segment-color: var(--unseen-segment); }
+    #review-button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+    .filter-row { display: flex; align-items: center; gap: 8px; }
+    .filter-row .study-filter { margin: 0; }
+    .review-button { flex: none; white-space: nowrap; }
+    .deck-badge[data-topic="R1"] { background: #dce9db; color: #31573c; }
+    .deck-badge[data-topic="R2"] { background: #dce8f4; color: #294d70; }
+    .deck-badge[data-topic="R3"] { background: #eee3f3; color: #5d3b6b; }
+    .deck-badge[data-topic="R4"] { background: #f4e1d9; color: #783f37; }
+    .deck-badge[data-topic="R5"] { background: #eee1d0; color: #674728; }
+    .study-settings, .shortcut-help {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 41;
+    }
+    .study-settings { right: calc(16px + env(safe-area-inset-right, 0px)); }
+    .shortcut-help { left: calc(16px + env(safe-area-inset-left, 0px)); }
+    .study-settings summary,.shortcut-help summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--navy);font-size:22px;box-shadow:var(--shadow-sm)}
+    .study-settings summary::-webkit-details-marker,.shortcut-help summary::-webkit-details-marker{display:none}
+    .study-settings[open] summary,.shortcut-help[open] summary{background:var(--navy);color:#fff}
+    .settings-options{position:absolute;right:0;bottom:calc(100% + 8px);width:min(310px,calc(100vw - 32px));max-height:65vh;overflow:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg)}
+    .settings-options #card-settings{flex-basis:100%;flex-wrap:wrap}
+    .settings-options #card-settings.hidden{display:none}
+    @media print{.study-settings,.shortcut-help{display:none}}
+
+    .card-face .rating-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      flex: none;
+      width: min(100%, 246px);
+      gap: 6px;
+      margin: 6px auto 0;
+    }
+    .card-face .rating-bar > .rate-btn {
+      width: 100%;
+      height: auto;
+      min-height: 26px;
+      padding: 2px 4px;
+      border-radius: 999px;
+      font-size: .75rem;
+      line-height: 1.4;
+    }
+  .word-main.long-answer,.back-word-title.long-answer{font-size:clamp(1rem,3.5vw,1.2rem);line-height:1.65;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-title-row">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge jp">食</div>
+          <div>
+            <div class="brand-title">
+              食堂の日本語｜語彙300
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-sm toc-link" href="https://whitebell1.github.io/SJPT/index.html" aria-label="SJPT学習目次に戻る">⌂ 目次</a>
+      </div>
+    </div>
+    <nav class="mode-tabs" aria-label="学習モード">
+      <button type="button" class="mode-tab active" data-mode="flashcard" aria-pressed="true">カード</button>
+      <button type="button" class="mode-tab" data-mode="quiz" aria-pressed="false">クイズ</button>
+      <button type="button" class="mode-tab" data-mode="list" aria-pressed="false">単語帳</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Progress Summary Bar -->
+    <details class="stats-strip" open>
+      <summary>
+        <span id="stats-compact">習得済み (0 / 300)  0%</span>
+        <span class="stats-bar" aria-hidden="true">
+          <span class="known" id="bar-known"></span>
+          <span class="unsure" id="bar-unsure"></span>
+          <span class="unknown" id="bar-unknown"></span>
+          <span class="unseen" id="bar-unseen" style="flex-grow: 300;"></span>
+        </span>
+      </summary>
+      <div class="stats-top">
+        <div class="stats-pills">
+          <span id="stats-scope-label">すべて (300)</span>
+          <span class="stat-pill known">習得済み <span id="stat-known">0</span></span>
+          <span class="stat-pill unsure">あいまい <span id="stat-unsure">0</span></span>
+          <span class="stat-pill unknown">未習得 <span id="stat-unknown">0</span></span>
+          <span class="stat-pill unseen">未学習 <span id="stat-unseen">300</span></span>
+        </div>
+      </div>
+    </details>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="filter-row">
+      <select class="study-filter" id="deck-filters" aria-label="学習範囲"></select>
+        <button type="button" class="btn review-button" id="review-button" aria-pressed="false">復習</button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: FLASHCARD -->
+    <section id="view-flashcard" class="flashcard-stage">
+      <div class="card-controls-top">
+        <div class="card-counter" id="card-counter">1 / 300</div>
+      </div>
+
+      <div id="flashcard-empty" class="empty-state hidden">
+        <p style="font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px;">条件に一致する表現がありません。</p>
+        <p style="font-size: 0.86rem; margin-bottom: 14px;">習得状況を「すべて」に切り替えてください。</p>
+        <button class="btn btn-primary btn-sm" onclick="resetFilters()" aria-label="絞り込みをリセット" title="絞り込みをリセット">リセット</button>
+      </div>
+
+      <div id="flashcard-container">
+        <div class="card-scene">
+          <div class="flashcard" id="flashcard">
+            <!-- FRONT -->
+            <div class="card-face front">
+              <div class="face-header">
+                <div class="badge-group">
+                  <span class="deck-badge" id="front-deck" data-topic="R1">予約と待ち時間</span>
+
+                </div>
+                <span class="card-num-badge">
+                  <span id="front-num">#001</span>
+                  <span class="status-dot" id="front-status-dot"></span>
+                </span>
+              </div>
+              <div class="face-center" id="front-content"></div>
+        <div class="rating-bar" role="group" aria-label="習得状況">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>未習得</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>あいまい</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>習得済み</span>
+          </button>
+        </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face back" inert>
+              <div class="face-header">
+                <div class="badge-group">
+                  <span class="deck-badge" id="back-deck" data-topic="R1">予約と待ち時間</span>
+
+                </div>
+                <span class="card-num-badge">
+                  <span id="back-num">#001</span>
+                  <span class="status-dot" id="back-status-dot"></span>
+                </span>
+              </div>
+              <div class="back-body" id="back-content"></div>
+        <div class="rating-bar" role="group" aria-label="習得状況">
+          <button type="button" aria-pressed="false" class="rate-btn unknown" data-status="unknown" onclick="event.stopPropagation(); rateCurrent('unknown')">
+            <span>未習得</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn unsure" data-status="unsure" onclick="event.stopPropagation(); rateCurrent('unsure')">
+            <span>あいまい</span>
+          </button>
+          <button type="button" aria-pressed="false" class="rate-btn known" data-status="known" onclick="event.stopPropagation(); rateCurrent('known')">
+            <span>習得済み</span>
+          </button>
+        </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-bar">
+          <button class="btn" id="btn-prev">← 前へ</button>
+          <button class="btn btn-primary" id="btn-flip" title="カードをめくる（Space）">めくる</button>
+          <button class="btn" id="btn-next">次へ →</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="quiz-progress">問 1 / 15</span>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <select id="quiz-count" class="select-control" title="出題数">
+              <option value="10">10問</option>
+              <option value="20" selected>20問</option>
+              <option value="40">40問</option>
+              <option value="all">すべて</option>
+            </select>
+            <button id="btn-quiz-dir" class="btn btn-sm">日本語 → 意味</button>
+            <button id="btn-quiz-restart" class="btn btn-sm">やり直す</button>
+          </div>
+          <span id="quiz-score" style="color: var(--emerald);">正解 0 · 連続 0</span>
+        </div>
+
+        <div id="quiz-body">
+          <div class="quiz-prompt" id="quiz-prompt"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: VOCAB LIST & NOTES -->
+    <section id="view-list" class="hidden">
+      <input type="text" id="list-search" class="search-bar" placeholder="日本語・読み・韓国語訳・例文で検索">
+
+      <div class="vocab-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 96px;">テーマ・番号</th>
+              <th style="width: 175px;">日本語</th>
+              <th style="width: 150px;">読み</th>
+              <th style="width: 185px;">意味</th>
+
+              <th>例文・訳</th>
+              <th style="width: 92px;">状況</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-table-body"></tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+        <details class="shortcut-help">
+          <summary aria-label="ショートカット" title="ショートカット">?</summary>
+          <div class="shortcut-hint">
+          ショートカット: <kbd>Space</kbd> めくる · <kbd>←</kbd> <kbd>→</kbd> 移動 · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 習得状況を記録 · <kbd>S</kbd> 表現の発音
+          </div>
+        </details>
+        <details class="study-settings">
+          <summary aria-label="学習設定" title="学習設定">⚙</summary>
+          <div class="settings-options">
+            <label for="status-filter">習得状況</label>
+        <select id="status-filter" class="select-control" title="習得状況フィルター">
+          <option value="all">すべて</option>
+          <option value="review">復習 · あいまい + 未習得</option>
+          <option value="unknown">未習得</option>
+          <option value="unsure">あいまい</option>
+          <option value="known">習得済み</option>
+        </select>
+        <div class="toggle-group" id="card-settings">
+          <button id="btn-direction" class="btn btn-sm">意味 → 日本語</button>
+          <button id="btn-reading-toggle" class="btn btn-sm">読み ON</button>
+          <button id="btn-shuffle" class="btn btn-sm">🔀 シャッフル</button>
+          <button id="btn-order-reset" class="btn btn-sm">番号順</button>
+        </div>
+          </div>
+        </details>
+
+
+  <script>
+    const DECKS = [{"id": "R1", "label": "予約と待ち時間", "short": "予約と待ち時間", "badge": "予約と待ち時間"}, {"id": "R2", "label": "座席と店内案内", "short": "座席と店内案内", "badge": "座席と店内案内"}, {"id": "R3", "label": "メニューの言葉", "short": "メニューの言葉", "badge": "メニューの言葉"}, {"id": "R4", "label": "メニューの構成と量", "short": "メニューの構成と量", "badge": "メニューの構成と量"}, {"id": "R5", "label": "注文と細かな要望", "short": "注文と細かな要望", "badge": "注文と細かな要望"}, {"id": "R6", "label": "接客と注文のトラブル", "short": "接客と注文のトラブル", "badge": "接客と注文のトラブル"}, {"id": "R7", "label": "食器とグラス", "short": "食器とグラス", "badge": "食器とグラス"}, {"id": "R8", "label": "食事の道具と備品", "short": "食事の道具と備品", "badge": "食事の道具と備品"}, {"id": "R9", "label": "下ごしらえと味付け", "short": "下ごしらえと味付け", "badge": "下ごしらえと味付け"}, {"id": "R10", "label": "調理法と焼き加減", "short": "調理法と焼き加減", "badge": "調理法と焼き加減"}, {"id": "R11", "label": "味と香り", "short": "味と香り", "badge": "味と香り"}, {"id": "R12", "label": "食感と口当たり", "short": "食感と口当たり", "badge": "食感と口当たり"}, {"id": "R13", "label": "肉と魚介類", "short": "肉と魚介類", "badge": "肉と魚介類"}, {"id": "R14", "label": "野菜と付け合わせ", "short": "野菜と付け合わせ", "badge": "野菜と付け合わせ"}, {"id": "R15", "label": "調味料とソース", "short": "調味料とソース", "badge": "調味料とソース"}, {"id": "R16", "label": "飲み物とデザート", "short": "飲み物とデザート", "badge": "飲み物とデザート"}, {"id": "R17", "label": "ご飯と麺料理", "short": "ご飯と麺料理", "badge": "ご飯と麺料理"}, {"id": "R18", "label": "和食と小料理", "short": "和食と小料理", "badge": "和食と小料理"}, {"id": "R19", "label": "価格と支払い", "short": "価格と支払い", "badge": "価格と支払い"}, {"id": "R20", "label": "持ち帰りと配達", "short": "持ち帰りと配達", "badge": "持ち帰りと配達"}];
+    const VOCAB_DATA = [{"id": "REST-001", "deck": "R1", "num": "001", "catName": "예약과 대기", "word": "予約", "reading": "よやく", "ttsWord": "よやく", "meaning": "예약", "exampleJp": "七時に予約しています。", "exampleKr": "7시에 예약했습니다."}, {"id": "REST-002", "deck": "R1", "num": "002", "catName": "예약과 대기", "word": "当日予約", "reading": "とうじつよやく", "ttsWord": "とうじつよやく", "meaning": "당일 예약", "exampleJp": "当日予約はできますか。", "exampleKr": "당일 예약이 가능한가요?"}, {"id": "REST-003", "deck": "R1", "num": "003", "catName": "예약과 대기", "word": "予約不要", "reading": "よやくふよう", "ttsWord": "よやくふよう", "meaning": "예약 불필요", "exampleJp": "この店は予約不要です。", "exampleKr": "이 가게는 예약이 필요 없습니다."}, {"id": "REST-004", "deck": "R1", "num": "004", "catName": "예약과 대기", "word": "完全予約制", "reading": "かんぜんよやくせい", "ttsWord": "かんぜんよやくせい", "meaning": "예약 손님만 받는 방식", "exampleJp": "こちらは完全予約制です。", "exampleKr": "이곳은 완전 예약제입니다."}, {"id": "REST-005", "deck": "R1", "num": "005", "catName": "예약과 대기", "word": "飛び込み", "reading": "とびこみ", "ttsWord": "とびこみ", "meaning": "예약 없이 방문함", "exampleJp": "飛び込みでも入れますか。", "exampleKr": "예약 없이 와도 들어갈 수 있나요?"}, {"id": "REST-006", "deck": "R1", "num": "006", "catName": "예약과 대기", "word": "来店", "reading": "らいてん", "ttsWord": "らいてん", "meaning": "매장 방문", "exampleJp": "ご来店ありがとうございます。", "exampleKr": "방문해 주셔서 감사합니다."}, {"id": "REST-007", "deck": "R1", "num": "007", "catName": "예약과 대기", "word": "人数", "reading": "にんずう", "ttsWord": "にんずう", "meaning": "인원수", "exampleJp": "予約の人数を変更したいです。", "exampleKr": "예약 인원을 바꾸고 싶습니다."}, {"id": "REST-008", "deck": "R1", "num": "008", "catName": "예약과 대기", "word": "連れ", "reading": "つれ", "ttsWord": "つれ", "meaning": "일행", "exampleJp": "連れはあとから来ます。", "exampleKr": "일행은 나중에 옵니다."}, {"id": "REST-009", "deck": "R1", "num": "009", "catName": "예약과 대기", "word": "待ち合わせ", "reading": "まちあわせ", "ttsWord": "まちあわせ", "meaning": "만나기로 한 약속", "exampleJp": "店の前で待ち合わせをします。", "exampleKr": "가게 앞에서 만나기로 했습니다."}, {"id": "REST-010", "deck": "R1", "num": "010", "catName": "예약과 대기", "word": "順番待ち", "reading": "じゅんばんまち", "ttsWord": "じゅんばんまち", "meaning": "차례를 기다림", "exampleJp": "ただいま順番待ちです。", "exampleKr": "지금 순서를 기다리고 있습니다."}, {"id": "REST-011", "deck": "R1", "num": "011", "catName": "예약과 대기", "word": "受付", "reading": "うけつけ", "ttsWord": "うけつけ", "meaning": "접수, 접수처", "exampleJp": "入口で受付をしてください。", "exampleKr": "입구에서 접수해 주세요."}, {"id": "REST-012", "deck": "R1", "num": "012", "catName": "예약과 대기", "word": "整理券", "reading": "せいりけん", "ttsWord": "せいりけん", "meaning": "번호표", "exampleJp": "整理券をお取りください。", "exampleKr": "번호표를 뽑아 주세요."}, {"id": "REST-013", "deck": "R1", "num": "013", "catName": "예약과 대기", "word": "呼び出し", "reading": "よびだし", "ttsWord": "よびだし", "meaning": "호출", "exampleJp": "呼び出しがあるまでお待ちください。", "exampleKr": "호출할 때까지 기다려 주세요."}, {"id": "REST-014", "deck": "R1", "num": "014", "catName": "예약과 대기", "word": "待ち時間", "reading": "まちじかん", "ttsWord": "まちじかん", "meaning": "대기 시간", "exampleJp": "待ち時間はどのくらいですか。", "exampleKr": "대기 시간은 어느 정도인가요?"}, {"id": "REST-015", "deck": "R1", "num": "015", "catName": "예약과 대기", "word": "行列", "reading": "ぎょうれつ", "ttsWord": "ぎょうれつ", "meaning": "대기 줄", "exampleJp": "店の前に行列ができています。", "exampleKr": "가게 앞에 줄이 길게 늘어서 있습니다."}, {"id": "REST-016", "deck": "R2", "num": "016", "catName": "좌석과 매장 안내", "word": "空席", "reading": "くうせき", "ttsWord": "くうせき", "meaning": "빈자리", "exampleJp": "空席はありますか。", "exampleKr": "빈자리가 있나요?"}, {"id": "REST-017", "deck": "R2", "num": "017", "catName": "좌석과 매장 안내", "word": "満席", "reading": "まんせき", "ttsWord": "まんせき", "meaning": "만석", "exampleJp": "ただいま満席です。", "exampleKr": "지금은 만석입니다."}, {"id": "REST-018", "deck": "R2", "num": "018", "catName": "좌석과 매장 안내", "word": "相席", "reading": "あいせき", "ttsWord": "あいせき", "meaning": "합석", "exampleJp": "相席でも大丈夫です。", "exampleKr": "합석해도 괜찮습니다."}, {"id": "REST-019", "deck": "R2", "num": "019", "catName": "좌석과 매장 안내", "word": "窓際", "reading": "まどぎわ", "ttsWord": "まどぎわ", "meaning": "창가", "exampleJp": "窓際の席は空いていますか。", "exampleKr": "창가 자리는 비어 있나요?"}, {"id": "REST-020", "deck": "R2", "num": "020", "catName": "좌석과 매장 안내", "word": "奥の席", "reading": "おくのせき", "ttsWord": "おくのせき", "meaning": "안쪽 자리", "exampleJp": "奥の席へどうぞ。", "exampleKr": "안쪽 자리로 가세요."}, {"id": "REST-021", "deck": "R2", "num": "021", "catName": "좌석과 매장 안내", "word": "カウンター席", "reading": "かうんたーせき", "ttsWord": "かうんたーせき", "meaning": "카운터석", "exampleJp": "カウンター席をお願いします。", "exampleKr": "카운터석으로 부탁합니다."}, {"id": "REST-022", "deck": "R2", "num": "022", "catName": "좌석과 매장 안내", "word": "テーブル席", "reading": "てーぶるせき", "ttsWord": "てーぶるせき", "meaning": "테이블석", "exampleJp": "テーブル席がいいです。", "exampleKr": "테이블석이 좋습니다."}, {"id": "REST-023", "deck": "R2", "num": "023", "catName": "좌석과 매장 안내", "word": "座敷", "reading": "ざしき", "ttsWord": "ざしき", "meaning": "다다미가 깔린 좌식 공간", "exampleJp": "座敷はありますか。", "exampleKr": "다다미 좌석이 있나요?"}, {"id": "REST-024", "deck": "R2", "num": "024", "catName": "좌석과 매장 안내", "word": "掘りごたつ", "reading": "ほりごたつ", "ttsWord": "ほりごたつ", "meaning": "발을 아래로 내릴 수 있는 좌식 탁자", "exampleJp": "掘りごたつの席を予約できますか。", "exampleKr": "발을 내릴 수 있는 좌식 자리를 예약할 수 있나요?"}, {"id": "REST-025", "deck": "R2", "num": "025", "catName": "좌석과 매장 안내", "word": "個室", "reading": "こしつ", "ttsWord": "こしつ", "meaning": "독립된 방", "exampleJp": "個室を予約したいです。", "exampleKr": "독립된 방을 예약하고 싶습니다."}, {"id": "REST-026", "deck": "R2", "num": "026", "catName": "좌석과 매장 안내", "word": "貸し切り", "reading": "かしきり", "ttsWord": "かしきり", "meaning": "매장 등을 통째로 빌림, 대관", "exampleJp": "今日は貸し切りです。", "exampleKr": "오늘은 대관입니다."}, {"id": "REST-027", "deck": "R2", "num": "027", "catName": "좌석과 매장 안내", "word": "禁煙席", "reading": "きんえんせき", "ttsWord": "きんえんせき", "meaning": "금연석", "exampleJp": "禁煙席でお願いします。", "exampleKr": "금연석으로 부탁합니다."}, {"id": "REST-028", "deck": "R2", "num": "028", "catName": "좌석과 매장 안내", "word": "営業時間", "reading": "えいぎょうじかん", "ttsWord": "えいぎょうじかん", "meaning": "영업시간", "exampleJp": "営業時間を教えてください。", "exampleKr": "영업시간을 알려 주세요."}, {"id": "REST-029", "deck": "R2", "num": "029", "catName": "좌석과 매장 안내", "word": "定休日", "reading": "ていきゅうび", "ttsWord": "ていきゅうび", "meaning": "정기 휴무일", "exampleJp": "月曜日は定休日です。", "exampleKr": "월요일은 정기 휴무일입니다."}, {"id": "REST-030", "deck": "R2", "num": "030", "catName": "좌석과 매장 안내", "word": "準備中", "reading": "じゅんびちゅう", "ttsWord": "じゅんびちゅう", "meaning": "영업 준비 중", "exampleJp": "ただいま準備中です。", "exampleKr": "지금은 영업 준비 중입니다."}, {"id": "REST-031", "deck": "R3", "num": "031", "catName": "메뉴판에서 보이는 말", "word": "お品書き", "reading": "おしながき", "ttsWord": "おしながき", "meaning": "메뉴판", "exampleJp": "お品書きを見せてください。", "exampleKr": "메뉴판을 보여 주세요."}, {"id": "REST-032", "deck": "R3", "num": "032", "catName": "메뉴판에서 보이는 말", "word": "おすすめ", "reading": "おすすめ", "ttsWord": "おすすめ", "meaning": "추천 메뉴", "exampleJp": "おすすめは何ですか。", "exampleKr": "추천 메뉴는 무엇인가요?"}, {"id": "REST-033", "deck": "R3", "num": "033", "catName": "메뉴판에서 보이는 말", "word": "看板メニュー", "reading": "かんばんめにゅー", "ttsWord": "かんばんめにゅー", "meaning": "대표 메뉴", "exampleJp": "これが当店の看板メニューです。", "exampleKr": "이것이 저희 가게의 대표 메뉴입니다."}, {"id": "REST-034", "deck": "R3", "num": "034", "catName": "메뉴판에서 보이는 말", "word": "名物", "reading": "めいぶつ", "ttsWord": "めいぶつ", "meaning": "명물, 유명한 음식", "exampleJp": "この町の名物を食べたいです。", "exampleKr": "이 지역의 명물을 먹고 싶습니다."}, {"id": "REST-035", "deck": "R3", "num": "035", "catName": "메뉴판에서 보이는 말", "word": "自家製", "reading": "じかせい", "ttsWord": "じかせい", "meaning": "가게에서 직접 만든 것", "exampleJp": "自家製のたれを使っています。", "exampleKr": "가게에서 직접 만든 소스를 사용합니다."}, {"id": "REST-036", "deck": "R3", "num": "036", "catName": "메뉴판에서 보이는 말", "word": "手作り", "reading": "てづくり", "ttsWord": "てづくり", "meaning": "수제", "exampleJp": "手作りのプリンはいかがですか。", "exampleKr": "직접 만든 푸딩은 어떠세요?"}, {"id": "REST-037", "deck": "R3", "num": "037", "catName": "메뉴판에서 보이는 말", "word": "特製", "reading": "とくせい", "ttsWord": "とくせい", "meaning": "특별히 만든 것", "exampleJp": "特製ソースをかけてお召し上がりください。", "exampleKr": "특제 소스를 뿌려 드세요."}, {"id": "REST-038", "deck": "R3", "num": "038", "catName": "메뉴판에서 보이는 말", "word": "日替わり", "reading": "ひがわり", "ttsWord": "ひがわり", "meaning": "날마다 바뀌는 메뉴", "exampleJp": "日替わりの定食をお願いします。", "exampleKr": "날마다 바뀌는 정식으로 부탁합니다."}, {"id": "REST-039", "deck": "R3", "num": "039", "catName": "메뉴판에서 보이는 말", "word": "期間限定", "reading": "きかんげんてい", "ttsWord": "きかんげんてい", "meaning": "기간 한정", "exampleJp": "このメニューは期間限定です。", "exampleKr": "이 메뉴는 기간 한정입니다."}, {"id": "REST-040", "deck": "R3", "num": "040", "catName": "메뉴판에서 보이는 말", "word": "数量限定", "reading": "すうりょうげんてい", "ttsWord": "すうりょうげんてい", "meaning": "수량 한정", "exampleJp": "このデザートは数量限定です。", "exampleKr": "이 디저트는 수량 한정입니다."}, {"id": "REST-041", "deck": "R3", "num": "041", "catName": "메뉴판에서 보이는 말", "word": "旬", "reading": "しゅん", "ttsWord": "しゅん", "meaning": "제철", "exampleJp": "今が旬の魚です。", "exampleKr": "지금이 제철인 생선입니다."}, {"id": "REST-042", "deck": "R3", "num": "042", "catName": "메뉴판에서 보이는 말", "word": "本日の一品", "reading": "ほんじつのいっぴん", "ttsWord": "ほんじつのいっぴん", "meaning": "오늘의 요리", "exampleJp": "本日の一品は何ですか。", "exampleKr": "오늘의 요리는 무엇인가요?"}, {"id": "REST-043", "deck": "R3", "num": "043", "catName": "메뉴판에서 보이는 말", "word": "時価", "reading": "じか", "ttsWord": "じか", "meaning": "시가", "exampleJp": "この刺身は時価です。", "exampleKr": "이 회는 시가입니다."}, {"id": "REST-044", "deck": "R3", "num": "044", "catName": "메뉴판에서 보이는 말", "word": "売り切れ", "reading": "うりきれ", "ttsWord": "うりきれ", "meaning": "매진, 다 팔림", "exampleJp": "その料理は売り切れです。", "exampleKr": "그 요리는 다 팔렸습니다."}, {"id": "REST-045", "deck": "R3", "num": "045", "catName": "메뉴판에서 보이는 말", "word": "ラストオーダー", "reading": "らすとおーだー", "ttsWord": "らすとおーだー", "meaning": "마지막 주문, 주문 마감", "exampleJp": "ラストオーダーは何時ですか。", "exampleKr": "마지막 주문은 몇 시인가요?"}, {"id": "REST-046", "deck": "R4", "num": "046", "catName": "메뉴 구성과 양", "word": "単品", "reading": "たんぴん", "ttsWord": "たんぴん", "meaning": "단품", "exampleJp": "うどんを単品でお願いします。", "exampleKr": "우동은 단품으로 부탁합니다."}, {"id": "REST-047", "deck": "R4", "num": "047", "catName": "메뉴 구성과 양", "word": "定食", "reading": "ていしょく", "ttsWord": "ていしょく", "meaning": "정식", "exampleJp": "焼き魚の定食にします。", "exampleKr": "생선구이 정식으로 할게요."}, {"id": "REST-048", "deck": "R4", "num": "048", "catName": "메뉴 구성과 양", "word": "盛り合わせ", "reading": "もりあわせ", "ttsWord": "もりあわせ", "meaning": "여러 가지를 한데 담은 모둠", "exampleJp": "刺身の盛り合わせをください。", "exampleKr": "모둠 회를 주세요."}, {"id": "REST-049", "deck": "R4", "num": "049", "catName": "메뉴 구성과 양", "word": "おまかせ", "reading": "おまかせ", "ttsWord": "おまかせ", "meaning": "요리사에게 메뉴 선택을 맡김", "exampleJp": "おまかせでお願いします。", "exampleKr": "메뉴는 맡기겠습니다."}, {"id": "REST-050", "deck": "R4", "num": "050", "catName": "메뉴 구성과 양", "word": "食べ放題", "reading": "たべほうだい", "ttsWord": "たべほうだい", "meaning": "음식 무한 리필", "exampleJp": "焼き肉の食べ放題はありますか。", "exampleKr": "고기 무한리필이 있나요?"}, {"id": "REST-051", "deck": "R4", "num": "051", "catName": "메뉴 구성과 양", "word": "飲み放題", "reading": "のみほうだい", "ttsWord": "のみほうだい", "meaning": "음료·주류 무한 리필", "exampleJp": "飲み放題も付けられますか。", "exampleKr": "음료 무제한도 추가할 수 있나요?"}, {"id": "REST-052", "deck": "R4", "num": "052", "catName": "메뉴 구성과 양", "word": "一人前", "reading": "いちにんまえ", "ttsWord": "いちにんまえ", "meaning": "1인분", "exampleJp": "餃子を一人前お願いします。", "exampleKr": "만두 1인분 부탁합니다."}, {"id": "REST-053", "deck": "R4", "num": "053", "catName": "메뉴 구성과 양", "word": "一皿", "reading": "ひとさら", "ttsWord": "ひとさら", "meaning": "한 접시", "exampleJp": "唐揚げを一皿ください。", "exampleKr": "가라아게 한 접시 주세요."}, {"id": "REST-054", "deck": "R4", "num": "054", "catName": "메뉴 구성과 양", "word": "一杯", "reading": "いっぱい", "ttsWord": "いっぱい", "meaning": "한 잔, 한 그릇", "exampleJp": "生ビールを一杯ください。", "exampleKr": "생맥주 한 잔 주세요."}, {"id": "REST-055", "deck": "R4", "num": "055", "catName": "메뉴 구성과 양", "word": "一口", "reading": "ひとくち", "ttsWord": "ひとくち", "meaning": "한 입", "exampleJp": "一口食べてみますか。", "exampleKr": "한 입 먹어 볼래요?"}, {"id": "REST-056", "deck": "R4", "num": "056", "catName": "메뉴 구성과 양", "word": "並盛り", "reading": "なみもり", "ttsWord": "なみもり", "meaning": "보통 양", "exampleJp": "ご飯は並盛りでお願いします。", "exampleKr": "밥은 보통 양으로 부탁합니다."}, {"id": "REST-057", "deck": "R4", "num": "057", "catName": "메뉴 구성과 양", "word": "大盛り", "reading": "おおもり", "ttsWord": "おおもり", "meaning": "보통보다 많이 담은 양, 곱빼기", "exampleJp": "麺を大盛りにできますか。", "exampleKr": "면을 곱빼기로 할 수 있나요?"}, {"id": "REST-058", "deck": "R4", "num": "058", "catName": "메뉴 구성과 양", "word": "特盛り", "reading": "とくもり", "ttsWord": "とくもり", "meaning": "곱빼기보다 더 많이 담은 양", "exampleJp": "牛丼の特盛りをお願いします。", "exampleKr": "소고기 덮밥 특대 사이즈로 부탁합니다."}, {"id": "REST-059", "deck": "R4", "num": "059", "catName": "메뉴 구성과 양", "word": "小盛り", "reading": "こもり", "ttsWord": "こもり", "meaning": "보통보다 적게 담은 양", "exampleJp": "ご飯は小盛りでお願いします。", "exampleKr": "밥은 적은 양으로 부탁합니다."}, {"id": "REST-060", "deck": "R4", "num": "060", "catName": "메뉴 구성과 양", "word": "半量", "reading": "はんりょう", "ttsWord": "はんりょう", "meaning": "절반 분량", "exampleJp": "麺を半量にできますか。", "exampleKr": "면을 반만 주실 수 있나요?"}, {"id": "REST-061", "deck": "R5", "num": "061", "catName": "주문과 세부 요청", "word": "注文", "reading": "ちゅうもん", "ttsWord": "ちゅうもん", "meaning": "주문", "exampleJp": "注文してもいいですか。", "exampleKr": "주문해도 될까요?"}, {"id": "REST-062", "deck": "R5", "num": "062", "catName": "주문과 세부 요청", "word": "追加注文", "reading": "ついかちゅうもん", "ttsWord": "ついかちゅうもん", "meaning": "추가 주문", "exampleJp": "追加注文をお願いします。", "exampleKr": "추가 주문 부탁합니다."}, {"id": "REST-063", "deck": "R5", "num": "063", "catName": "주문과 세부 요청", "word": "食券", "reading": "しょっけん", "ttsWord": "しょっけん", "meaning": "식권", "exampleJp": "先に食券を買ってください。", "exampleKr": "먼저 식권을 사 주세요."}, {"id": "REST-064", "deck": "R5", "num": "064", "catName": "주문과 세부 요청", "word": "券売機", "reading": "けんばいき", "ttsWord": "けんばいき", "meaning": "발권기, 식권 자판기", "exampleJp": "入口に券売機があります。", "exampleKr": "입구에 식권 발매기가 있습니다."}, {"id": "REST-065", "deck": "R5", "num": "065", "catName": "주문과 세부 요청", "word": "おかわり", "reading": "おかわり", "ttsWord": "おかわり", "meaning": "같은 음식이나 음료를 더 받음", "exampleJp": "ご飯のおかわりはできますか。", "exampleKr": "밥을 더 받을 수 있나요?"}, {"id": "REST-066", "deck": "R5", "num": "066", "catName": "주문과 세부 요청", "word": "替え玉", "reading": "かえだま", "ttsWord": "かえだま", "meaning": "라멘에 면만 추가함", "exampleJp": "替え玉を一つお願いします。", "exampleKr": "면 추가 하나 부탁합니다."}, {"id": "REST-067", "deck": "R5", "num": "067", "catName": "주문과 세부 요청", "word": "少なめ", "reading": "すくなめ", "ttsWord": "すくなめ", "meaning": "조금 적게", "exampleJp": "ご飯は少なめでお願いします。", "exampleKr": "밥은 조금 적게 부탁합니다."}, {"id": "REST-068", "deck": "R5", "num": "068", "catName": "주문과 세부 요청", "word": "多め", "reading": "おおめ", "ttsWord": "おおめ", "meaning": "조금 많이", "exampleJp": "ねぎを多めにしてください。", "exampleKr": "파는 넉넉히 넣어 주세요."}, {"id": "REST-069", "deck": "R5", "num": "069", "catName": "주문과 세부 요청", "word": "～抜き", "reading": "～ぬき", "ttsWord": "～ぬき", "meaning": "~을 뺌", "exampleJp": "ねぎ抜きでお願いします。", "exampleKr": "파는 빼 주세요."}, {"id": "REST-070", "deck": "R5", "num": "070", "catName": "주문과 세부 요청", "word": "別添え", "reading": "べつぞえ", "ttsWord": "べつぞえ", "meaning": "소스 등을 따로 곁들임", "exampleJp": "ソースは別添えにしてください。", "exampleKr": "소스는 따로 담아 주세요."}, {"id": "REST-071", "deck": "R5", "num": "071", "catName": "주문과 세부 요청", "word": "取り分ける", "reading": "とりわける", "ttsWord": "とりわける", "meaning": "각자의 접시에 나누어 담다", "exampleJp": "料理を小皿に取り分けます。", "exampleKr": "요리를 작은 접시에 덜어 담습니다."}, {"id": "REST-072", "deck": "R5", "num": "072", "catName": "주문과 세부 요청", "word": "分け合う", "reading": "わけあう", "ttsWord": "わけあう", "meaning": "나눠 먹다", "exampleJp": "このピザを四人で分け合いましょう。", "exampleKr": "이 피자를 네 명이 나눠 먹어요."}, {"id": "REST-073", "deck": "R5", "num": "073", "catName": "주문과 세부 요청", "word": "食前", "reading": "しょくぜん", "ttsWord": "しょくぜん", "meaning": "식전", "exampleJp": "飲み物は食前にお願いします。", "exampleKr": "음료는 식사 전에 부탁합니다."}, {"id": "REST-074", "deck": "R5", "num": "074", "catName": "주문과 세부 요청", "word": "食後", "reading": "しょくご", "ttsWord": "しょくご", "meaning": "식후", "exampleJp": "コーヒーは食後にお願いします。", "exampleKr": "커피는 식사 후에 부탁합니다."}, {"id": "REST-075", "deck": "R5", "num": "075", "catName": "주문과 세부 요청", "word": "辛さ", "reading": "からさ", "ttsWord": "からさ", "meaning": "매운 정도", "exampleJp": "辛さは選べますか。", "exampleKr": "맵기를 고를 수 있나요?"}, {"id": "REST-076", "deck": "R6", "num": "076", "catName": "직원 응대와 주문 문제", "word": "店員", "reading": "てんいん", "ttsWord": "てんいん", "meaning": "점원", "exampleJp": "店員に聞いてみます。", "exampleKr": "직원에게 물어볼게요."}, {"id": "REST-077", "deck": "R6", "num": "077", "catName": "직원 응대와 주문 문제", "word": "係の者", "reading": "かかりのもの", "ttsWord": "かかりのもの", "meaning": "담당자", "exampleJp": "係の者を呼んでまいります。", "exampleKr": "담당자를 불러 오겠습니다."}, {"id": "REST-078", "deck": "R6", "num": "078", "catName": "직원 응대와 주문 문제", "word": "責任者", "reading": "せきにんしゃ", "ttsWord": "せきにんしゃ", "meaning": "책임자", "exampleJp": "責任者と話せますか。", "exampleKr": "책임자와 이야기할 수 있나요?"}, {"id": "REST-079", "deck": "R6", "num": "079", "catName": "직원 응대와 주문 문제", "word": "厨房", "reading": "ちゅうぼう", "ttsWord": "ちゅうぼう", "meaning": "주방", "exampleJp": "厨房に確認してまいります。", "exampleKr": "주방에 확인하고 오겠습니다."}, {"id": "REST-080", "deck": "R6", "num": "080", "catName": "직원 응대와 주문 문제", "word": "配膳", "reading": "はいぜん", "ttsWord": "はいぜん", "meaning": "음식을 차려 냄", "exampleJp": "配膳まで少々お待ちください。", "exampleKr": "음식이 나올 때까지 잠시 기다려 주세요."}, {"id": "REST-081", "deck": "R6", "num": "081", "catName": "직원 응대와 주문 문제", "word": "片付け", "reading": "かたづけ", "ttsWord": "かたづけ", "meaning": "뒷정리", "exampleJp": "食べ終わった皿の片付けをお願いします。", "exampleKr": "다 먹은 접시를 치워 주세요."}, {"id": "REST-082", "deck": "R6", "num": "082", "catName": "직원 응대와 주문 문제", "word": "復唱", "reading": "ふくしょう", "ttsWord": "ふくしょう", "meaning": "주문 내용을 되풀이해 확인함", "exampleJp": "ご注文を復唱いたします。", "exampleKr": "주문을 다시 읽어 확인하겠습니다."}, {"id": "REST-083", "deck": "R6", "num": "083", "catName": "직원 응대와 주문 문제", "word": "注文漏れ", "reading": "ちゅうもんもれ", "ttsWord": "ちゅうもんもれ", "meaning": "주문 누락", "exampleJp": "注文漏れがないか確認します。", "exampleKr": "빠진 주문이 없는지 확인하겠습니다."}, {"id": "REST-084", "deck": "R6", "num": "084", "catName": "직원 응대와 주문 문제", "word": "手違い", "reading": "てちがい", "ttsWord": "てちがい", "meaning": "착오, 일 처리상의 실수", "exampleJp": "こちらの手違いで申し訳ございません。", "exampleKr": "저희 쪽 착오로 죄송합니다."}, {"id": "REST-085", "deck": "R6", "num": "085", "catName": "직원 응대와 주문 문제", "word": "行き違い", "reading": "いきちがい", "ttsWord": "いきちがい", "meaning": "서로 의사 전달이 어긋남", "exampleJp": "行き違いがあったようです。", "exampleKr": "서로 전달이 엇갈린 것 같습니다."}, {"id": "REST-086", "deck": "R6", "num": "086", "catName": "직원 응대와 주문 문제", "word": "出し忘れ", "reading": "だしわすれ", "ttsWord": "だしわすれ", "meaning": "음식을 내는 것을 깜빡함", "exampleJp": "スープの出し忘れがありました。", "exampleKr": "수프를 내드리지 않았습니다."}, {"id": "REST-087", "deck": "R6", "num": "087", "catName": "직원 응대와 주문 문제", "word": "異物混入", "reading": "いぶつこんにゅう", "ttsWord": "いぶつこんにゅう", "meaning": "이물질 혼입", "exampleJp": "異物混入がないか確認いたします。", "exampleKr": "이물질이 들어갔는지 확인하겠습니다."}, {"id": "REST-088", "deck": "R6", "num": "088", "catName": "직원 응대와 주문 문제", "word": "お詫び", "reading": "おわび", "ttsWord": "おわび", "meaning": "사과, 사죄", "exampleJp": "遅れたことをお詫びいたします。", "exampleKr": "늦어진 점을 사과드립니다."}, {"id": "REST-089", "deck": "R6", "num": "089", "catName": "직원 응대와 주문 문제", "word": "代わりの品", "reading": "かわりのしな", "ttsWord": "かわりのしな", "meaning": "대신 제공하는 음식", "exampleJp": "代わりの品をご用意します。", "exampleKr": "대신 드릴 음식으로 준비하겠습니다."}, {"id": "REST-090", "deck": "R6", "num": "090", "catName": "직원 응대와 주문 문제", "word": "返金", "reading": "へんきん", "ttsWord": "へんきん", "meaning": "환불", "exampleJp": "返金はできますか。", "exampleKr": "환불이 가능한가요?"}, {"id": "REST-091", "deck": "R7", "num": "091", "catName": "그릇과 잔", "word": "皿", "reading": "さら", "ttsWord": "さら", "meaning": "접시", "exampleJp": "空いた皿を下げてください。", "exampleKr": "빈 접시를 치워 주세요."}, {"id": "REST-092", "deck": "R7", "num": "092", "catName": "그릇과 잔", "word": "小皿", "reading": "こざら", "ttsWord": "こざら", "meaning": "작은 접시", "exampleJp": "小皿を二枚ください。", "exampleKr": "작은 접시 두 장 주세요."}, {"id": "REST-093", "deck": "R7", "num": "093", "catName": "그릇과 잔", "word": "取り皿", "reading": "とりざら", "ttsWord": "とりざら", "meaning": "덜어 먹는 앞접시", "exampleJp": "取り皿をいただけますか。", "exampleKr": "앞접시를 주실 수 있나요?"}, {"id": "REST-094", "deck": "R7", "num": "094", "catName": "그릇과 잔", "word": "大皿", "reading": "おおざら", "ttsWord": "おおざら", "meaning": "큰 접시", "exampleJp": "大皿でお出しします。", "exampleKr": "큰 접시에 담아 드리겠습니다."}, {"id": "REST-095", "deck": "R7", "num": "095", "catName": "그릇과 잔", "word": "小鉢", "reading": "こばち", "ttsWord": "こばち", "meaning": "작은 그릇, 거기에 담은 반찬", "exampleJp": "小鉢が二つ付きます。", "exampleKr": "작은 반찬 두 가지가 나옵니다."}, {"id": "REST-096", "deck": "R7", "num": "096", "catName": "그릇과 잔", "word": "茶碗", "reading": "ちゃわん", "ttsWord": "ちゃわん", "meaning": "밥공기, 찻잔", "exampleJp": "ご飯を茶碗に盛ります。", "exampleKr": "밥을 밥공기에 담습니다."}, {"id": "REST-097", "deck": "R7", "num": "097", "catName": "그릇과 잔", "word": "汁椀", "reading": "しるわん", "ttsWord": "しるわん", "meaning": "국그릇", "exampleJp": "味噌汁を汁椀に入れます。", "exampleKr": "된장국을 국그릇에 담습니다."}, {"id": "REST-098", "deck": "R7", "num": "098", "catName": "그릇과 잔", "word": "丼", "reading": "どんぶり", "ttsWord": "どんぶり", "meaning": "큰 사발, 덮밥", "exampleJp": "丼にご飯を盛ります。", "exampleKr": "덮밥 그릇에 밥을 담습니다."}, {"id": "REST-099", "deck": "R7", "num": "099", "catName": "그릇과 잔", "word": "器", "reading": "うつわ", "ttsWord": "うつわ", "meaning": "그릇", "exampleJp": "器が熱いのでお気を付けください。", "exampleKr": "그릇이 뜨거우니 조심하세요."}, {"id": "REST-100", "deck": "R7", "num": "100", "catName": "그릇과 잔", "word": "湯のみ", "reading": "ゆのみ", "ttsWord": "ゆのみ", "meaning": "손잡이가 없는 찻잔", "exampleJp": "湯のみにお茶を注ぎます。", "exampleKr": "찻잔에 차를 따릅니다."}, {"id": "REST-101", "deck": "R7", "num": "101", "catName": "그릇과 잔", "word": "急須", "reading": "きゅうす", "ttsWord": "きゅうす", "meaning": "차를 우려 따르는 주전자", "exampleJp": "急須にお湯を入れます。", "exampleKr": "찻주전자에 뜨거운 물을 넣습니다."}, {"id": "REST-102", "deck": "R7", "num": "102", "catName": "그릇과 잔", "word": "グラス", "reading": "ぐらす", "ttsWord": "ぐらす", "meaning": "유리잔", "exampleJp": "グラスを二つお願いします。", "exampleKr": "유리잔 두 개 부탁합니다."}, {"id": "REST-103", "deck": "R7", "num": "103", "catName": "그릇과 잔", "word": "ジョッキ", "reading": "じょっき", "ttsWord": "じょっき", "meaning": "손잡이가 달린 맥주잔", "exampleJp": "ビールをジョッキでお願いします。", "exampleKr": "맥주는 큰 손잡이 잔으로 부탁합니다."}, {"id": "REST-104", "deck": "R7", "num": "104", "catName": "그릇과 잔", "word": "徳利", "reading": "とっくり", "ttsWord": "とっくり", "meaning": "일본술을 담아 따르는 술병", "exampleJp": "日本酒を徳利でお持ちします。", "exampleKr": "일본주를 작은 술병에 담아 드리겠습니다."}, {"id": "REST-105", "deck": "R7", "num": "105", "catName": "그릇과 잔", "word": "おちょこ", "reading": "おちょこ", "ttsWord": "おちょこ", "meaning": "작은 일본식 술잔", "exampleJp": "おちょこをもう一つください。", "exampleKr": "작은 술잔을 하나 더 주세요."}, {"id": "REST-106", "deck": "R8", "num": "106", "catName": "식사 도구와 비품", "word": "箸", "reading": "はし", "ttsWord": "はし", "meaning": "젓가락", "exampleJp": "箸をもう一膳ください。", "exampleKr": "젓가락 한 벌 더 주세요."}, {"id": "REST-107", "deck": "R8", "num": "107", "catName": "식사 도구와 비품", "word": "割り箸", "reading": "わりばし", "ttsWord": "わりばし", "meaning": "쪼개 쓰는 일회용 나무젓가락", "exampleJp": "割り箸は付きますか。", "exampleKr": "나무젓가락도 들어 있나요?"}, {"id": "REST-108", "deck": "R8", "num": "108", "catName": "식사 도구와 비품", "word": "箸置き", "reading": "はしおき", "ttsWord": "はしおき", "meaning": "젓가락 받침", "exampleJp": "箸置きはどこですか。", "exampleKr": "젓가락 받침은 어디에 있나요?"}, {"id": "REST-109", "deck": "R8", "num": "109", "catName": "식사 도구와 비품", "word": "取り箸", "reading": "とりばし", "ttsWord": "とりばし", "meaning": "음식을 덜어 먹는 공용 젓가락", "exampleJp": "取り箸をお願いします。", "exampleKr": "음식을 덜어 먹을 공용 젓가락을 부탁합니다."}, {"id": "REST-110", "deck": "R8", "num": "110", "catName": "식사 도구와 비품", "word": "れんげ", "reading": "れんげ", "ttsWord": "れんげ", "meaning": "중식·라멘용 오목한 숟가락", "exampleJp": "れんげをいただけますか。", "exampleKr": "국물 숟가락을 주실 수 있나요?"}, {"id": "REST-111", "deck": "R8", "num": "111", "catName": "식사 도구와 비품", "word": "お玉", "reading": "おたま", "ttsWord": "おたま", "meaning": "국자", "exampleJp": "お玉でスープをすくいます。", "exampleKr": "국자로 수프를 뜹니다."}, {"id": "REST-112", "deck": "R8", "num": "112", "catName": "식사 도구와 비품", "word": "しゃもじ", "reading": "しゃもじ", "ttsWord": "しゃもじ", "meaning": "밥주걱", "exampleJp": "しゃもじでご飯をよそいます。", "exampleKr": "주걱으로 밥을 풉니다."}, {"id": "REST-113", "deck": "R8", "num": "113", "catName": "식사 도구와 비품", "word": "トング", "reading": "とんぐ", "ttsWord": "とんぐ", "meaning": "집게", "exampleJp": "トングで肉を取ってください。", "exampleKr": "집게로 고기를 집어 주세요."}, {"id": "REST-114", "deck": "R8", "num": "114", "catName": "식사 도구와 비품", "word": "串", "reading": "くし", "ttsWord": "くし", "meaning": "꼬치", "exampleJp": "鶏肉を串に刺して焼きます。", "exampleKr": "닭고기를 꼬치에 꿰어 굽습니다."}, {"id": "REST-115", "deck": "R8", "num": "115", "catName": "식사 도구와 비품", "word": "お盆", "reading": "おぼん", "ttsWord": "おぼん", "meaning": "쟁반", "exampleJp": "お盆に料理を載せます。", "exampleKr": "쟁반에 요리를 올립니다."}, {"id": "REST-116", "deck": "R8", "num": "116", "catName": "식사 도구와 비품", "word": "おしぼり", "reading": "おしぼり", "ttsWord": "おしぼり", "meaning": "손을 닦는 물수건", "exampleJp": "おしぼりをもう一つください。", "exampleKr": "물수건을 하나 더 주세요."}, {"id": "REST-117", "deck": "R8", "num": "117", "catName": "식사 도구와 비품", "word": "紙ナプキン", "reading": "かみなぷきん", "ttsWord": "かみなぷきん", "meaning": "종이 냅킨", "exampleJp": "紙ナプキンはありますか。", "exampleKr": "종이 냅킨이 있나요?"}, {"id": "REST-118", "deck": "R8", "num": "118", "catName": "식사 도구와 비품", "word": "爪楊枝", "reading": "つまようじ", "ttsWord": "つまようじ", "meaning": "이쑤시개", "exampleJp": "爪楊枝をいただけますか。", "exampleKr": "이쑤시개를 주실 수 있나요?"}, {"id": "REST-119", "deck": "R8", "num": "119", "catName": "식사 도구와 비품", "word": "紙エプロン", "reading": "かみえぷろん", "ttsWord": "かみえぷろん", "meaning": "종이 앞치마", "exampleJp": "紙エプロンをお願いします。", "exampleKr": "종이 앞치마 부탁합니다."}, {"id": "REST-120", "deck": "R8", "num": "120", "catName": "식사 도구와 비품", "word": "呼び出しボタン", "reading": "よびだしぼたん", "ttsWord": "よびだしぼたん", "meaning": "호출 버튼", "exampleJp": "呼び出しボタンを押してください。", "exampleKr": "호출 버튼을 눌러 주세요."}, {"id": "REST-121", "deck": "R9", "num": "121", "catName": "재료 손질과 간 맞추기", "word": "下ごしらえ", "reading": "したごしらえ", "ttsWord": "したごしらえ", "meaning": "재료 손질, 조리 전 준비", "exampleJp": "野菜の下ごしらえをします。", "exampleKr": "채소를 손질합니다."}, {"id": "REST-122", "deck": "R9", "num": "122", "catName": "재료 손질과 간 맞추기", "word": "皮をむく", "reading": "かわをむく", "ttsWord": "かわをむく", "meaning": "껍질을 벗기다", "exampleJp": "じゃがいもの皮をむくところから始めます。", "exampleKr": "감자 껍질을 벗기는 것부터 시작합니다."}, {"id": "REST-123", "deck": "R9", "num": "123", "catName": "재료 손질과 간 맞추기", "word": "刻む", "reading": "きざむ", "ttsWord": "きざむ", "meaning": "잘게 썰다", "exampleJp": "薬味用にねぎを刻むのは私の担当です。", "exampleKr": "고명에 쓸 파를 써는 건 제 담당입니다."}, {"id": "REST-124", "deck": "R9", "num": "124", "catName": "재료 손질과 간 맞추기", "word": "薄切り", "reading": "うすぎり", "ttsWord": "うすぎり", "meaning": "얇게 썰기", "exampleJp": "玉ねぎを薄切りにします。", "exampleKr": "양파를 얇게 썹니다."}, {"id": "REST-125", "deck": "R9", "num": "125", "catName": "재료 손질과 간 맞추기", "word": "厚切り", "reading": "あつぎり", "ttsWord": "あつぎり", "meaning": "두껍게 썰기", "exampleJp": "肉を厚切りにしてください。", "exampleKr": "고기를 두껍게 썰어 주세요."}, {"id": "REST-126", "deck": "R9", "num": "126", "catName": "재료 손질과 간 맞추기", "word": "千切り", "reading": "せんぎり", "ttsWord": "せんぎり", "meaning": "채썰기", "exampleJp": "キャベツの千切りを添えます。", "exampleKr": "채 썬 양배추를 곁들입니다."}, {"id": "REST-127", "deck": "R9", "num": "127", "catName": "재료 손질과 간 맞추기", "word": "みじん切り", "reading": "みじんぎり", "ttsWord": "みじんぎり", "meaning": "잘게 다지기", "exampleJp": "にんにくをみじん切りにします。", "exampleKr": "마늘을 잘게 다집니다."}, {"id": "REST-128", "deck": "R9", "num": "128", "catName": "재료 손질과 간 맞추기", "word": "輪切り", "reading": "わぎり", "ttsWord": "わぎり", "meaning": "둥근 모양으로 썰기", "exampleJp": "きゅうりを輪切りにします。", "exampleKr": "오이를 동그랗게 썹니다."}, {"id": "REST-129", "deck": "R9", "num": "129", "catName": "재료 손질과 간 맞추기", "word": "一口大", "reading": "ひとくちだい", "ttsWord": "ひとくちだい", "meaning": "한 입 크기", "exampleJp": "鶏肉を一口大に切ります。", "exampleKr": "닭고기를 한 입 크기로 자릅니다."}, {"id": "REST-130", "deck": "R9", "num": "130", "catName": "재료 손질과 간 맞추기", "word": "すりおろす", "reading": "すりおろす", "ttsWord": "すりおろす", "meaning": "강판에 갈다", "exampleJp": "大根をすりおろすと、さっぱりします。", "exampleKr": "무를 갈아 넣으면 맛이 깔끔해집니다."}, {"id": "REST-131", "deck": "R9", "num": "131", "catName": "재료 손질과 간 맞추기", "word": "水気を切る", "reading": "みずけをきる", "ttsWord": "みずけをきる", "meaning": "물기를 빼다", "exampleJp": "豆腐は先に水気を切ると崩れにくいです。", "exampleKr": "두부는 먼저 물기를 빼면 잘 부서지지 않습니다."}, {"id": "REST-132", "deck": "R9", "num": "132", "catName": "재료 손질과 간 맞추기", "word": "下味", "reading": "したあじ", "ttsWord": "したあじ", "meaning": "밑간", "exampleJp": "肉に下味を付けます。", "exampleKr": "고기에 밑간을 합니다."}, {"id": "REST-133", "deck": "R9", "num": "133", "catName": "재료 손질과 간 맞추기", "word": "味付け", "reading": "あじつけ", "ttsWord": "あじつけ", "meaning": "간하기, 양념하기", "exampleJp": "味付けは薄めにしてください。", "exampleKr": "간은 약하게 해 주세요."}, {"id": "REST-134", "deck": "R9", "num": "134", "catName": "재료 손질과 간 맞추기", "word": "味見", "reading": "あじみ", "ttsWord": "あじみ", "meaning": "맛보기", "exampleJp": "スープの味見をします。", "exampleKr": "수프 맛을 봅니다."}, {"id": "REST-135", "deck": "R9", "num": "135", "catName": "재료 손질과 간 맞추기", "word": "和える", "reading": "あえる", "ttsWord": "あえる", "meaning": "무치다, 버무리다", "exampleJp": "野菜はごま油で和えるとおいしいです。", "exampleKr": "채소는 참기름에 무치면 맛있습니다."}, {"id": "REST-136", "deck": "R10", "num": "136", "catName": "조리법과 익힘 정도", "word": "焼く", "reading": "やく", "ttsWord": "やく", "meaning": "굽다", "exampleJp": "魚は皮から焼くと香ばしいです。", "exampleKr": "생선은 껍질 쪽부터 구우면 고소합니다."}, {"id": "REST-137", "deck": "R10", "num": "137", "catName": "조리법과 익힘 정도", "word": "炒める", "reading": "いためる", "ttsWord": "いためる", "meaning": "볶다", "exampleJp": "野菜を強火で炒めると食感が残ります。", "exampleKr": "채소는 센 불에 볶으면 식감이 살아납니다."}, {"id": "REST-138", "deck": "R10", "num": "138", "catName": "조리법과 익힘 정도", "word": "揚げる", "reading": "あげる", "ttsWord": "あげる", "meaning": "기름에 튀기다", "exampleJp": "衣を付けて揚げるとサクサクになります。", "exampleKr": "튀김옷을 입혀 튀기면 바삭해집니다."}, {"id": "REST-139", "deck": "R10", "num": "139", "catName": "조리법과 익힘 정도", "word": "蒸す", "reading": "むす", "ttsWord": "むす", "meaning": "찌다", "exampleJp": "魚は蒸すとふっくらします。", "exampleKr": "생선은 찌면 살이 포슬포슬해집니다."}, {"id": "REST-140", "deck": "R10", "num": "140", "catName": "조리법과 익힘 정도", "word": "ゆでる", "reading": "ゆでる", "ttsWord": "ゆでる", "meaning": "삶다, 데치다", "exampleJp": "麺は六分ゆでるとちょうどいいです。", "exampleKr": "면은 6분 삶으면 딱 좋습니다."}, {"id": "REST-141", "deck": "R10", "num": "141", "catName": "조리법과 익힘 정도", "word": "煮る", "reading": "にる", "ttsWord": "にる", "meaning": "국물에 끓여 익히다", "exampleJp": "大根をだしで煮ると味がしみます。", "exampleKr": "무를 육수에 조리면 맛이 배어듭니다."}, {"id": "REST-142", "deck": "R10", "num": "142", "catName": "조리법과 익힘 정도", "word": "煮込む", "reading": "にこむ", "ttsWord": "にこむ", "meaning": "푹 끓이다", "exampleJp": "牛肉をじっくり煮込むと柔らかくなります。", "exampleKr": "소고기를 푹 끓이면 부드러워집니다."}, {"id": "REST-143", "deck": "R10", "num": "143", "catName": "조리법과 익힘 정도", "word": "煮詰める", "reading": "につめる", "ttsWord": "につめる", "meaning": "국물을 졸이다", "exampleJp": "たれを少し煮詰めると、とろみが付きます。", "exampleKr": "소스를 조금 졸이면 걸쭉해집니다."}, {"id": "REST-144", "deck": "R10", "num": "144", "catName": "조리법과 익힘 정도", "word": "炊く", "reading": "たく", "ttsWord": "たく", "meaning": "밥을 짓다", "exampleJp": "土鍋でご飯を炊くと香りがいいです。", "exampleKr": "뚝배기에 밥을 지으면 향이 좋습니다."}, {"id": "REST-145", "deck": "R10", "num": "145", "catName": "조리법과 익힘 정도", "word": "あぶる", "reading": "あぶる", "ttsWord": "あぶる", "meaning": "불에 살짝 굽다", "exampleJp": "表面だけあぶると香りが立ちます。", "exampleKr": "표면만 살짝 불에 그을리면 향이 살아납니다."}, {"id": "REST-146", "deck": "R10", "num": "146", "catName": "조리법과 익힘 정도", "word": "漬け込む", "reading": "つけこむ", "ttsWord": "つけこむ", "meaning": "양념 등에 푹 재우다", "exampleJp": "肉をたれに一晩漬け込むと味がしみます。", "exampleKr": "고기를 양념에 하룻밤 재우면 맛이 배어듭니다."}, {"id": "REST-147", "deck": "R10", "num": "147", "catName": "조리법과 익힘 정도", "word": "火加減", "reading": "ひかげん", "ttsWord": "ひかげん", "meaning": "불의 세기", "exampleJp": "火加減を弱めてください。", "exampleKr": "불을 줄여 주세요."}, {"id": "REST-148", "deck": "R10", "num": "148", "catName": "조리법과 익힘 정도", "word": "焼き加減", "reading": "やきかげん", "ttsWord": "やきかげん", "meaning": "구워 익힌 정도", "exampleJp": "焼き加減はいかがいたしますか。", "exampleKr": "어느 정도로 구워 드릴까요?"}, {"id": "REST-149", "deck": "R10", "num": "149", "catName": "조리법과 익힘 정도", "word": "半熟", "reading": "はんじゅく", "ttsWord": "はんじゅく", "meaning": "반숙", "exampleJp": "卵は半熟でお願いします。", "exampleKr": "달걀은 반숙으로 부탁합니다."}, {"id": "REST-150", "deck": "R10", "num": "150", "catName": "조리법과 익힘 정도", "word": "焦げ目", "reading": "こげめ", "ttsWord": "こげめ", "meaning": "갈색으로 구워진 부분", "exampleJp": "表面に焦げ目を付けます。", "exampleKr": "표면이 노릇해지도록 굽습니다."}, {"id": "REST-151", "deck": "R11", "num": "151", "catName": "맛과 향", "word": "甘い", "reading": "あまい", "ttsWord": "あまい", "meaning": "달다", "exampleJp": "このプリンは少し甘いです。", "exampleKr": "이 푸딩은 조금 달아요."}, {"id": "REST-152", "deck": "R11", "num": "152", "catName": "맛과 향", "word": "辛い", "reading": "からい", "ttsWord": "からい", "meaning": "맵다", "exampleJp": "このカレーは辛いですか。", "exampleKr": "이 카레는 매운가요?"}, {"id": "REST-153", "deck": "R11", "num": "153", "catName": "맛과 향", "word": "しょっぱい", "reading": "しょっぱい", "ttsWord": "しょっぱい", "meaning": "짜다", "exampleJp": "このスープは少ししょっぱいです。", "exampleKr": "이 국물은 조금 짜요."}, {"id": "REST-154", "deck": "R11", "num": "154", "catName": "맛과 향", "word": "酸っぱい", "reading": "すっぱい", "ttsWord": "すっぱい", "meaning": "시다", "exampleJp": "このたれは酸っぱいです。", "exampleKr": "이 소스는 신맛이 납니다."}, {"id": "REST-155", "deck": "R11", "num": "155", "catName": "맛과 향", "word": "苦い", "reading": "にがい", "ttsWord": "にがい", "meaning": "쓰다", "exampleJp": "このコーヒーは少し苦いです。", "exampleKr": "이 커피는 조금 써요."}, {"id": "REST-156", "deck": "R11", "num": "156", "catName": "맛과 향", "word": "渋い", "reading": "しぶい", "ttsWord": "しぶい", "meaning": "떫다", "exampleJp": "このお茶は少し渋いです。", "exampleKr": "이 차는 조금 떫어요."}, {"id": "REST-157", "deck": "R11", "num": "157", "catName": "맛과 향", "word": "甘辛い", "reading": "あまからい", "ttsWord": "あまからい", "meaning": "달면서 짭짤하다, 매콤달콤하다", "exampleJp": "甘辛いたれがよく合います。", "exampleKr": "달짝지근하고 매콤한 소스가 잘 어울립니다."}, {"id": "REST-158", "deck": "R11", "num": "158", "catName": "맛과 향", "word": "薄味", "reading": "うすあじ", "ttsWord": "うすあじ", "meaning": "싱거운 간, 연한 맛", "exampleJp": "薄味でお願いします。", "exampleKr": "싱겁게 부탁합니다."}, {"id": "REST-159", "deck": "R11", "num": "159", "catName": "맛과 향", "word": "濃い味", "reading": "こいあじ", "ttsWord": "こいあじ", "meaning": "진한 맛, 센 간", "exampleJp": "この煮物は濃い味です。", "exampleKr": "이 조림은 간이 진합니다."}, {"id": "REST-160", "deck": "R11", "num": "160", "catName": "맛과 향", "word": "うま味", "reading": "うまみ", "ttsWord": "うまみ", "meaning": "감칠맛", "exampleJp": "だしのうま味がよく出ています。", "exampleKr": "육수의 감칠맛이 잘 우러났습니다."}, {"id": "REST-161", "deck": "R11", "num": "161", "catName": "맛과 향", "word": "コク", "reading": "こく", "ttsWord": "こく", "meaning": "깊고 진한 맛", "exampleJp": "このスープはコクがあります。", "exampleKr": "이 국물은 맛이 깊습니다."}, {"id": "REST-162", "deck": "R11", "num": "162", "catName": "맛과 향", "word": "後味", "reading": "あとあじ", "ttsWord": "あとあじ", "meaning": "뒷맛", "exampleJp": "後味がさっぱりしています。", "exampleKr": "뒷맛이 깔끔합니다."}, {"id": "REST-163", "deck": "R11", "num": "163", "catName": "맛과 향", "word": "香ばしい", "reading": "こうばしい", "ttsWord": "こうばしい", "meaning": "구수하다, 고소한 향이 나다", "exampleJp": "焼いたごまの香ばしい香りがします。", "exampleKr": "볶은 깨의 고소한 향이 납니다."}, {"id": "REST-164", "deck": "R11", "num": "164", "catName": "맛과 향", "word": "生臭い", "reading": "なまぐさい", "ttsWord": "なまぐさい", "meaning": "비린내가 나다", "exampleJp": "この魚は少し生臭いです。", "exampleKr": "이 생선은 조금 비립니다."}, {"id": "REST-165", "deck": "R11", "num": "165", "catName": "맛과 향", "word": "脂っこい", "reading": "あぶらっこい", "ttsWord": "あぶらっこい", "meaning": "기름지다, 느끼하다", "exampleJp": "脂っこい料理は苦手です。", "exampleKr": "기름진 요리는 잘 못 먹습니다."}, {"id": "REST-166", "deck": "R12", "num": "166", "catName": "식감과 입안에서 느껴지는 감각", "word": "歯ごたえ", "reading": "はごたえ", "ttsWord": "はごたえ", "meaning": "씹는 맛, 씹을 때의 탄력", "exampleJp": "れんこんは歯ごたえがあります。", "exampleKr": "연근은 씹는 맛이 있습니다."}, {"id": "REST-167", "deck": "R12", "num": "167", "catName": "식감과 입안에서 느껴지는 감각", "word": "舌触り", "reading": "したざわり", "ttsWord": "したざわり", "meaning": "혀에 닿는 느낌", "exampleJp": "この豆腐は舌触りがなめらかです。", "exampleKr": "이 두부는 혀에 닿는 느낌이 매끄럽습니다."}, {"id": "REST-168", "deck": "R12", "num": "168", "catName": "식감과 입안에서 느껴지는 감각", "word": "口当たり", "reading": "くちあたり", "ttsWord": "くちあたり", "meaning": "입에 닿는 느낌", "exampleJp": "口当たりのいいスープです。", "exampleKr": "입에 닿는 느낌이 부드러운 수프입니다."}, {"id": "REST-169", "deck": "R12", "num": "169", "catName": "식감과 입안에서 느껴지는 감각", "word": "喉越し", "reading": "のどごし", "ttsWord": "のどごし", "meaning": "목 넘김", "exampleJp": "このそばは喉越しがいいです。", "exampleKr": "이 메밀국수는 목 넘김이 좋습니다."}, {"id": "REST-170", "deck": "R12", "num": "170", "catName": "식감과 입안에서 느껴지는 감각", "word": "サクサク", "reading": "さくさく", "ttsWord": "さくさく", "meaning": "가볍게 바삭바삭함", "exampleJp": "天ぷらの衣がサクサクです。", "exampleKr": "튀김옷이 바삭바삭합니다."}, {"id": "REST-171", "deck": "R12", "num": "171", "catName": "식감과 입안에서 느껴지는 감각", "word": "カリカリ", "reading": "かりかり", "ttsWord": "かりかり", "meaning": "단단하게 바삭바삭함", "exampleJp": "ベーコンをカリカリに焼きます。", "exampleKr": "베이컨을 바싹 굽습니다."}, {"id": "REST-172", "deck": "R12", "num": "172", "catName": "식감과 입안에서 느껴지는 감각", "word": "パリパリ", "reading": "ぱりぱり", "ttsWord": "ぱりぱり", "meaning": "얇은 것이 파삭파삭함", "exampleJp": "海苔がパリパリです。", "exampleKr": "김이 바삭합니다."}, {"id": "REST-173", "deck": "R12", "num": "173", "catName": "식감과 입안에서 느껴지는 감각", "word": "シャキシャキ", "reading": "しゃきしゃき", "ttsWord": "しゃきしゃき", "meaning": "생채소처럼 아삭아삭함", "exampleJp": "レタスがシャキシャキしています。", "exampleKr": "상추가 아삭아삭합니다."}, {"id": "REST-174", "deck": "R12", "num": "174", "catName": "식감과 입안에서 느껴지는 감각", "word": "コリコリ", "reading": "こりこり", "ttsWord": "こりこり", "meaning": "오독오독 씹힘", "exampleJp": "軟骨はコリコリしています。", "exampleKr": "연골은 오독오독합니다."}, {"id": "REST-175", "deck": "R12", "num": "175", "catName": "식감과 입안에서 느껴지는 감각", "word": "もちもち", "reading": "もちもち", "ttsWord": "もちもち", "meaning": "쫀득쫀득함", "exampleJp": "このうどんはもちもちしています。", "exampleKr": "이 우동 면은 쫄깃합니다."}, {"id": "REST-176", "deck": "R12", "num": "176", "catName": "식감과 입안에서 느껴지는 감각", "word": "ふわふわ", "reading": "ふわふわ", "ttsWord": "ふわふわ", "meaning": "폭신폭신함", "exampleJp": "卵がふわふわです。", "exampleKr": "달걀이 폭신폭신합니다."}, {"id": "REST-177", "deck": "R12", "num": "177", "catName": "식감과 입안에서 느껴지는 감각", "word": "とろとろ", "reading": "とろとろ", "ttsWord": "とろとろ", "meaning": "걸쭉하거나 녹듯이 부드러움", "exampleJp": "煮込んだ玉ねぎがとろとろです。", "exampleKr": "푹 익힌 양파가 흐물흐물하게 부드럽습니다."}, {"id": "REST-178", "deck": "R12", "num": "178", "catName": "식감과 입안에서 느껴지는 감각", "word": "ぷりぷり", "reading": "ぷりぷり", "ttsWord": "ぷりぷり", "meaning": "새우처럼 탱글탱글함", "exampleJp": "海老がぷりぷりです。", "exampleKr": "새우가 탱글탱글합니다."}, {"id": "REST-179", "deck": "R12", "num": "179", "catName": "식감과 입안에서 느껴지는 감각", "word": "パサパサ", "reading": "ぱさぱさ", "ttsWord": "ぱさぱさ", "meaning": "수분이 없어 퍽퍽함", "exampleJp": "肉が少しパサパサしています。", "exampleKr": "고기가 조금 퍽퍽합니다."}, {"id": "REST-180", "deck": "R12", "num": "180", "catName": "식감과 입안에서 느껴지는 감각", "word": "ほくほく", "reading": "ほくほく", "ttsWord": "ほくほく", "meaning": "익힌 감자처럼 포슬포슬함", "exampleJp": "焼き芋はほくほくです。", "exampleKr": "군고구마가 포슬포슬합니다."}, {"id": "REST-181", "deck": "R13", "num": "181", "catName": "고기와 해산물", "word": "牛肉", "reading": "ぎゅうにく", "ttsWord": "ぎゅうにく", "meaning": "소고기", "exampleJp": "この料理には牛肉が入っています。", "exampleKr": "이 요리에는 소고기가 들어 있습니다."}, {"id": "REST-182", "deck": "R13", "num": "182", "catName": "고기와 해산물", "word": "豚肉", "reading": "ぶたにく", "ttsWord": "ぶたにく", "meaning": "돼지고기", "exampleJp": "豚肉は入っていますか。", "exampleKr": "돼지고기가 들어 있나요?"}, {"id": "REST-183", "deck": "R13", "num": "183", "catName": "고기와 해산물", "word": "鶏肉", "reading": "とりにく", "ttsWord": "とりにく", "meaning": "닭고기", "exampleJp": "鶏肉の料理をお願いします。", "exampleKr": "닭고기 요리로 부탁합니다."}, {"id": "REST-184", "deck": "R13", "num": "184", "catName": "고기와 해산물", "word": "ひき肉", "reading": "ひきにく", "ttsWord": "ひきにく", "meaning": "다진 고기", "exampleJp": "ひき肉を使った料理です。", "exampleKr": "다진 고기를 사용한 요리입니다."}, {"id": "REST-185", "deck": "R13", "num": "185", "catName": "고기와 해산물", "word": "バラ肉", "reading": "ばらにく", "ttsWord": "ばらにく", "meaning": "갈비 주변의 살, 돼지고기는 삼겹살", "exampleJp": "豚のバラ肉を焼きます。", "exampleKr": "돼지 삼겹살을 굽습니다."}, {"id": "REST-186", "deck": "R13", "num": "186", "catName": "고기와 해산물", "word": "もも肉", "reading": "ももにく", "ttsWord": "ももにく", "meaning": "다리살, 넓적다리살", "exampleJp": "鶏のもも肉を使っています。", "exampleKr": "닭다리살을 사용합니다."}, {"id": "REST-187", "deck": "R13", "num": "187", "catName": "고기와 해산물", "word": "むね肉", "reading": "むねにく", "ttsWord": "むねにく", "meaning": "가슴살", "exampleJp": "鶏のむね肉を蒸します。", "exampleKr": "닭가슴살을 쪄요."}, {"id": "REST-188", "deck": "R13", "num": "188", "catName": "고기와 해산물", "word": "手羽先", "reading": "てばさき", "ttsWord": "てばさき", "meaning": "닭 날개 끝부분", "exampleJp": "手羽先を二本ください。", "exampleKr": "닭날개 두 개 주세요."}, {"id": "REST-189", "deck": "R13", "num": "189", "catName": "고기와 해산물", "word": "まぐろ", "reading": "まぐろ", "ttsWord": "まぐろ", "meaning": "참치", "exampleJp": "まぐろの刺身をお願いします。", "exampleKr": "참치회 부탁합니다."}, {"id": "REST-190", "deck": "R13", "num": "190", "catName": "고기와 해산물", "word": "鮭", "reading": "さけ", "ttsWord": "さけ", "meaning": "연어", "exampleJp": "鮭の塩焼きにします。", "exampleKr": "연어 소금구이로 하겠습니다."}, {"id": "REST-191", "deck": "R13", "num": "191", "catName": "고기와 해산물", "word": "鯖", "reading": "さば", "ttsWord": "さば", "meaning": "고등어", "exampleJp": "鯖の味噌煮をください。", "exampleKr": "고등어 된장조림 주세요."}, {"id": "REST-192", "deck": "R13", "num": "192", "catName": "고기와 해산물", "word": "鯛", "reading": "たい", "ttsWord": "たい", "meaning": "도미", "exampleJp": "鯛を使った料理はありますか。", "exampleKr": "도미를 사용한 요리가 있나요?"}, {"id": "REST-193", "deck": "R13", "num": "193", "catName": "고기와 해산물", "word": "海老", "reading": "えび", "ttsWord": "えび", "meaning": "새우", "exampleJp": "海老の天ぷらをお願いします。", "exampleKr": "새우튀김 부탁합니다."}, {"id": "REST-194", "deck": "R13", "num": "194", "catName": "고기와 해산물", "word": "いか", "reading": "いか", "ttsWord": "いか", "meaning": "오징어", "exampleJp": "いかの刺身をください。", "exampleKr": "오징어회 주세요."}, {"id": "REST-195", "deck": "R13", "num": "195", "catName": "고기와 해산물", "word": "たこ", "reading": "たこ", "ttsWord": "たこ", "meaning": "문어", "exampleJp": "たこの唐揚げをお願いします。", "exampleKr": "문어 가라아게 부탁합니다."}, {"id": "REST-196", "deck": "R14", "num": "196", "catName": "채소와 곁들임 재료", "word": "ねぎ", "reading": "ねぎ", "ttsWord": "ねぎ", "meaning": "파", "exampleJp": "ねぎは抜いてください。", "exampleKr": "파는 빼 주세요."}, {"id": "REST-197", "deck": "R14", "num": "197", "catName": "채소와 곁들임 재료", "word": "玉ねぎ", "reading": "たまねぎ", "ttsWord": "たまねぎ", "meaning": "양파", "exampleJp": "玉ねぎを炒めます。", "exampleKr": "양파를 볶습니다."}, {"id": "REST-198", "deck": "R14", "num": "198", "catName": "채소와 곁들임 재료", "word": "にんにく", "reading": "にんにく", "ttsWord": "にんにく", "meaning": "마늘", "exampleJp": "にんにくが入っていますか。", "exampleKr": "마늘이 들어 있나요?"}, {"id": "REST-199", "deck": "R14", "num": "199", "catName": "채소와 곁들임 재료", "word": "生姜", "reading": "しょうが", "ttsWord": "しょうが", "meaning": "생강", "exampleJp": "生姜を少し入れます。", "exampleKr": "생강을 조금 넣습니다."}, {"id": "REST-200", "deck": "R14", "num": "200", "catName": "채소와 곁들임 재료", "word": "大根", "reading": "だいこん", "ttsWord": "だいこん", "meaning": "무", "exampleJp": "大根をだしで煮ます。", "exampleKr": "무를 육수에 조립니다."}, {"id": "REST-201", "deck": "R14", "num": "201", "catName": "채소와 곁들임 재료", "word": "大根おろし", "reading": "だいこんおろし", "ttsWord": "だいこんおろし", "meaning": "강판에 간 무", "exampleJp": "大根おろしを添えてください。", "exampleKr": "간 무를 곁들여 주세요."}, {"id": "REST-202", "deck": "R14", "num": "202", "catName": "채소와 곁들임 재료", "word": "大葉", "reading": "おおば", "ttsWord": "おおば", "meaning": "푸른 차조기 잎", "exampleJp": "大葉で刺身を包みます。", "exampleKr": "차조기 잎으로 회를 쌉니다."}, {"id": "REST-203", "deck": "R14", "num": "203", "catName": "채소와 곁들임 재료", "word": "三つ葉", "reading": "みつば", "ttsWord": "みつば", "meaning": "파드득나물, 미쓰바", "exampleJp": "汁物に三つ葉を散らします。", "exampleKr": "국에 미쓰바를 조금 올립니다."}, {"id": "REST-204", "deck": "R14", "num": "204", "catName": "채소와 곁들임 재료", "word": "もやし", "reading": "もやし", "ttsWord": "もやし", "meaning": "숙주나물 등 발아 채소", "exampleJp": "もやしをさっと炒めます。", "exampleKr": "숙주를 재빨리 볶습니다."}, {"id": "REST-205", "deck": "R14", "num": "205", "catName": "채소와 곁들임 재료", "word": "れんこん", "reading": "れんこん", "ttsWord": "れんこん", "meaning": "연근", "exampleJp": "れんこんの天ぷらをください。", "exampleKr": "연근 튀김 주세요."}, {"id": "REST-206", "deck": "R14", "num": "206", "catName": "채소와 곁들임 재료", "word": "ごぼう", "reading": "ごぼう", "ttsWord": "ごぼう", "meaning": "우엉", "exampleJp": "ごぼうを細く切ります。", "exampleKr": "우엉을 가늘게 썹니다."}, {"id": "REST-207", "deck": "R14", "num": "207", "catName": "채소와 곁들임 재료", "word": "山芋", "reading": "やまいも", "ttsWord": "やまいも", "meaning": "마", "exampleJp": "山芋をすりおろします。", "exampleKr": "마를 갈아 줍니다."}, {"id": "REST-208", "deck": "R14", "num": "208", "catName": "채소와 곁들임 재료", "word": "しいたけ", "reading": "しいたけ", "ttsWord": "しいたけ", "meaning": "표고버섯", "exampleJp": "しいたけを串に刺して焼きます。", "exampleKr": "표고버섯을 꼬치에 꿰어 굽습니다."}, {"id": "REST-209", "deck": "R14", "num": "209", "catName": "채소와 곁들임 재료", "word": "海苔", "reading": "のり", "ttsWord": "のり", "meaning": "김", "exampleJp": "おにぎりに海苔を巻きます。", "exampleKr": "주먹밥에 김을 감쌉니다."}, {"id": "REST-210", "deck": "R14", "num": "210", "catName": "채소와 곁들임 재료", "word": "わかめ", "reading": "わかめ", "ttsWord": "わかめ", "meaning": "미역", "exampleJp": "味噌汁にわかめを入れます。", "exampleKr": "된장국에 미역을 넣습니다."}, {"id": "REST-211", "deck": "R15", "num": "211", "catName": "양념과 소스", "word": "調味料", "reading": "ちょうみりょう", "ttsWord": "ちょうみりょう", "meaning": "조미료", "exampleJp": "この調味料は何ですか。", "exampleKr": "이 조미료는 무엇인가요?"}, {"id": "REST-212", "deck": "R15", "num": "212", "catName": "양념과 소스", "word": "薬味", "reading": "やくみ", "ttsWord": "やくみ", "meaning": "파·생강 등 맛과 향을 더하는 고명", "exampleJp": "薬味は別にしてください。", "exampleKr": "고명은 따로 주세요."}, {"id": "REST-213", "deck": "R15", "num": "213", "catName": "양념과 소스", "word": "だし", "reading": "だし", "ttsWord": "だし", "meaning": "육수, 맛국물", "exampleJp": "このだしは何で取っていますか。", "exampleKr": "이 육수는 무엇으로 냈나요?"}, {"id": "REST-214", "deck": "R15", "num": "214", "catName": "양념과 소스", "word": "醤油", "reading": "しょうゆ", "ttsWord": "しょうゆ", "meaning": "간장", "exampleJp": "醤油を少しください。", "exampleKr": "간장 조금 주세요."}, {"id": "REST-215", "deck": "R15", "num": "215", "catName": "양념과 소스", "word": "味噌", "reading": "みそ", "ttsWord": "みそ", "meaning": "일본식 된장", "exampleJp": "味噌をだしに溶かします。", "exampleKr": "된장을 육수에 풀어 줍니다."}, {"id": "REST-216", "deck": "R15", "num": "216", "catName": "양념과 소스", "word": "酢", "reading": "す", "ttsWord": "す", "meaning": "식초", "exampleJp": "酢を少し加えます。", "exampleKr": "식초를 조금 넣습니다."}, {"id": "REST-217", "deck": "R15", "num": "217", "catName": "양념과 소스", "word": "みりん", "reading": "みりん", "ttsWord": "みりん", "meaning": "미림, 단맛이 나는 조리용 술", "exampleJp": "煮物にみりんを入れます。", "exampleKr": "조림에 맛술을 넣습니다."}, {"id": "REST-218", "deck": "R15", "num": "218", "catName": "양념과 소스", "word": "ごま油", "reading": "ごまあぶら", "ttsWord": "ごまあぶら", "meaning": "참기름", "exampleJp": "ごま油を少しかけます。", "exampleKr": "참기름을 조금 뿌립니다."}, {"id": "REST-219", "deck": "R15", "num": "219", "catName": "양념과 소스", "word": "わさび", "reading": "わさび", "ttsWord": "わさび", "meaning": "고추냉이", "exampleJp": "わさび抜きでお願いします。", "exampleKr": "와사비는 빼 주세요."}, {"id": "REST-220", "deck": "R15", "num": "220", "catName": "양념과 소스", "word": "からし", "reading": "からし", "ttsWord": "からし", "meaning": "겨자", "exampleJp": "からしは別にしてください。", "exampleKr": "겨자는 따로 주세요."}, {"id": "REST-221", "deck": "R15", "num": "221", "catName": "양념과 소스", "word": "七味唐辛子", "reading": "しちみとうがらし", "ttsWord": "しちみとうがらし", "meaning": "고춧가루에 여러 향신료를 섞은 양념", "exampleJp": "七味唐辛子を少しかけます。", "exampleKr": "시치미 고춧가루를 조금 뿌립니다."}, {"id": "REST-222", "deck": "R15", "num": "222", "catName": "양념과 소스", "word": "たれ", "reading": "たれ", "ttsWord": "たれ", "meaning": "찍거나 발라 먹는 양념장", "exampleJp": "たれをもう少しください。", "exampleKr": "소스를 조금 더 주세요."}, {"id": "REST-223", "deck": "R15", "num": "223", "catName": "양념과 소스", "word": "ポン酢", "reading": "ぽんず", "ttsWord": "ぽんず", "meaning": "감귤류의 과즙을 이용한 새콤한 소스", "exampleJp": "ポン酢でお召し上がりください。", "exampleKr": "폰즈 소스에 찍어 드세요."}, {"id": "REST-224", "deck": "R15", "num": "224", "catName": "양념과 소스", "word": "つゆ", "reading": "つゆ", "ttsWord": "つゆ", "meaning": "면 등을 찍어 먹거나 부어 먹는 국물", "exampleJp": "そばをつゆにつけて食べます。", "exampleKr": "메밀국수를 장국에 찍어 먹습니다."}, {"id": "REST-225", "deck": "R15", "num": "225", "catName": "양념과 소스", "word": "塩こしょう", "reading": "しおこしょう", "ttsWord": "しおこしょう", "meaning": "소금과 후추", "exampleJp": "塩こしょうで味を調えます。", "exampleKr": "소금과 후추로 간을 맞춥니다."}, {"id": "REST-226", "deck": "R16", "num": "226", "catName": "음료와 후식", "word": "お冷", "reading": "おひや", "ttsWord": "おひや", "meaning": "찬물", "exampleJp": "お冷をお願いします。", "exampleKr": "찬물 부탁합니다."}, {"id": "REST-227", "deck": "R16", "num": "227", "catName": "음료와 후식", "word": "白湯", "reading": "さゆ", "ttsWord": "さゆ", "meaning": "끓인 맹물", "exampleJp": "白湯はありますか。", "exampleKr": "끓인 맹물이 있나요?"}, {"id": "REST-228", "deck": "R16", "num": "228", "catName": "음료와 후식", "word": "緑茶", "reading": "りょくちゃ", "ttsWord": "りょくちゃ", "meaning": "녹차", "exampleJp": "温かい緑茶をください。", "exampleKr": "따뜻한 녹차를 주세요."}, {"id": "REST-229", "deck": "R16", "num": "229", "catName": "음료와 후식", "word": "ほうじ茶", "reading": "ほうじちゃ", "ttsWord": "ほうじちゃ", "meaning": "찻잎을 볶아서 만든 차", "exampleJp": "食後にほうじ茶をお願いします。", "exampleKr": "식사 후에 호지차 부탁합니다."}, {"id": "REST-230", "deck": "R16", "num": "230", "catName": "음료와 후식", "word": "麦茶", "reading": "むぎちゃ", "ttsWord": "むぎちゃ", "meaning": "보리차", "exampleJp": "冷たい麦茶をください。", "exampleKr": "찬 보리차 주세요."}, {"id": "REST-231", "deck": "R16", "num": "231", "catName": "음료와 후식", "word": "炭酸水", "reading": "たんさんすい", "ttsWord": "たんさんすい", "meaning": "탄산수", "exampleJp": "炭酸水を一杯お願いします。", "exampleKr": "탄산수 한 잔 부탁합니다."}, {"id": "REST-232", "deck": "R16", "num": "232", "catName": "음료와 후식", "word": "生ビール", "reading": "なまびーる", "ttsWord": "なまびーる", "meaning": "생맥주", "exampleJp": "生ビールを一杯ください。", "exampleKr": "생맥주 한 잔 주세요."}, {"id": "REST-233", "deck": "R16", "num": "233", "catName": "음료와 후식", "word": "瓶ビール", "reading": "びんびーる", "ttsWord": "びんびーる", "meaning": "병맥주", "exampleJp": "瓶ビールを一本ください。", "exampleKr": "병맥주 한 병 주세요."}, {"id": "REST-234", "deck": "R16", "num": "234", "catName": "음료와 후식", "word": "日本酒", "reading": "にほんしゅ", "ttsWord": "にほんしゅ", "meaning": "일본식 청주", "exampleJp": "おすすめの日本酒はありますか。", "exampleKr": "추천하시는 일본주가 있나요?"}, {"id": "REST-235", "deck": "R16", "num": "235", "catName": "음료와 후식", "word": "熱燗", "reading": "あつかん", "ttsWord": "あつかん", "meaning": "뜨겁게 데운 일본술", "exampleJp": "熱燗をお願いします。", "exampleKr": "데운 일본주로 부탁합니다."}, {"id": "REST-236", "deck": "R16", "num": "236", "catName": "음료와 후식", "word": "冷酒", "reading": "れいしゅ", "ttsWord": "れいしゅ", "meaning": "차갑게 식힌 일본술", "exampleJp": "冷酒を一杯ください。", "exampleKr": "차가운 일본주 한 잔 주세요."}, {"id": "REST-237", "deck": "R16", "num": "237", "catName": "음료와 후식", "word": "ノンアルコール", "reading": "のんあるこーる", "ttsWord": "のんあるこーる", "meaning": "무알코올", "exampleJp": "ノンアルコールのビールはありますか。", "exampleKr": "무알코올 맥주가 있나요?"}, {"id": "REST-238", "deck": "R16", "num": "238", "catName": "음료와 후식", "word": "甘味", "reading": "かんみ", "ttsWord": "かんみ", "meaning": "단 음식, 디저트", "exampleJp": "食後に甘味はいかがですか。", "exampleKr": "식사 후에 디저트는 어떠세요?"}, {"id": "REST-239", "deck": "R16", "num": "239", "catName": "음료와 후식", "word": "あんみつ", "reading": "あんみつ", "ttsWord": "あんみつ", "meaning": "한천에 팥소와 시럽을 얹은 후식", "exampleJp": "あんみつを一つください。", "exampleKr": "안미쓰 하나 주세요."}, {"id": "REST-240", "deck": "R16", "num": "240", "catName": "음료와 후식", "word": "かき氷", "reading": "かきごおり", "ttsWord": "かきごおり", "meaning": "빙수", "exampleJp": "いちごのかき氷をお願いします。", "exampleKr": "딸기 빙수 부탁합니다."}, {"id": "REST-241", "deck": "R17", "num": "241", "catName": "밥과 면 요리", "word": "白ご飯", "reading": "しろごはん", "ttsWord": "しろごはん", "meaning": "흰쌀밥", "exampleJp": "白ご飯を追加できますか。", "exampleKr": "흰밥을 추가할 수 있나요?"}, {"id": "REST-242", "deck": "R17", "num": "242", "catName": "밥과 면 요리", "word": "炊き込みご飯", "reading": "たきこみごはん", "ttsWord": "たきこみごはん", "meaning": "여러 재료와 양념을 넣어 지은 밥", "exampleJp": "炊き込みご飯は何が入っていますか。", "exampleKr": "재료를 넣어 지은 밥에는 무엇이 들어 있나요?"}, {"id": "REST-243", "deck": "R17", "num": "243", "catName": "밥과 면 요리", "word": "おにぎり", "reading": "おにぎり", "ttsWord": "おにぎり", "meaning": "주먹밥", "exampleJp": "鮭のおにぎりをください。", "exampleKr": "연어 주먹밥 주세요."}, {"id": "REST-244", "deck": "R17", "num": "244", "catName": "밥과 면 요리", "word": "お茶漬け", "reading": "おちゃづけ", "ttsWord": "おちゃづけ", "meaning": "차나 육수를 부어 먹는 밥", "exampleJp": "締めにお茶漬けをお願いします。", "exampleKr": "마무리로 오차즈케를 부탁합니다."}, {"id": "REST-245", "deck": "R17", "num": "245", "catName": "밥과 면 요리", "word": "おかゆ", "reading": "おかゆ", "ttsWord": "おかゆ", "meaning": "죽", "exampleJp": "温かいおかゆをください。", "exampleKr": "따뜻한 죽을 주세요."}, {"id": "REST-246", "deck": "R17", "num": "246", "catName": "밥과 면 요리", "word": "雑炊", "reading": "ぞうすい", "ttsWord": "ぞうすい", "meaning": "밥에 국물과 재료를 넣어 끓인 죽", "exampleJp": "鍋の残りで雑炊を作れますか。", "exampleKr": "냄비 요리 국물로 죽을 만들어 주실 수 있나요?"}, {"id": "REST-247", "deck": "R17", "num": "247", "catName": "밥과 면 요리", "word": "親子丼", "reading": "おやこどん", "ttsWord": "おやこどん", "meaning": "닭고기 달걀덮밥", "exampleJp": "親子丼を一つお願いします。", "exampleKr": "닭고기 달걀 덮밥 하나 부탁합니다."}, {"id": "REST-248", "deck": "R17", "num": "248", "catName": "밥과 면 요리", "word": "牛丼", "reading": "ぎゅうどん", "ttsWord": "ぎゅうどん", "meaning": "소고기덮밥", "exampleJp": "牛丼を並盛りでください。", "exampleKr": "소고기 덮밥 보통 양으로 주세요."}, {"id": "REST-249", "deck": "R17", "num": "249", "catName": "밥과 면 요리", "word": "天丼", "reading": "てんどん", "ttsWord": "てんどん", "meaning": "튀김덮밥", "exampleJp": "天丼にします。", "exampleKr": "튀김 덮밥으로 할게요."}, {"id": "REST-250", "deck": "R17", "num": "250", "catName": "밥과 면 요리", "word": "海鮮丼", "reading": "かいせんどん", "ttsWord": "かいせんどん", "meaning": "해산물덮밥", "exampleJp": "海鮮丼を一つください。", "exampleKr": "해산물 덮밥 하나 주세요."}, {"id": "REST-251", "deck": "R17", "num": "251", "catName": "밥과 면 요리", "word": "握り寿司", "reading": "にぎりずし", "ttsWord": "にぎりずし", "meaning": "손으로 쥐어 만든 초밥", "exampleJp": "握り寿司のおまかせをお願いします。", "exampleKr": "쥔초밥은 추천 구성으로 부탁합니다."}, {"id": "REST-252", "deck": "R17", "num": "252", "catName": "밥과 면 요리", "word": "ざるそば", "reading": "ざるそば", "ttsWord": "ざるそば", "meaning": "소스에 찍어 먹는 차가운 메밀국수", "exampleJp": "ざるそばを一人前ください。", "exampleKr": "찬 메밀국수 1인분 주세요."}, {"id": "REST-253", "deck": "R17", "num": "253", "catName": "밥과 면 요리", "word": "きつねうどん", "reading": "きつねうどん", "ttsWord": "きつねうどん", "meaning": "달게 조린 유부를 얹은 우동", "exampleJp": "きつねうどんをお願いします。", "exampleKr": "유부 우동 부탁합니다."}, {"id": "REST-254", "deck": "R17", "num": "254", "catName": "밥과 면 요리", "word": "つけ麺", "reading": "つけめん", "ttsWord": "つけめん", "meaning": "면을 별도의 국물에 찍어 먹는 요리", "exampleJp": "つけ麺はありますか。", "exampleKr": "찍어 먹는 라멘이 있나요?"}, {"id": "REST-255", "deck": "R17", "num": "255", "catName": "밥과 면 요리", "word": "焼きそば", "reading": "やきそば", "ttsWord": "やきそば", "meaning": "일본식 볶음면", "exampleJp": "焼きそばを一皿ください。", "exampleKr": "볶음면 한 접시 주세요."}, {"id": "REST-256", "deck": "R18", "num": "256", "catName": "일식 메뉴와 곁들임 요리", "word": "前菜", "reading": "ぜんさい", "ttsWord": "ぜんさい", "meaning": "전채 요리", "exampleJp": "前菜からお出しします。", "exampleKr": "전채부터 내드리겠습니다."}, {"id": "REST-257", "deck": "R18", "num": "257", "catName": "일식 메뉴와 곁들임 요리", "word": "お通し", "reading": "おとおし", "ttsWord": "おとおし", "meaning": "술집에서 처음에 내는 기본 안주", "exampleJp": "このお通しは何ですか。", "exampleKr": "이 기본 안주는 무엇인가요?"}, {"id": "REST-258", "deck": "R18", "num": "258", "catName": "일식 메뉴와 곁들임 요리", "word": "お造り", "reading": "おつくり", "ttsWord": "おつくり", "meaning": "생선회, 모양을 갖춰 담은 회", "exampleJp": "お造りの盛り合わせをお願いします。", "exampleKr": "모둠 회를 부탁합니다."}, {"id": "REST-259", "deck": "R18", "num": "259", "catName": "일식 메뉴와 곁들임 요리", "word": "焼き魚", "reading": "やきざかな", "ttsWord": "やきざかな", "meaning": "생선구이", "exampleJp": "今日の焼き魚は何ですか。", "exampleKr": "오늘 생선구이는 어떤 생선인가요?"}, {"id": "REST-260", "deck": "R18", "num": "260", "catName": "일식 메뉴와 곁들임 요리", "word": "煮付け", "reading": "につけ", "ttsWord": "につけ", "meaning": "생선 등을 양념에 조린 요리", "exampleJp": "鯛の煮付けをください。", "exampleKr": "도미조림 주세요."}, {"id": "REST-261", "deck": "R18", "num": "261", "catName": "일식 메뉴와 곁들임 요리", "word": "唐揚げ", "reading": "からあげ", "ttsWord": "からあげ", "meaning": "밀가루나 전분을 얇게 묻혀 튀긴 요리", "exampleJp": "唐揚げを一皿ください。", "exampleKr": "가라아게 한 접시 주세요."}, {"id": "REST-262", "deck": "R18", "num": "262", "catName": "일식 메뉴와 곁들임 요리", "word": "天ぷら", "reading": "てんぷら", "ttsWord": "てんぷら", "meaning": "튀김옷을 입혀 튀긴 요리", "exampleJp": "野菜の天ぷらをお願いします。", "exampleKr": "채소 튀김 부탁합니다."}, {"id": "REST-263", "deck": "R18", "num": "263", "catName": "일식 메뉴와 곁들임 요리", "word": "串焼き", "reading": "くしやき", "ttsWord": "くしやき", "meaning": "꼬치구이", "exampleJp": "串焼きは何本から頼めますか。", "exampleKr": "꼬치구이는 몇 개부터 주문할 수 있나요?"}, {"id": "REST-264", "deck": "R18", "num": "264", "catName": "일식 메뉴와 곁들임 요리", "word": "茶碗蒸し", "reading": "ちゃわんむし", "ttsWord": "ちゃわんむし", "meaning": "일본식 달걀찜", "exampleJp": "茶碗蒸しを一つください。", "exampleKr": "일본식 달걀찜 하나 주세요."}, {"id": "REST-265", "deck": "R18", "num": "265", "catName": "일식 메뉴와 곁들임 요리", "word": "だし巻き卵", "reading": "だしまきたまご", "ttsWord": "だしまきたまご", "meaning": "육수를 넣은 달걀말이", "exampleJp": "だし巻き卵をお願いします。", "exampleKr": "육수를 넣은 달걀말이 부탁합니다."}, {"id": "REST-266", "deck": "R18", "num": "266", "catName": "일식 메뉴와 곁들임 요리", "word": "冷ややっこ", "reading": "ひややっこ", "ttsWord": "ひややっこ", "meaning": "차가운 두부에 고명을 얹은 요리", "exampleJp": "冷ややっこをください。", "exampleKr": "차가운 두부 요리 주세요."}, {"id": "REST-267", "deck": "R18", "num": "267", "catName": "일식 메뉴와 곁들임 요리", "word": "漬物", "reading": "つけもの", "ttsWord": "つけもの", "meaning": "채소 절임", "exampleJp": "定食には漬物が付きます。", "exampleKr": "정식에는 절임 반찬이 나옵니다."}, {"id": "REST-268", "deck": "R18", "num": "268", "catName": "일식 메뉴와 곁들임 요리", "word": "味噌汁", "reading": "みそしる", "ttsWord": "みそしる", "meaning": "일본식 된장국", "exampleJp": "味噌汁を追加できますか。", "exampleKr": "된장국을 추가할 수 있나요?"}, {"id": "REST-269", "deck": "R18", "num": "269", "catName": "일식 메뉴와 곁들임 요리", "word": "お吸い物", "reading": "おすいもの", "ttsWord": "おすいもの", "meaning": "맑은 국", "exampleJp": "お吸い物を先にお持ちします。", "exampleKr": "맑은국을 먼저 가져다드리겠습니다."}, {"id": "REST-270", "deck": "R18", "num": "270", "catName": "일식 메뉴와 곁들임 요리", "word": "締め", "reading": "しめ", "ttsWord": "しめ", "meaning": "식사나 술자리의 마무리 음식", "exampleJp": "締めは何にしますか。", "exampleKr": "마무리로 무엇을 드실 건가요?"}, {"id": "REST-271", "deck": "R19", "num": "271", "catName": "가격과 결제", "word": "会計", "reading": "かいけい", "ttsWord": "かいけい", "meaning": "계산", "exampleJp": "お会計をお願いします。", "exampleKr": "계산 부탁합니다."}, {"id": "REST-272", "deck": "R19", "num": "272", "catName": "가격과 결제", "word": "勘定", "reading": "かんじょう", "ttsWord": "かんじょう", "meaning": "음식값 계산, 셈", "exampleJp": "お勘定をお願いします。", "exampleKr": "계산 부탁합니다."}, {"id": "REST-273", "deck": "R19", "num": "273", "catName": "가격과 결제", "word": "別会計", "reading": "べつかいけい", "ttsWord": "べつかいけい", "meaning": "개별 계산", "exampleJp": "別会計にできますか。", "exampleKr": "따로 계산할 수 있나요?"}, {"id": "REST-274", "deck": "R19", "num": "274", "catName": "가격과 결제", "word": "割り勘", "reading": "わりかん", "ttsWord": "わりかん", "meaning": "비용을 나누어 냄", "exampleJp": "今日は割り勘にしましょう。", "exampleKr": "오늘은 나눠 내요."}, {"id": "REST-275", "deck": "R19", "num": "275", "catName": "가격과 결제", "word": "前払い", "reading": "まえばらい", "ttsWord": "まえばらい", "meaning": "선불", "exampleJp": "こちらは前払いです。", "exampleKr": "이곳은 선불입니다."}, {"id": "REST-276", "deck": "R19", "num": "276", "catName": "가격과 결제", "word": "後払い", "reading": "あとばらい", "ttsWord": "あとばらい", "meaning": "후불", "exampleJp": "お食事代は後払いです。", "exampleKr": "식사비는 후불입니다."}, {"id": "REST-277", "deck": "R19", "num": "277", "catName": "가격과 결제", "word": "税込み", "reading": "ぜいこみ", "ttsWord": "ぜいこみ", "meaning": "세금 포함", "exampleJp": "この値段は税込みですか。", "exampleKr": "이 가격은 세금 포함인가요?"}, {"id": "REST-278", "deck": "R19", "num": "278", "catName": "가격과 결제", "word": "税抜き", "reading": "ぜいぬき", "ttsWord": "ぜいぬき", "meaning": "세금 제외", "exampleJp": "表示価格は税抜きです。", "exampleKr": "표시 가격은 세금 별도입니다."}, {"id": "REST-279", "deck": "R19", "num": "279", "catName": "가격과 결제", "word": "席料", "reading": "せきりょう", "ttsWord": "せきりょう", "meaning": "자릿세", "exampleJp": "席料はかかりますか。", "exampleKr": "자릿세가 붙나요?"}, {"id": "REST-280", "deck": "R19", "num": "280", "catName": "가격과 결제", "word": "サービス料", "reading": "さーびすりょう", "ttsWord": "さーびすりょう", "meaning": "봉사료", "exampleJp": "サービス料は含まれていますか。", "exampleKr": "서비스 요금이 포함되어 있나요?"}, {"id": "REST-281", "deck": "R19", "num": "281", "catName": "가격과 결제", "word": "現金", "reading": "げんきん", "ttsWord": "げんきん", "meaning": "현금", "exampleJp": "現金で払います。", "exampleKr": "현금으로 계산하겠습니다."}, {"id": "REST-282", "deck": "R19", "num": "282", "catName": "가격과 결제", "word": "お釣り", "reading": "おつり", "ttsWord": "おつり", "meaning": "거스름돈", "exampleJp": "お釣りをお確かめください。", "exampleKr": "거스름돈을 확인해 주세요."}, {"id": "REST-283", "deck": "R19", "num": "283", "catName": "가격과 결제", "word": "レシート", "reading": "れしーと", "ttsWord": "れしーと", "meaning": "계산대에서 받는 영수증", "exampleJp": "レシートをください。", "exampleKr": "영수증을 주세요."}, {"id": "REST-284", "deck": "R19", "num": "284", "catName": "가격과 결제", "word": "領収書", "reading": "りょうしゅうしょ", "ttsWord": "りょうしゅうしょ", "meaning": "대금 수령을 증명하는 영수증", "exampleJp": "領収書をお願いします。", "exampleKr": "지급 증빙용 영수증 부탁합니다."}, {"id": "REST-285", "deck": "R19", "num": "285", "catName": "가격과 결제", "word": "宛名", "reading": "あてな", "ttsWord": "あてな", "meaning": "영수증에 적는 수취인 이름이나 상호", "exampleJp": "領収書の宛名はどうなさいますか。", "exampleKr": "영수증 받는 분 성함은 어떻게 적어 드릴까요?"}, {"id": "REST-286", "deck": "R20", "num": "286", "catName": "포장과 배달", "word": "店内飲食", "reading": "てんないいんしょく", "ttsWord": "てんないいんしょく", "meaning": "매장 내 식사", "exampleJp": "店内飲食でお願いします。", "exampleKr": "매장에서 먹겠습니다."}, {"id": "REST-287", "deck": "R20", "num": "287", "catName": "포장과 배달", "word": "持ち帰り", "reading": "もちかえり", "ttsWord": "もちかえり", "meaning": "포장해 감", "exampleJp": "持ち帰りでお願いします。", "exampleKr": "포장으로 부탁합니다."}, {"id": "REST-288", "deck": "R20", "num": "288", "catName": "포장과 배달", "word": "汁漏れ", "reading": "しるもれ", "ttsWord": "しるもれ", "meaning": "국물이 샘", "exampleJp": "汁漏れしないように包んでください。", "exampleKr": "국물이 새지 않도록 포장해 주세요."}, {"id": "REST-289", "deck": "R20", "num": "289", "catName": "포장과 배달", "word": "食べ残し", "reading": "たべのこし", "ttsWord": "たべのこし", "meaning": "먹다 남긴 음식", "exampleJp": "食べ残しは持ち帰れますか。", "exampleKr": "남은 음식을 가져갈 수 있나요?"}, {"id": "REST-290", "deck": "R20", "num": "290", "catName": "포장과 배달", "word": "折り詰め", "reading": "おりづめ", "ttsWord": "おりづめ", "meaning": "상자에 담아 포장한 음식", "exampleJp": "折り詰めを一つお願いします。", "exampleKr": "상자에 담은 포장 음식 하나 부탁합니다."}, {"id": "REST-291", "deck": "R20", "num": "291", "catName": "포장과 배달", "word": "容器", "reading": "ようき", "ttsWord": "ようき", "meaning": "용기", "exampleJp": "別の容器に入れてください。", "exampleKr": "별도의 용기에 담아 주세요."}, {"id": "REST-292", "deck": "R20", "num": "292", "catName": "포장과 배달", "word": "ふた", "reading": "ふた", "ttsWord": "ふた", "meaning": "뚜껑", "exampleJp": "容器のふたをしっかり閉めてください。", "exampleKr": "용기 뚜껑을 꼭 닫아 주세요."}, {"id": "REST-293", "deck": "R20", "num": "293", "catName": "포장과 배달", "word": "紙袋", "reading": "かみぶくろ", "ttsWord": "かみぶくろ", "meaning": "종이봉투", "exampleJp": "紙袋に入れてください。", "exampleKr": "종이봉투에 넣어 주세요."}, {"id": "REST-294", "deck": "R20", "num": "294", "catName": "포장과 배달", "word": "手提げ袋", "reading": "てさげぶくろ", "ttsWord": "てさげぶくろ", "meaning": "손잡이가 있는 봉투", "exampleJp": "手提げ袋を一枚ください。", "exampleKr": "손잡이 달린 봉투 한 장 주세요."}, {"id": "REST-295", "deck": "R20", "num": "295", "catName": "포장과 배달", "word": "保冷剤", "reading": "ほれいざい", "ttsWord": "ほれいざい", "meaning": "보냉제, 아이스팩", "exampleJp": "保冷剤を付けていただけますか。", "exampleKr": "아이스팩을 넣어 주실 수 있나요?"}, {"id": "REST-296", "deck": "R20", "num": "296", "catName": "포장과 배달", "word": "受け取り", "reading": "うけとり", "ttsWord": "うけとり", "meaning": "수령", "exampleJp": "受け取りは何時までですか。", "exampleKr": "몇 시까지 받을 수 있나요?"}, {"id": "REST-297", "deck": "R20", "num": "297", "catName": "포장과 배달", "word": "出前", "reading": "でまえ", "ttsWord": "でまえ", "meaning": "음식 배달", "exampleJp": "そばの出前を頼みます。", "exampleKr": "메밀국수 배달을 주문하겠습니다."}, {"id": "REST-298", "deck": "R20", "num": "298", "catName": "포장과 배달", "word": "配達料", "reading": "はいたつりょう", "ttsWord": "はいたつりょう", "meaning": "배달비", "exampleJp": "配達料はいくらですか。", "exampleKr": "배달비는 얼마인가요?"}, {"id": "REST-299", "deck": "R20", "num": "299", "catName": "포장과 배달", "word": "消費期限", "reading": "しょうひきげん", "ttsWord": "しょうひきげん", "meaning": "소비기한", "exampleJp": "消費期限は今日までです。", "exampleKr": "소비기한은 오늘까지입니다."}, {"id": "REST-300", "deck": "R20", "num": "300", "catName": "포장과 배달", "word": "賞味期限", "reading": "しょうみきげん", "ttsWord": "しょうみきげん", "meaning": "맛있게 먹을 수 있는 기한, 품질유지기한", "exampleJp": "賞味期限は袋の裏に書いてあります。", "exampleKr": "품질유지기한은 봉투 뒷면에 적혀 있습니다."}];
+
+
+    const STORAGE_KEY = "restaurant_vocabulary_300_progress_v1";
+
+    const deckMap = Object.fromEntries(DECKS.map(d => [d.id, d]));
+
+    const state = {
+      mode: "flashcard",
+      deck: "all",
+      statusFilter: "all",
+      direction: "kr2jp",
+      showFrontReading: true,
+      order: VOCAB_DATA.map(v => v.id),
+      currentIndex: 0,
+      flipped: false,
+      progress: loadProgress(),
+      quiz: {
+        dir: "jp2kr",
+        questions: [],
+        idx: 0,
+        score: 0,
+        streak: 0,
+        answered: false
+      }
+    };
+
+    function loadProgress() {
+      let data = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch {}
+      return data;
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch {}
+    }
+
+    function getDeckBaseItems() {
+      return VOCAB_DATA.filter(item => {
+        if (state.deck !== "all" && item.deck !== state.deck) return false;
+        return true;
+      });
+    }
+
+    function getFilteredDeck() {
+      const byId = new Map(VOCAB_DATA.map(item => [item.id, item]));
+      return state.order
+        .map(id => byId.get(id))
+        .filter(item => {
+          if (state.deck !== "all" && item.deck !== state.deck) return false;
+          const st = state.progress[item.id] || "unseen";
+          if (state.statusFilter === "review") return st === "unsure" || st === "unknown";
+          if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+          return true;
+        });
+    }
+
+    function renderDeckFilters() {
+      const select = document.getElementById("deck-filters");
+      select.replaceChildren(new Option("すべて (" + VOCAB_DATA.length + ")", "all"));
+      for (const deck of DECKS) {
+        const count = VOCAB_DATA.filter(item => item.deck === deck.id).length;
+        select.add(new Option(deck.label + " (" + count + ")", deck.id));
+      }
+      select.value = state.deck;
+      select.onchange = () => {
+        state.deck = select.value;
+        state.currentIndex = 0;
+        state.flipped = false;
+        updateStats();
+        renderCurrentMode();
+      };
+    }
+
+
+    function speakJP(text, e) {
+      if (e) e.stopPropagation();
+      if (!("speechSynthesis" in window)) {
+        alert("このブラウザーは音声読み上げに対応していません。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = 0.95;
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja"));
+      if (jpVoice) utter.voice = jpVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateStats() {
+      const scopeItems = getDeckBaseItems();
+      let known = 0, unsure = 0, unknown = 0, unseen = 0;
+      scopeItems.forEach(item => {
+        const st = state.progress[item.id];
+        if (st === "known") known++;
+        else if (st === "unsure") unsure++;
+        else if (st === "unknown") unknown++;
+        else unseen++;
+      });
+      const total = scopeItems.length || 1;
+      const scopeName = state.deck === "all" ? "すべて" : `${deckMap[state.deck].short} 進捗`;
+      document.getElementById("stats-scope-label").textContent = `${scopeName} (${scopeItems.length})`;
+      const percent = Math.round((known / total) * 100);
+      document.getElementById("stats-compact").textContent = `習得済み (${known} / ${scopeItems.length})  ${percent}%`;
+      for (const [status, count] of Object.entries({ known, unsure, unknown, unseen })) {
+        document.getElementById("stat-" + status).textContent = count;
+        document.getElementById("bar-" + status).style.flexGrow = count;
+      }
+
+    }
+
+    function renderFlashcard() {
+      const deck = getFilteredDeck();
+      const emptyEl = document.getElementById("flashcard-empty");
+      const contEl = document.getElementById("flashcard-container");
+
+      if (deck.length === 0) {
+        emptyEl.classList.remove("hidden");
+        contEl.classList.add("hidden");
+        document.getElementById("card-counter").textContent = "0 / 0";
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      contEl.classList.remove("hidden");
+
+      if (state.currentIndex >= deck.length) state.currentIndex = deck.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const card = deck[state.currentIndex];
+      const st = state.progress[card.id] || "unseen";
+      const dInfo = deckMap[card.deck];
+
+      document.getElementById("card-counter").textContent = `${state.currentIndex + 1} / ${deck.length}`;
+      updateCardFace();
+
+      for (const id of ["front-deck", "back-deck"]) {
+        const badge = document.getElementById(id);
+        badge.textContent = dInfo.badge;
+        badge.dataset.topic = card.deck;
+      }
+      document.getElementById("front-num").textContent = `#${card.num}`;
+      document.getElementById("back-num").textContent = `#${card.num}`;
+
+      ["front-status-dot", "back-status-dot"].forEach(id => {
+        const dot = document.getElementById(id);
+        dot.className = "status-dot" + (st !== "unseen" ? ` ${st}` : "");
+      });
+
+      const frontContent = document.getElementById("front-content");
+      if (state.direction === "jp2kr") {
+        frontContent.innerHTML = `
+          <div class="word-main jp ${card.practice ? "long-answer" : ""}">${escapeHtml(card.word)}</div>
+          ${card.subWord ? `<div class="word-sub jp">${escapeHtml(card.subWord)}</div>` : ""}
+          ${state.showFrontReading ? `<div class="word-reading jp">${escapeHtml(card.reading)}</div>` : ""}
+          <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="発音を聞く" title="発音を聞く">🔊 聞く</button>
+        `;
+      } else {
+        frontContent.innerHTML = `
+          <div class="word-meaning-front" lang="ko">${escapeHtml(card.meaning)}</div>
+        `;
+      }
+
+      const backContent = document.getElementById("back-content");
+      backContent.innerHTML = `
+        <div class="back-word-row">
+          <div>
+            <span class="back-word-title jp ${card.practice ? "long-answer" : ""}">${escapeHtml(card.word)}</span>
+            <span class="back-reading jp">${escapeHtml(card.reading)}</span>
+            ${card.subWord ? `<div class="word-sub jp" style="display:inline-block; margin-left:6px;">${escapeHtml(card.subWord)}</div>` : ""}
+          </div>
+          <div class="toggle-group">
+            <button class="tts-btn" onclick="speakCurrentWord(event)" aria-label="発音を聞く" title="発音を聞く">🔊 聞く</button>
+            <button type="button" class="tts-btn" title="語彙をコピー" aria-label="語彙をコピー" onclick="copyWordById('${escapeAttr(card.id)}', this, event)">${COPY_ICON_SVG}</button>
+          </div>
+        </div>
+        <div class="back-meaning" lang="ko">${escapeHtml(card.meaning)}</div>
+        <div class="example-box">
+          <div class="example-header">
+            <span class="example-label">例文・訳</span>
+            <button type="button" class="tts-btn" onclick="speakCurrentExample(event)" aria-label="例文を聞く">🔊 聞く</button>
+          </div>
+          <div class="example-jp jp">${escapeHtml(card.exampleJp)}</div>
+          <div class="example-kr" lang="ko">${escapeHtml(card.exampleKr)}</div>
+        </div>
+      `;
+
+      document.querySelectorAll(".rate-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === st);
+        btn.setAttribute("aria-pressed", String(btn.dataset.status === st));
+      });
+    }
+
+    const COPY_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      }
+      return fallbackCopyText(text);
+    }
+
+    function fallbackCopyText(text) {
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    function copyWordById(id, btn, e) {
+      if (e) e.stopPropagation();
+      const found = VOCAB_DATA.find(v => v.id === id);
+      if (!found) return;
+      copyTextToClipboard(found.word).then(() => {
+        if (!btn) return;
+        clearTimeout(btn._copyTimer);
+        btn.classList.add("copied");
+        btn.title = "コピーしました";
+        btn.innerHTML = CHECK_ICON_SVG;
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.title = "語彙をコピー";
+          btn.innerHTML = COPY_ICON_SVG;
+        }, 1500);
+      });
+    }
+
+    function speakCurrentWord(e) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      speakJP(deck[state.currentIndex].ttsWord, e);
+    }
+
+    function speakCurrentExample(event) {
+      const card = getFilteredDeck()[state.currentIndex];
+      if (card) speakJP(card.exampleJp, event);
+    }
+
+    function rateCurrent(status) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      const card = deck[state.currentIndex];
+      state.progress[card.id] = status;
+      saveProgress();
+      updateStats();
+
+      const wasLast = state.currentIndex >= deck.length - 1;
+      if (state.statusFilter === "review" && status === "known") {
+        state.flipped = false;
+        renderFlashcard();
+      } else if (!wasLast) {
+        state.currentIndex++;
+        state.flipped = false;
+        renderFlashcard();
+      } else {
+        renderFlashcard();
+      }
+    }
+
+    function nextCard() {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      state.currentIndex = (state.currentIndex + 1) % deck.length;
+      state.flipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      state.currentIndex = (state.currentIndex - 1 + deck.length) % deck.length;
+      state.flipped = false;
+      renderFlashcard();
+    }
+
+    function updateCardFace() {
+      const card = document.getElementById("flashcard");
+      card.classList.toggle("flipped", state.flipped);
+      card.querySelector(".front").inert = state.flipped;
+      card.querySelector(".back").inert = !state.flipped;
+    }
+
+    function flipCard() {
+      state.flipped = !state.flipped;
+      updateCardFace();
+    }
+
+    // Quiz Mode
+    function buildQuiz() {
+      const pool = getFilteredDeck();
+      const source = pool.length || state.statusFilter === "review" ? pool : VOCAB_DATA;
+      const shuffled = [...source].sort(() => Math.random() - 0.5);
+      const countVal = document.getElementById("quiz-count").value;
+      const limit = countVal === "all" ? shuffled.length : Math.min(Number(countVal), shuffled.length);
+      state.quiz.questions = shuffled.slice(0, limit);
+      state.quiz.idx = 0;
+      state.quiz.score = 0;
+      state.quiz.streak = 0;
+      state.quiz.answered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const qState = state.quiz;
+      const promptEl = document.getElementById("quiz-prompt");
+      const optEl = document.getElementById("quiz-options");
+      const fbEl = document.getElementById("quiz-feedback");
+      document.getElementById("quiz-score").textContent = `正解 ${qState.score} · 連続 ${qState.streak}`;
+
+      if (!qState.questions.length) {
+        document.getElementById("quiz-progress").textContent = "復習対象のカードがありません";
+        promptEl.textContent = "「あいまい」または「未習得」のカードがありません。";
+        optEl.replaceChildren();
+        fbEl.classList.add("hidden");
+        return;
+      }
+
+      if (qState.idx >= qState.questions.length) {
+        document.getElementById("quiz-progress").textContent = `クイズ終了！`;
+        const pct = Math.round((qState.score / qState.questions.length) * 100);
+        promptEl.innerHTML = `
+          <div style="font-size: 2rem; margin-bottom: 8px;">🎉</div>
+          <div style="font-size: 1.3rem; font-weight: 700; color: var(--navy);">全${qState.questions.length}問中 ${qState.score}問正解 (${pct}%)</div>
+        `;
+        optEl.innerHTML = `<button class="btn btn-primary" style="justify-self: center;" onclick="buildQuiz()">もう一度</button>`;
+        fbEl.classList.add("hidden");
+        return;
+      }
+
+      const item = qState.questions[qState.idx];
+      const dInfo = deckMap[item.deck];
+      document.getElementById("quiz-progress").textContent = `問 ${qState.idx + 1} / ${qState.questions.length}`;
+      fbEl.classList.add("hidden");
+      qState.answered = false;
+
+      if (qState.dir === "jp2kr") {
+        promptEl.innerHTML = `
+          <div style="font-size: 0.78rem; color: var(--indigo); font-weight: 700; margin-bottom: 8px;">${escapeHtml(dInfo.short)} · ${escapeHtml(item.catName)}</div>
+          <div class="word-main jp ${item.practice ? "long-answer" : ""}">${escapeHtml(item.word)}</div>
+          <div class="word-reading jp" style="margin: 6px 0 10px;">${escapeHtml(item.reading)}</div>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="発音を聞く" title="発音を聞く">🔊 聞く</button>
+        `;
+      } else {
+        promptEl.innerHTML = `
+          <div style="font-size: 0.78rem; color: var(--indigo); font-weight: 700; margin-bottom: 8px;">${escapeHtml(dInfo.short)} · ${escapeHtml(item.catName)}</div>
+          <div class="word-meaning-front" lang="ko" style="margin: 0 auto;">${escapeHtml(item.meaning)}</div>
+        `;
+      }
+
+      const distractors = VOCAB_DATA.filter(v => v.id !== item.id && v.word !== item.word && v.meaning !== item.meaning)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
+
+      optEl.innerHTML = choices.map(c => {
+        const label = qState.dir === "jp2kr"
+          ? `<span lang="ko">${escapeHtml(c.meaning)}</span>`
+          : `<span class="jp">${escapeHtml(c.word)}</span> <span class="jp" style="color:var(--teal); font-size:0.86rem; margin-left:6px;">(${escapeHtml(c.reading)})</span>`;
+        return `<button class="quiz-opt" data-id="${escapeHtml(c.id)}" onclick="answerQuiz('${escapeAttr(c.id)}')"><span>${label}</span></button>`;
+      }).join("");
+    }
+
+    function answerQuiz(chosenId) {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+      const item = state.quiz.questions[state.quiz.idx];
+      const isCorrect = chosenId === item.id;
+
+      if (isCorrect) {
+        state.quiz.score++;
+        state.quiz.streak++;
+      } else {
+        state.quiz.streak = 0;
+        if (state.progress[item.id] !== "known") {
+          state.progress[item.id] = "unknown";
+          saveProgress();
+          updateStats();
+        }
+      }
+
+      document.getElementById("quiz-score").textContent = `正解 ${state.quiz.score} · 連続 ${state.quiz.streak}`;
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.disabled = true;
+        const bid = btn.dataset.id;
+        if (bid === item.id) btn.classList.add("correct");
+        else if (bid === chosenId && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const fbEl = document.getElementById("quiz-feedback");
+      fbEl.classList.remove("hidden");
+      fbEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+          <strong style="color:${isCorrect ? "var(--emerald)" : "var(--rose)"};">
+            ${isCorrect ? "✅ 正解です！" : `❌ 不正解です。正解： ${escapeHtml(item.word)} (${escapeHtml(item.meaning)})`}
+          </strong>
+          <button class="tts-btn" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="発音を聞く" title="発音を聞く">🔊 聞く</button>
+        </div>
+        <div class="jp" style="margin-bottom:10px;">${escapeHtml(item.word)}（${escapeHtml(item.reading)}）</div>
+        <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">次へ →</button>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      state.quiz.idx++;
+      renderQuiz();
+    }
+
+    // List & Notes View
+    function renderList() {
+      const q = (document.getElementById("list-search").value || "").trim().toLowerCase();
+      const deck = getFilteredDeck().filter(item => {
+        if (!q) return true;
+        return (
+          item.word.toLowerCase().includes(q) ||
+          item.reading.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.exampleJp.toLowerCase().includes(q) ||
+          item.exampleKr.toLowerCase().includes(q) ||
+          item.catName.toLowerCase().includes(q)
+        );
+      });
+
+      const tbody = document.getElementById("vocab-table-body");
+      if (!deck.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">検索結果がありません。</td></tr>`;
+      } else {
+        tbody.innerHTML = deck.map(item => {
+          const st = state.progress[item.id] || "unseen";
+          const stLabel = st === "known" ? "習得済み" : st === "unsure" ? "あいまい" : st === "unknown" ? "未習得" : "未学習";
+          const stClass = st === "known" ? "known" : st === "unsure" ? "unsure" : st === "unknown" ? "unknown" : "unseen";
+          const dInfo = deckMap[item.deck];
+          return `
+            <tr>
+              <td>
+                <div style="font-size:0.72rem; font-weight:700; color:var(--teal);">${escapeHtml(dInfo.short)}</div>
+                <div style="font-weight:700; color:var(--text-muted);">#${item.num}</div>
+              </td>
+              <td>
+                <div class="jp" style="font-weight:700; color:var(--navy); font-size:0.96rem;">${escapeHtml(item.word)}</div>
+                ${item.subWord ? `<div class="jp" style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.subWord)}</div>` : ""}
+                <button class="tts-btn" style="margin-top:4px; padding:3px 8px; font-size:0.72rem;" onclick="speakJP('${escapeAttr(item.ttsWord)}', event)" aria-label="発音を聞く" title="発音を聞く">🔊 聞く</button>
+              </td>
+              <td class="jp" style="color:var(--teal); font-weight:600;">${escapeHtml(item.reading)}</td>
+              <td lang="ko" style="font-weight:600;">${escapeHtml(item.meaning)}</td>
+              <td>
+                <div class="jp">${escapeHtml(item.exampleJp)}</div>
+                <div lang="ko" style="color:var(--text-muted);font-size:.8rem;">${escapeHtml(item.exampleKr)}</div>
+              </td>
+              <td>
+                <span class="stat-pill ${stClass}" style="font-size:0.74rem;">${stLabel}</span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      document.getElementById("card-settings").classList.toggle("hidden", mode !== "flashcard");
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("view-flashcard").classList.toggle("hidden", mode !== "flashcard");
+      document.getElementById("view-quiz").classList.toggle("hidden", mode !== "quiz");
+      document.getElementById("view-list").classList.toggle("hidden", mode !== "list");
+
+      if (mode === "flashcard") renderFlashcard();
+      else if (mode === "quiz") buildQuiz();
+      else renderList();
+    }
+
+    function resetFilters() {
+      state.deck = "all";
+      state.statusFilter = "all";
+      document.getElementById("status-filter").value = "all";
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderDeckFilters();
+      updateStats();
+      renderCurrentMode();
+    }
+
+    function renderCurrentMode() {
+      document.getElementById("review-button").setAttribute("aria-pressed", String(state.statusFilter === "review"));
+      if (state.mode === "flashcard") renderFlashcard();
+      else if (state.mode === "quiz") buildQuiz();
+      else renderList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // Event bindings
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("btn-flip").addEventListener("click", flipCard);
+    document.getElementById("btn-next").addEventListener("click", nextCard);
+    document.getElementById("btn-prev").addEventListener("click", prevCard);
+
+    document.getElementById("btn-direction").addEventListener("click", () => {
+      state.direction = state.direction === "jp2kr" ? "kr2jp" : "jp2kr";
+      document.getElementById("btn-direction").textContent =
+        state.direction === "jp2kr" ? "日本語 → 意味" : "意味 → 日本語";
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-reading-toggle").addEventListener("click", () => {
+      state.showFrontReading = !state.showFrontReading;
+      document.getElementById("btn-reading-toggle").textContent =
+        `読み ${state.showFrontReading ? "ON" : "OFF"}`;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", () => {
+      state.order = [...state.order].sort(() => Math.random() - 0.5);
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("btn-order-reset").addEventListener("click", () => {
+      state.order = VOCAB_DATA.map(v => v.id);
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderFlashcard();
+    });
+
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+    });
+
+    const statusFilter = document.getElementById("status-filter");
+    document.getElementById("review-button").addEventListener("click", () => {
+      statusFilter.value = state.statusFilter === "review" ? "all" : "review";
+      statusFilter.dispatchEvent(new Event("change"));
+    });
+
+    statusFilter.addEventListener("change", (e) => {
+      state.statusFilter = e.target.value;
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderCurrentMode();
+    });
+
+    document.getElementById("list-search").addEventListener("input", renderList);
+    document.getElementById("quiz-count").addEventListener("change", buildQuiz);
+
+    document.getElementById("btn-quiz-dir").addEventListener("click", () => {
+      state.quiz.dir = state.quiz.dir === "jp2kr" ? "kr2jp" : "jp2kr";
+      document.getElementById("btn-quiz-dir").textContent =
+        state.quiz.dir === "jp2kr" ? "日本語 → 意味" : "意味 → 日本語";
+      buildQuiz();
+    });
+
+    document.getElementById("btn-quiz-restart").addEventListener("click", buildQuiz);
+
+
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("summary")) return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (state.mode !== "flashcard") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === "1") {
+        rateCurrent("unknown");
+      } else if (e.key === "2") {
+        rateCurrent("unsure");
+      } else if (e.key === "3") {
+        rateCurrent("known");
+      } else if (e.key.toLowerCase() === "s") {
+        speakCurrentWord();
+      }
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    renderDeckFilters();
+    updateStats();
+    renderFlashcard();
+  </script>
+</body>
+</html>
