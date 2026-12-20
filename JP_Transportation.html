@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 교통 실전 표현 (전철·택시·버스·공항)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f2;
+      --surface: #ffffff;
+      --surface-soft: #eef2e8;
+      --primary: #3b5f4b;
+      --primary-hover: #2d4a3a;
+      --accent: #c06c4c;
+      --text: #222624;
+      --text-muted: #5c6660;
+      --border: #dce2d8;
+      --shadow: 0 10px 28px rgba(34, 48, 40, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'BIZ UDPGothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 40px;
+    }
+
+    .yt-link-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #c4302b;
+      box-shadow: 0 2px 8px rgba(34, 48, 40, 0.06);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .yt-link-btn:hover {
+      border-color: #c4302b;
+      background: #fdf2f2;
+      transform: translateY(-1px);
+    }
+
+    .yt-link-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 3D Flashcard */
+    .scene {
+      width: 100%;
+      min-height: 320px;
+      perspective: 1100px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 320px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #fcfdf9;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-center {
+      width: 100%;
+      text-align: center;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jp-text {
+      width: 100%;
+      max-width: 100%;
+      font-family: 'BIZ UDPGothic', 'Noto Sans KR', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.75;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .jp-text ruby rt {
+      font-size: 0.58em;
+      color: var(--primary);
+      font-weight: 400;
+    }
+
+    .hira-text {
+      max-width: 100%;
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .ko-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: keep-all;
+    }
+
+    .tip-box {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #f5efe9;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-hint {
+      text-align: left;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #a0a8a3;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn:hover {
+      border-color: #d9a441;
+      color: #d9a441;
+      background: #fdf9ef;
+    }
+
+    .star-btn.is-starred {
+      border-color: #d9a441;
+      background: #fef4d6;
+      color: #d99100;
+    }
+
+    .tts-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .tts-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .small-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .small-btn:hover,
+    .small-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Core Study Points */
+    .summary-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(34, 48, 40, 0.04);
+    }
+
+    .summary-section h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .summary-section ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .list-toggle-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .card-list {
+      margin-top: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .card-list.open {
+      display: flex;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .list-item:hover {
+      border-color: var(--primary);
+    }
+
+    .list-item .jp {
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .list-item .ko {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .list-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .list-star-btn {
+      border: none;
+      background: transparent;
+      color: #b5bcb8;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .list-star-btn.is-starred {
+      color: #d99100;
+    }
+
+    @media (max-width: 520px) {
+      .jp-text { font-size: 1.25rem; }
+      .ko-text { font-size: 1.15rem; }
+      .card-face { padding: 22px 18px; }
+      .scene, .card { min-height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="yt-link-btn" href="https://youtu.be/hPWKUTPypvA?si=vm2Y2bP1FbKqTwHp" target="_blank" rel="noopener noreferrer" title="원본 YouTube 영상 보기" aria-label="원본 YouTube 영상 보기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </a>
+      <h1>日本語 교통 실전 표현</h1>
+            
+    </header>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="status-bar">
+      <span id="counter">1 / 1</span>
+      <span id="category-label">전체</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="scene">
+      <div class="card" id="flashcard" title="클릭하거나 스페이스바를 눌러 뒤집기">
+        <!-- Front -->
+        <div class="card-face card-front">
+          <div class="card-top">
+            <span class="badge" id="front-badge">전철·역</span>
+            <div class="card-top-actions">
+              <button class="star-btn" id="star-front" type="button" aria-label="별표 표시" title="별표(Remark) 추가/해제">☆</button>
+              <button class="tts-btn" id="tts-front" type="button" aria-label="일본어 발음 듣기">🔊 듣기</button>
+            </div>
+          </div>
+          <div class="card-center">
+            <div class="jp-text" id="jp-display"></div>
+            <div class="hira-text" id="hira-display"></div>
+          </div>
+          <div class="card-footer">
+            <div class="card-hint">카드를 클릭하거나 Space 키를 눌러 해석 보기</div>
+            <button class="copy-btn" id="copy-front" type="button" aria-label="일본어 본문 복사">📋 복사</button>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="card-face card-back">
+          <div class="card-top">
+            <span class="badge" id="back-badge">전철·역</span>
+            <div class="card-top-actions">
+              <button class="star-btn" id="star-back" type="button" aria-label="별표 표시" title="별표(Remark) 추가/해제">☆</button>
+              <button class="tts-btn" id="tts-back" type="button" aria-label="일본어 발음 듣기">🔊 다시 듣기</button>
+            </div>
+          </div>
+          <div class="card-center">
+            <div class="ko-text" id="ko-display"></div>
+            <div class="tip-box" id="tip-display"></div>
+          </div>
+          <div class="card-footer">
+            <div class="card-hint">다시 클릭하면 앞면으로 돌아갑니다</div>
+            <button class="copy-btn" id="copy-back" type="button" aria-label="본문 전체 복사">📋 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="prev-btn" type="button">← 이전</button>
+      <button class="ctrl-btn primary" id="flip-btn" type="button">뒤집기 (Space)</button>
+      <button class="ctrl-btn" id="next-btn" type="button">다음 →</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="small-btn active" id="toggle-ruby" type="button">후리가나 표시: ON</button>
+      <button class="small-btn active" id="toggle-hira" type="button">히라가나 보기: ON</button>
+      <button class="small-btn" id="shuffle-btn" type="button">🔀 섞기</button>
+    </div>
+
+    <section class="summary-section">
+      <h2>핵심 학습 포인트</h2>
+      <ul id="study-points"></ul>
+
+      <div class="list-toggle-wrap">
+        <button class="small-btn" id="toggle-list" type="button">📋 현재 목록 전체 보기</button>
+      </div>
+      <div class="card-list" id="card-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const ALL_CARDS = [
+      {
+        category: "전철·역",
+        sub: "1/30 · 목적지 확인",
+        jp: "すいません、ここ行きますか？",
+        jp_ruby: "すいません、ここ<ruby>行<rt>い</rt></ruby>きますか？",
+        hira: "すいません、ここいきますか？",
+        ko: "실례합니다, 여기 가나요?",
+        tip: "목적지를 가리키거나 지도 앱을 보여주며 가장 간단히 쓸 수 있는 질문입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "2/30 · 이 전철의 행선지 질문",
+        jp: "すいません、この電車、京都に行きますか？",
+        jp_ruby: "すいません、この<ruby>電車<rt>でんしゃ</rt></ruby>、<ruby>京都<rt>きょうと</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか？",
+        hira: "すいません、このでんしゃ、きょうとにいきますか？",
+        ko: "실례합니다, 이 전철 교토에 가나요?",
+        tip: "「〜に行きますか？」는 행선지 확인의 기본 패턴입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "3/30 · 반대편(反対側) 안내",
+        jp: "京都行きはこの反対側ですね。",
+        jp_ruby: "<ruby>京都<rt>きょうと</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きはこの<ruby>反対側<rt>はんたいがわ</rt></ruby>ですね。",
+        hira: "きょうとゆきはこのはんたいがわですね。",
+        ko: "교토행은 이 반대편이네요.",
+        tip: "「〜行き(행)」와 「反対側(반대편)」는 승강장 안내에서 자주 들립니다."
+      },
+      {
+        category: "전철·역",
+        sub: "4/30 · 탑승 열차 확인",
+        jp: "すいません、ここに行きたいんですけど、この電車でいいですか？",
+        jp_ruby: "すいません、ここに<ruby>行<rt>い</rt></ruby>きたいんですけど、この<ruby>電車<rt>でんしゃ</rt></ruby>でいいですか？",
+        hira: "すいません、ここにいきたいんですけど、このでんしゃでいいですか？",
+        ko: "실례합니다, 여기 가고 싶은데 이 전철로 괜찮나요?",
+        tip: "「〜んですけど」로 상황을 부드럽게 연 뒤 「〜でいいですか？」로 확인합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "5/30 · 急行(급행) 정차 여부",
+        jp: "あ、これは急行なので、桜ヶ丘には止まらないんですよ。",
+        jp_ruby: "あ、これは<ruby>急行<rt>きゅうこう</rt></ruby>なので、<ruby>桜ヶ丘<rt>さくらがおか</rt></ruby>には<ruby>止<rt>と</rt></ruby>まらないんですよ。",
+        hira: "あ、これはきゅうこうなので、さくらがおかにはとまらないんですよ。",
+        ko: "아, 이건 급행이라 사쿠라가오카에는 안 서요.",
+        tip: "「〜なんですよ」는 상대가 모를 법한 사정이나 규칙을 설명할 때 쓰입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "6/30 · 各駅停車(각역정차)",
+        jp: "次の各駅停車に乗ってください。",
+        jp_ruby: "<ruby>次<rt>つぎ</rt></ruby>の<ruby>各駅停車<rt>かくえきていしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ってください。",
+        hira: "つぎのかくえきていしゃにのってください。",
+        ko: "다음 완행(각역정차) 열차를 타 주세요.",
+        tip: "각 역에 모두 정차하는 일반 열차를 「各駅停車(각역정차)」라고 합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "7/30 · ホーム(승강장) 위치 질문",
+        jp: "すいません、京都行きのホームってどこですか？",
+        jp_ruby: "すいません、<ruby>京都<rt>きょうと</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きのホームってどこですか？",
+        hira: "すいません、きょうとゆきのホームってどこですか？",
+        ko: "실례합니다, 교토행 승강장이 어디인가요?",
+        tip: "일본어에서 승강장(플랫폼)은 「ホーム」라고 합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "8/30 · 19番線(19번선)",
+        jp: "京都行きは19番線なので、あちらですね。",
+        jp_ruby: "<ruby>京都<rt>きょうと</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きは19<ruby>番線<rt>ばんせん</rt></ruby>なので、あちらですね。",
+        hira: "きょうとゆきは19ばんせんなので、あちらですね。",
+        ko: "교토행은 19번선이니 저쪽이네요.",
+        tip: "「〜番線(번선)」으로 몇 번 승강장인지 안내받습니다."
+      },
+      {
+        category: "전철·역",
+        sub: "9/30 · 出口(출구) 위치 질문",
+        jp: "すいません、32番出口ってどこですか？",
+        jp_ruby: "すいません、32<ruby>番<rt>ばん</rt></ruby><ruby>出口<rt>でぐち</rt></ruby>ってどこですか？",
+        hira: "すいません、32ばんでぐちってどこですか？",
+        ko: "실례합니다, 32번 출구는 어디인가요?",
+        tip: "「〜って〜？」는 구어체에서 위치를 간단히 물을 때 자주 쓰입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "10/30 · 가까운 출구 번호 질문",
+        jp: "すいません、ここに行きたいんですけど、何番出口が近いですか？",
+        jp_ruby: "すいません、ここに<ruby>行<rt>い</rt></ruby>きたいんですけど、<ruby>何番<rt>なんばん</rt></ruby><ruby>出口<rt>でぐち</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>いですか？",
+        hira: "すいません、ここにいきたいんですけど、なんばんでぐちがちかいですか？",
+        ko: "실례합니다, 여기 가고 싶은데 몇 번 출구가 가까워요?",
+        tip: "출구 번호를 물을 때 「何番出口(몇 번 출구)」를 사용합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "11/30 · 신칸센 티켓 구매처",
+        jp: "すいません、新幹線のチケットってどこで買えますか？",
+        jp_ruby: "すいません、<ruby>新幹線<rt>しんかんせん</rt></ruby>のチケットってどこで<ruby>買<rt>か</rt></ruby>えますか？",
+        hira: "すいません、しんかんせんのチケットってどこでかえますか？",
+        ko: "실례합니다, 신칸센 티켓은 어디서 살 수 있나요?",
+        tip: "가능형 「買えますか？」를 써서 구매 가능한 장소를 묻습니다."
+      },
+      {
+        category: "전철·역",
+        sub: "12/30 · 改札(개찰구), 券売機(발매기)",
+        jp: "あちらの改札の右側に券売機がございます。",
+        jp_ruby: "あちらの<ruby>改札<rt>かいさつ</rt></ruby>の<ruby>右側<rt>みぎがわ</rt></ruby>に<ruby>券売機<rt>けんばいき</rt></ruby>がございます。",
+        hira: "あちらのかいさつのみぎがわにけんばいきがございます。",
+        ko: "저쪽 개찰구 오른쪽에 발매기가 있습니다.",
+        tip: "「改札(개찰구)」, 「券売機(매표기/발매기)」는 필수 어휘입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "13/30 · 乗り遅れる(놓치다)",
+        jp: "すいません、電車に乗り遅れてしまったんですけど。",
+        jp_ruby: "すいません、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れてしまったんですけど。",
+        hira: "すいません、でんしゃにのりおくれてしまったんですけど。",
+        ko: "실례합니다, 전철을 놓쳐버렸는데요.",
+        tip: "「乗り遅れる」는 '차·전철 등을 놓치다'라는 뜻입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "14/30 · 切符(표), なくす(잃어버리다)",
+        jp: "すいません、切符をなくしてしまったんですけど。",
+        jp_ruby: "すいません、<ruby>切符<rt>きっぷ</rt></ruby>をなくしてしまったんですけど。",
+        hira: "すいません、きっぷをなくしてしまったんですけど。",
+        ko: "실례합니다, 표를 잃어버렸는데요.",
+        tip: "「〜てしまったんですけど」는 실수나 곤란한 상황을 알릴 때 만능 패턴입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "15/30 · 間違える(잘못하다)",
+        jp: "すいません、乗る電車間違えちゃったんですけど。",
+        jp_ruby: "すいません、<ruby>乗<rt>の</rt></ruby>る<ruby>電車<rt>でんしゃ</rt></ruby><ruby>間違<rt>まちが</rt></ruby>えちゃったんですけど。",
+        hira: "すいません、のるでんしゃまちがえちゃったんですけど。",
+        ko: "실례합니다, 탈 전철을 잘못 탔는데요.",
+        tip: "「〜ちゃった」는 「〜てしまった」의 구어 축약형입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "16/30 · 티켓 잘못 구매",
+        jp: "すいません、買うチケットを間違えちゃったんですけど。",
+        jp_ruby: "すいません、<ruby>買<rt>か</rt></ruby>うチケットを<ruby>間違<rt>まちが</rt></ruby>えちゃったんですけど。",
+        hira: "すいません、かうチケットをまちがえちゃったんですけど。",
+        ko: "실례합니다, 살 티켓을 잘못 샀는데요.",
+        tip: "역무원에게 티켓 오구매를 알릴 때 자연스럽게 쓸 수 있습니다."
+      },
+      {
+        category: "전철·역",
+        sub: "17/30 · 실수로 저렴한 표 구매",
+        jp: "すいません、間違って安い切符を買っちゃったんですけど。",
+        jp_ruby: "すいません、<ruby>間違<rt>まちが</rt></ruby>って<ruby>安<rt>やす</rt></ruby>い<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>っちゃったんですけど。",
+        hira: "すいません、まちがってやすいきっぷをかっちゃったんですけど。",
+        ko: "실례합니다, 실수로 싼 표를 사버렸는데요.",
+        tip: "금액이 모자라게 표를 잘못 샀을 때 역무원에게 말할 수 있습니다."
+      },
+      {
+        category: "전철·역",
+        sub: "18/30 · 精算機(정산기)",
+        jp: "改札横の精算機でご精算いただけますよ。",
+        jp_ruby: "<ruby>改札<rt>かいさつ</rt></ruby><ruby>横<rt>よこ</rt></ruby>の<ruby>精算機<rt>せいさんき</rt></ruby>でご<ruby>精算<rt>せいさん</rt></ruby>いただけますよ。",
+        hira: "かいさつよこのせいさんきでごせいさんいただけますよ。",
+        ko: "개찰구 옆 정산기에서 정산하실 수 있어요.",
+        tip: "요금이 부족할 때 이용하는 기계는 「精算機(정산기)」입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "19/30 · キャンセル(취소)",
+        jp: "キャンセルできますか？",
+        jp_ruby: "キャンセルできますか？",
+        hira: "キャンセルできますか？",
+        ko: "취소할 수 있나요?",
+        tip: "「キャンセル(취소)」 + 「できますか？(할 수 있나요?)」."
+      },
+      {
+        category: "전철·역",
+        sub: "20/30 · 払い戻し(환불)",
+        jp: "払い戻しってお願いできますか？",
+        jp_ruby: "<ruby>払<rt>はら</rt></ruby>い<ruby>戻<rt>もど</rt></ruby>しってお<ruby>願<rt>ねが</rt></ruby>いできますか？",
+        hira: "はらいもどしっておねがいできますか？",
+        ko: "환불 부탁드릴 수 있을까요?",
+        tip: "티켓 환불은 일본어로 「払い戻し(はらいもどし)」라고 합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "21/30 · 変更(변경)",
+        jp: "変更ってできますか？",
+        jp_ruby: "<ruby>変更<rt>へんこう</rt></ruby>ってできますか？",
+        hira: "へんこうってできますか？",
+        ko: "변경할 수 있나요?",
+        tip: "시간이나 좌석 변경 가능 여부를 묻는 간단한 표현입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "22/30 · ネット(인터넷), 予約(예약)",
+        jp: "ネットで予約したんですけど。",
+        jp_ruby: "ネットで<ruby>予約<rt>よやく</rt></ruby>したんですけど。",
+        hira: "ネットでよやくしたんですけど。",
+        ko: "인터넷으로 예약했는데요.",
+        tip: "온라인으로 예매한 내역을 설명할 때 씁니다."
+      },
+      {
+        category: "전철·역",
+        sub: "23/30 · 구매 경로 설명",
+        jp: "券売機で買ったんですけど。",
+        jp_ruby: "<ruby>券売機<rt>けんばいき</rt></ruby>で<ruby>買<rt>か</rt></ruby>ったんですけど。",
+        hira: "けんばいきでかったんですけど。",
+        ko: "발매기에서 샀는데요.",
+        tip: "현장 무인 발매기에서 표를 샀다고 설명할 때 씁니다."
+      },
+      {
+        category: "전철·역",
+        sub: "24/30 · 乗り換える(환승하다)",
+        jp: "すいません、成田空港に行きたいんですけど、どこで乗り換えたらいいですか？",
+        jp_ruby: "すいません、<ruby>成田空港<rt>なりたくうこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたいんですけど、どこで<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えたらいいですか？",
+        hira: "すいません、なりたくうこうにいきたいんですけど、どこでのりかえたらいいですか？",
+        ko: "실례합니다, 나리타 공항에 가고 싶은데 어디서 환승해야 하나요?",
+        tip: "「乗り換えたらいいですか？」는 '어디서 갈아타면 좋을까요?'라는 실전 패턴입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "25/30 · 환승 역 안내",
+        jp: "ここからだと2番線に乗って、京成高砂っていう駅で乗り換えですね。",
+        jp_ruby: "ここからだと2<ruby>番線<rt>ばんせん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って、<ruby>京成高砂<rt>けいせいたかさご</rt></ruby>っていう<ruby>駅<rt>えき</rt></ruby>で<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えですね。",
+        hira: "ここからだと2ばんせんにのって、けいせいたかさごっていうえきでのりかえですね。",
+        ko: "여기서 2번선 타고 게이세이타카사고라는 역에서 환승이네요.",
+        tip: "「〜っていう駅」는 '~라고 하는 역'이라는 구어 표현입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "26/30 · 遅れる(늦다/연착되다)",
+        jp: "すいません、この電車って遅れてますか？",
+        jp_ruby: "すいません、この<ruby>電車<rt>でんしゃ</rt></ruby>って<ruby>遅<rt>おく</rt></ruby>れてますか？",
+        hira: "すいません、このでんしゃっておくれてますか？",
+        ko: "실례합니다, 이 전철 연착됐나요?",
+        tip: "열차 지연 여부를 확인할 때 씁니다."
+      },
+      {
+        category: "전철·역",
+        sub: "27/30 · 도착까지 남은 시간",
+        jp: "あと何分くらいで来るんですかね？",
+        jp_ruby: "あと<ruby>何分<rt>なんぷん</rt></ruby>くらいで<ruby>来<rt>く</rt></ruby>るんですかね？",
+        hira: "あとなんぷんくらいでくるんですかね？",
+        ko: "앞으로 몇 분쯤 오려나요?",
+        tip: "「あと何分くらい」(앞으로 몇 분쯤)."
+      },
+      {
+        category: "전철·역",
+        sub: "28/30 · 合う(맞다)",
+        jp: "すいません、ここなんですけど、合ってますか？",
+        jp_ruby: "すいません、ここなんですけど、<ruby>合<rt>あ</rt></ruby>ってますか？",
+        hira: "すいません、ここなんですけど、あってますか？",
+        ko: "실례합니다, 여기인데 맞나요?",
+        tip: "표를 보여주며 좌석이나 승차 위치가 맞는지 물을 때 유용합니다."
+      },
+      {
+        category: "전철·역",
+        sub: "29/30 · 自由席(자유석)",
+        jp: "すいません、ここって自由席ですか？",
+        jp_ruby: "すいません、ここって<ruby>自由席<rt>じゆうせき</rt></ruby>ですか？",
+        hira: "すいません、ここってじゆうせきですか？",
+        ko: "실례합니다, 여기 자유석인가요?",
+        tip: "「〜って」는 회화체에서 「〜は」 대신 자연스럽게 쓰이는 표현입니다."
+      },
+      {
+        category: "전철·역",
+        sub: "30/30 · 指定席(지정석)",
+        jp: "すいません、ここって指定席ですか？",
+        jp_ruby: "すいません、ここって<ruby>指定席<rt>していせき</rt></ruby>ですか？",
+        hira: "すいません、ここってしていせきですか？",
+        ko: "실례합니다, 여기 지정석인가요?",
+        tip: "지정석 칸인지 확인할 때 유용합니다."
+      },
+      {
+        category: "택시",
+        sub: "승차·목적지",
+        jp: "どちらまでですか？",
+        jp_ruby: "どちらまでですか？",
+        hira: "どちらまでですか？",
+        ko: "어디까지 가시나요?",
+        tip: "택시 기사님이 탑승 직후 가장 먼저 묻는 말입니다."
+      },
+      {
+        category: "택시",
+        sub: "승차·목적지",
+        jp: "成田空港の第3ターミナルまでお願いします。",
+        jp_ruby: "<ruby>成田空港<rt>なりたくうこう</rt></ruby>の<ruby>第<rt>だい</rt></ruby>3ターミナルまでお<ruby>願<rt>ねが</rt></ruby>いします。",
+        hira: "なりたくうこうのだい3ターミナルまでおねがいします。",
+        ko: "나리타 공항 제3터미널까지 부탁합니다.",
+        tip: "「〜までお願いします」로 목적지를 전달합니다."
+      },
+      {
+        category: "택시",
+        sub: "이동 중·하차",
+        jp: "あとどのくらいかかりそうですかね？",
+        jp_ruby: "あとどのくらいかかりそうですかね？",
+        hira: "あとどのくらいかかりそうですかね？",
+        ko: "앞으로 얼마나 걸릴 것 같나요?",
+        tip: "「かかりそうですか？」로 소요 시간의 추측을 부드럽게 묻습니다."
+      },
+      {
+        category: "택시",
+        sub: "이동 중·하차",
+        jp: "すいません、あの角で止めてもらってもいいですか？",
+        jp_ruby: "すいません、あの<ruby>角<rt>かど</rt></ruby>で<ruby>止<rt>と</rt></ruby>めてもらってもいいですか？",
+        hira: "すいません、あのかどでとめてもらってもいいですか？",
+        ko: "실례지만, 저 모퉁이에서 세워주실 수 있나요?",
+        tip: "「角(모퉁이)」, 「〜てもらってもいいですか？」(정중한 요청)."
+      },
+      {
+        category: "택시",
+        sub: "이동 중·하차",
+        jp: "あ、あの駅の前でお願いします。",
+        jp_ruby: "あ、あの<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+        hira: "あ、あのえきのまえでおねがいします。",
+        ko: "아, 저 역 앞에서 부탁합니다.",
+        tip: "하차 위치를 구체적으로 지정할 때 유용합니다."
+      },
+      {
+        category: "택시",
+        sub: "이동 중·하차",
+        jp: "ここら辺で大丈夫です。",
+        jp_ruby: "ここら<ruby>辺<rt>へん</rt></ruby>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+        hira: "ここらへんでだいじょうぶです。",
+        ko: "이 근처면 괜찮아요.",
+        tip: "「ここら辺(이 근처)」은 택시 내릴 때 매우 자주 쓰입니다."
+      },
+      {
+        category: "택시",
+        sub: "이동 중·하차",
+        jp: "ここで大丈夫ですか？",
+        jp_ruby: "ここで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？",
+        hira: "ここでだいじょうぶですか？",
+        ko: "여기서 괜찮으세요?",
+        tip: "기사님이 정차 위치를 확인하는 표현입니다."
+      },
+      {
+        category: "택시",
+        sub: "결제",
+        jp: "お支払いはどうしますか？",
+        jp_ruby: "お<ruby>支払<rt>しはら</rt></ruby>いはどうしますか？",
+        hira: "おしはらいはどうしますか？",
+        ko: "결제는 어떻게 하시겠어요?",
+        tip: "현금(現金), 카드(カード), IC카드 등으로 답하면 됩니다."
+      },
+      {
+        category: "버스",
+        sub: "정류장·승차",
+        jp: "すいません、中央バスターミナルってどこにありますか？",
+        jp_ruby: "すいません、<ruby>中央<rt>ちゅうおう</rt></ruby>バスターミナルってどこにありますか？",
+        hira: "すいません、ちゅうおうバスターミナルってどこにありますか？",
+        ko: "실례지만, 중앙버스터미널 어디에 있나요?",
+        tip: "장소의 위치를 물을 때 「〜ってどこにありますか？」를 씁니다."
+      },
+      {
+        category: "버스",
+        sub: "정류장·승차",
+        jp: "すいません、京都駅って何番乗り場ですか？",
+        jp_ruby: "すいません、<ruby>京都駅<rt>きょうとえき</rt></ruby>って<ruby>何番<rt>なんばん</rt></ruby><ruby>乗<rt>の</rt></ruby>り<ruby>場<rt>ば</rt></ruby>ですか？",
+        hira: "すいません、きょうとえきってなんばんのりばですか？",
+        ko: "실례지만, 교토역은 몇 번 승차장인가요?",
+        tip: "버스 승차장은 「乗り場(のりば)」라고 합니다."
+      },
+      {
+        category: "버스",
+        sub: "요금·IC카드",
+        jp: "すいません、このバスでICカードって使えますか？",
+        jp_ruby: "すいません、このバスでICカードって<ruby>使<rt>つか</rt></ruby>えますか？",
+        hira: "すいません、このバスでICカードってつかえますか？",
+        ko: "실례지만, 이 버스에 IC카드 쓸 수 있나요?",
+        tip: "지방 버스의 경우 현금만 받는 곳이 있어 미리 확인하는 것이 좋습니다."
+      },
+      {
+        category: "버스",
+        sub: "요금·IC카드",
+        jp: "このバスは現金のみなんですよ。",
+        jp_ruby: "このバスは<ruby>現金<rt>げんきん</rt></ruby>のみなんですよ。",
+        hira: "このバスはげんきんのみなんですよ。",
+        ko: "이 버스는 현금만 돼요.",
+        tip: "「〜のみなんですよ」는 '~만 가능해요'라는 사정 설명 패턴입니다."
+      },
+      {
+        category: "버스",
+        sub: "요금·IC카드",
+        jp: "両替えってできますか？",
+        jp_ruby: "<ruby>両替<rt>りょうが</rt></ruby>えってできますか？",
+        hira: "りょうがえってできますか？",
+        ko: "잔돈 교환 되나요?",
+        tip: "1,000엔 지폐를 동전으로 바꿀 때 「両替え(りょうがえ)」를 사용합니다."
+      },
+      {
+        category: "버스",
+        sub: "요금·IC카드",
+        jp: "ICカードのチャージってできますか？",
+        jp_ruby: "ICカードのチャージってできますか？",
+        hira: "ICカードのチャージってできますか？",
+        ko: "IC카드 충전 되나요?",
+        tip: "교통카드 충전은 「チャージ」라고 합니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "すいません、乗る時タッチし忘れちゃったんですけど。",
+        jp_ruby: "すいません、<ruby>乗<rt>の</rt></ruby>る<ruby>時<rt>とき</rt></ruby>タッチし<ruby>忘<rt>わす</rt></ruby>れちゃったんですけど。",
+        hira: "すいません、のるときタッチしわすれちゃったんですけど。",
+        ko: "실례지만, 탈 때 태그를 깜빡했는데요.",
+        tip: "동사 ます형 + 「忘れる」는 '~하는 것을 깜빡하다'입니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "整理券お持ちですか？",
+        jp_ruby: "<ruby>整理券<rt>せいりけん</rt></ruby>お<ruby>持<rt>も</rt></ruby>ちですか？",
+        hira: "せいりけんおもちですか？",
+        ko: "정리권 있으신가요?",
+        tip: "버스 탑승 시 뽑는 구간 번호표가 「整理券(정리권)」입니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "どこで乗りましたか？",
+        jp_ruby: "どこで<ruby>乗<rt>の</rt></ruby>りましたか？",
+        hira: "どこでのりましたか？",
+        ko: "어디서 타셨나요?",
+        tip: "기사님이 요금 계산을 위해 승차 정류장을 묻는 표현입니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "京都駅から乗りました。",
+        jp_ruby: "<ruby>京都駅<rt>きょうとえき</rt></ruby>から<ruby>乗<rt>の</rt></ruby>りました。",
+        hira: "きょうとえきからのりました。",
+        ko: "교토역에서 탔어요.",
+        tip: "「〜から乗りました」로 출발 정류장을 답합니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "ここにタッチしてください。",
+        jp_ruby: "ここにタッチしてください。",
+        hira: "ここにタッチしてください。",
+        ko: "여기에 태그해 주세요.",
+        tip: "IC카드 단말기에 카드를 대 달라는 안내입니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "すいません、乗るバスを間違えちゃったんですけど。",
+        jp_ruby: "すいません、<ruby>乗<rt>の</rt></ruby>るバスを<ruby>間違<rt>まちが</rt></ruby>えちゃったんですけど。",
+        hira: "すいません、のるバスをまちがえちゃったんですけど。",
+        ko: "실례지만, 버스를 잘못 탔는데요.",
+        tip: "전철 편과 동일한 패턴으로 「電車」만 「バス」로 바꾸면 됩니다."
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "すいません、ここで降りたいんですけど、着いたら教えてもらえますか？",
+        jp_ruby: "すいません、ここで<ruby>降<rt>お</rt></ruby>りたいんですけど、<ruby>着<rt>つ</rt></ruby>いたら<ruby>教<rt>おし</rt></ruby>えてもらえますか？",
+        hira: "すいません、ここでおりたいんですけど、ついたらおしえてもらえますか？",
+        ko: "실례지만, 여기서 내리고 싶은데 도착하면 알려주실 수 있나요?",
+        tip: "「着いたら(도착하면)」 + 「教えてもらえますか？(알려주실 수 있나요?)」"
+      },
+      {
+        category: "버스",
+        sub: "트러블·하차",
+        jp: "京都駅まであと何駅ですか？",
+        jp_ruby: "<ruby>京都駅<rt>きょうとえき</rt></ruby>まであと<ruby>何駅<rt>なんえき</rt></ruby>ですか？",
+        hira: "きょうとえきまであとなんえきですか？",
+        ko: "교토역까지 앞으로 몇 정거장인가요?",
+        tip: "「あと何駅(앞으로 몇 정거장)」은 남은 거리를 확인할 때 유용합니다."
+      },
+      {
+        category: "공항",
+        sub: "50/76 · 체크인·좌석·탑승권",
+        jp: "すいません、第3ターミナルってどうやって行ったらいいですか？",
+        jp_ruby: "すいません、<ruby>第<rt>だい</rt></ruby>3ターミナルってどうやって<ruby>行<rt>い</rt></ruby>ったらいいですか？",
+        hira: "すいません、だい3ターミナルってどうやっていったらいいですか？",
+        ko: "실례지만, 제3터미널은 어떻게 가야 하나요?",
+        tip: "「どうやって行ったらいいですか？」는 이동 방법을 물을 때 씁니다."
+      },
+      {
+        category: "공항",
+        sub: "51/76 · 체크인·좌석·탑승권",
+        jp: "チェックインお願いします。",
+        jp_ruby: "チェックインお<ruby>願<rt>ねが</rt></ruby>いします。",
+        hira: "チェックインおねがいします。",
+        ko: "체크인 부탁합니다.",
+        tip: "카운터에 도착했을 때 가장 기본적인 인사입니다."
+      },
+      {
+        category: "공항",
+        sub: "52/76 · 체크인·좌석·탑승권",
+        jp: "パスポート拝見いたします。",
+        jp_ruby: "パスポート<ruby>拝見<rt>はいけん</rt></ruby>いたします。",
+        hira: "パスポートはいけんいたします。",
+        ko: "여권 확인하겠습니다.",
+        tip: "「拝見(はいけん)」은 '보다'의 겸양어로 공항·호텔에서 자주 들립니다."
+      },
+      {
+        category: "공항",
+        sub: "53/76 · 체크인·좌석·탑승권",
+        jp: "旅程表を拝見してよろしいですか？",
+        jp_ruby: "<ruby>旅程表<rt>りょていひょう</rt></ruby>を<ruby>拝見<rt>はいけん</rt></ruby>してよろしいですか？",
+        hira: "りょていひょうをはいけんしてよろしいですか？",
+        ko: "일정표(여정표) 봐도 될까요?",
+        tip: "e-티켓이나 예약 확인서를 요청할 때 쓰입니다."
+      },
+      {
+        category: "공항",
+        sub: "54/76 · 체크인·좌석·탑승권",
+        jp: "お座席は窓側か通路側、どちらご希望ですか？",
+        jp_ruby: "お<ruby>座席<rt>ざせき</rt></ruby>は<ruby>窓側<rt>まどがわ</rt></ruby>か<ruby>通路側<rt>つうろがわ</rt></ruby>、どちらご<ruby>希望<rt>きぼう</rt></ruby>ですか？",
+        hira: "おざせきはまどがわかつうろがわ、どちらごきぼうですか？",
+        ko: "좌석은 창가·통로 중 어느 쪽 원하시나요?",
+        tip: "「窓側(창가)」, 「通路側(통로)」."
+      },
+      {
+        category: "공항",
+        sub: "55/76 · 체크인·좌석·탑승권",
+        jp: "全員で何名でしょうか？",
+        jp_ruby: "<ruby>全員<rt>ぜんいん</rt></ruby>で<ruby>何名<rt>なんめい</rt></ruby>でしょうか？",
+        hira: "ぜんいんでなんめいでしょうか？",
+        ko: "총 몇 분이신가요?",
+        tip: "일행의 총 인원수를 확인할 때 묻습니다."
+      },
+      {
+        category: "공항",
+        sub: "56/76 · 체크인·좌석·탑승권",
+        jp: "お連れ様はいらっしゃいますか？",
+        jp_ruby: "お<ruby>連<rt>つ</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>はいらっしゃいますか？",
+        hira: "おつれさまはいらっしゃいますか？",
+        ko: "동행자분 계신가요?",
+        tip: "「お連れ様(동행자분)」은 공항·식당에서 자주 쓰이는 높임말입니다."
+      },
+      {
+        category: "공항",
+        sub: "57/76 · 체크인·좌석·탑승권",
+        jp: "ご本人確認が必要ですので、お呼びいただけますか？",
+        jp_ruby: "ご<ruby>本人<rt>ほんにん</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですので、お<ruby>呼<rt>よ</rt></ruby>びいただけますか？",
+        hira: "ごほんにんかくにんがひつようですので、およびいただけますか？",
+        ko: "본인 확인이 필요하니 불러주실 수 있나요?",
+        tip: "동행인 본인 확인이 필요할 때 직원이 안내하는 표현입니다."
+      },
+      {
+        category: "공항",
+        sub: "58/76 · 체크인·좌석·탑승권",
+        jp: "本日15時5分発、新千歳空港行き350便でお間違いないでしょうか？",
+        jp_ruby: "<ruby>本日<rt>ほんじつ</rt></ruby>15<ruby>時<rt>じ</rt></ruby>5<ruby>分<rt>ふん</rt></ruby><ruby>発<rt>はつ</rt></ruby>、<ruby>新千歳空港<rt>しんちとせくうこう</rt></ruby><ruby>行<rt>ゆ</rt></ruby>き350<ruby>便<rt>びん</rt></ruby>でお<ruby>間違<rt>まちが</rt></ruby>いないでしょうか？",
+        hira: "ほんじつ15じ5ふんはつ、しんちとせくうこうゆき350びんでおまちがいないでしょうか？",
+        ko: "오늘 15시 5분 출발 신치토세 공항행 350편 맞으실까요?",
+        tip: "「〜でお間違いないでしょうか？」는 예약 내역을 최종 확인할 때 씁니다."
+      },
+      {
+        category: "공항",
+        sub: "59/76 · 체크인·좌석·탑승권",
+        jp: "本日お乗り継ぎはございませんか？",
+        jp_ruby: "<ruby>本日<rt>ほんじつ</rt></ruby>お<ruby>乗<rt>の</rt></ruby>り<ruby>継<rt>つ</rt></ruby>ぎはございませんか？",
+        hira: "ほんじつおのりつぎはございませんか？",
+        ko: "오늘 환승은 없으신가요?",
+        tip: "비행기 환승은 「乗り継ぎ(のりつぎ)」라고 합니다."
+      },
+      {
+        category: "공항",
+        sub: "60/76 · 수하물·보안검색·지연",
+        jp: "お預けになるお荷物は何点ございますか？",
+        jp_ruby: "お<ruby>預<rt>あず</rt></ruby>けになるお<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>何点<rt>なんてん</rt></ruby>ございますか？",
+        hira: "おあずけになるおにもつはなんてんございますか？ (오아즈케니 나루 오니모쓰와 난텐 고자이마스카?)",
+        ko: "위탁하실 수하물은 몇 점 있으신가요?",
+        tip: "預ける(맡기다)의 존경 표현으로, 공항 체크인 카운터에서 부칠 짐 개수를 물을 때 씁니다."
+      },
+      {
+        category: "공항",
+        sub: "61/76 · 수하물·보안검색·지연",
+        jp: "お荷物の中にライターやスプレー、モバイルバッテリーなどの危険物はございませんか？",
+        jp_ruby: "お<ruby>荷物<rt>にもつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にライターやスプレー、モバイルバッテリーなどの<ruby>危険物<rt>きけんぶつ</rt></ruby>はございませんか？",
+        hira: "おにもつのなかにライターやスプレー、モバイルバッテリーなどのきけんぶつはございませんか？ (오니모쓰노 나카니 라이타-야 스푸레-, 모바이루밧테리-나도노 기켄부쓰와 고자이마센카?)",
+        ko: "수하물 안에 라이터·스프레이·보조배터리 같은 위험물은 없나요?",
+        tip: "체크인 시 필수 확인 질문으로, モバイルバッテリー는 보통 위탁이 아닌 기내 반입 대상입니다."
+      },
+      {
+        category: "공항",
+        sub: "62/76 · 수하물·보안검색·지연",
+        jp: "機内持ち込みのお手荷物はこちらの2点でよろしいですか？",
+        jp_ruby: "<ruby>機内持<rt>きないも</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>みのお<ruby>手荷物<rt>てにもつ</rt></ruby>はこちらの2<ruby>点<rt>てん</rt></ruby>でよろしいですか？",
+        hira: "きないもちこみのおてにもつはこちらの2てんでよろしいですか？ (키나이 모치코미노 오테니모쓰와 고치라노 니텐데 요로시이데스카?)",
+        ko: "기내 반입 수하물은 이 2개로 괜찮으실까요?",
+        tip: "お手荷物는 荷物의 정중한 표현입니다."
+      },
+      {
+        category: "공항",
+        sub: "63/76 · 수하물·보안검색·지연",
+        jp: "こちらが搭乗券になります。",
+        jp_ruby: "こちらが<ruby>搭乗券<rt>とうじょうけん</rt></ruby>になります。",
+        hira: "こちらがとうじょうけんになります。 (고치라가 토-죠-켄니 나리마스.)",
+        ko: "이쪽이 탑승권입니다.",
+        tip: "트랜스크립트 오타 登場券은 搭乗券(탑승권)이 맞습니다."
+      },
+      {
+        category: "공항",
+        sub: "64/76 · 수하물·보안검색·지연",
+        jp: "搭乗開始時刻は14時20分を予定しております。",
+        jp_ruby: "<ruby>搭乗開始時刻<rt>とうじょうかいしじこく</rt></ruby>は14<ruby>時<rt>じ</rt></ruby>20<ruby>分<rt>ふん</rt></ruby>を<ruby>予定<rt>よてい</rt></ruby>しております。",
+        hira: "とうじょうかいしじこくは14じ20ふんをよていしております。 (토-죠- 카이시 지코쿠와 쥬-요지 니쥬-훈오 요테-시테오리마스.)",
+        ko: "탑승 개시 시각은 14시 20분 예정입니다.",
+        tip: "予定している의 겸양·정중 표현입니다."
+      },
+      {
+        category: "공항",
+        sub: "65/76 · 수하물·보안검색·지연",
+        jp: "30分前までに3番搭乗口までお越しください。",
+        jp_ruby: "30<ruby>分前<rt>ぷんまえ</rt></ruby>までに3<ruby>番<rt>ばん</rt></ruby><ruby>搭乗口<rt>とうじょうぐち</rt></ruby>までお<ruby>越<rt>こ</rt></ruby>しください。",
+        hira: "30ぷんまえまでに3ばんとうじょうぐちまでおこしください。 (산쥬-푼마에마데니 산반 토-죠-구치마데 오코시쿠다사이.)",
+        ko: "30분 전까지 3번 탑승구로 와 주세요.",
+        tip: "来る・行く의 존경 표현 お越しください가 쓰였습니다."
+      },
+      {
+        category: "공항",
+        sub: "66/76 · 수하물·보안검색·지연",
+        jp: "これって持ち込みできますか？",
+        jp_ruby: "これって<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>みできますか？",
+        hira: "これってもちこみできますか？ (고렛테 모치코미 데키마스카?)",
+        ko: "이거 기내 반입 되나요?",
+        tip: "보안검색대·카운터에서 물건 반입 가능 여부를 가볍게 물을 때 씁니다."
+      },
+      {
+        category: "공항",
+        sub: "67/76 · 수하물·보안검색·지연",
+        jp: "恐れ入りますが、こちらは機内持ち込み不可となっております。",
+        jp_ruby: "<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、こちらは<ruby>機内持<rt>きないも</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>み<ruby>不可<rt>ふか</rt></ruby>となっております。",
+        hira: "おそれいりますが、こちらはきないもちこみふかとなっております。 (오소레이리마스레가, 고치라와 키나이 모치코미 후카토낫테오리마스.)",
+        ko: "죄송하지만 이쪽은 기내 반입 불가입니다.",
+        tip: "〜となっております는 안내·규정을 정중하게 알리는 표현입니다."
+      },
+      {
+        category: "공항",
+        sub: "68/76 · 수하물·보안검색·지연",
+        jp: "上着はトレーにお入れください。",
+        jp_ruby: "<ruby>上着<rt>うわぎ</rt></ruby>はトレーにお<ruby>入<rt>い</rt></ruby>れください。",
+        hira: "うわぎはトレーにおいれください。 (우와기와 토레-니 오이레쿠다사이.)",
+        ko: "겉옷은 트레이에 넣어 주세요.",
+        tip: "보안검색대 통과 시 자주 듣는 지시입니다."
+      },
+      {
+        category: "공항",
+        sub: "69/76 · 수하물·보안검색·지연",
+        jp: "時計やベルトはお外しください。",
+        jp_ruby: "<ruby>時計<rt>とけい</rt></ruby>やベルトはお<ruby>外<rt>はず</rt></ruby>しください。",
+        hira: "とけいやベルトはおはずしください。 (토케-야 베루토와 오하즈시쿠다사이.)",
+        ko: "시계나 벨트는 빼 주세요.",
+        tip: "外す(빼다/벗다)의 존경 표현 お外しください입니다."
+      },
+      {
+        category: "공항",
+        sub: "70/76 · 수하물·보안검색·지연",
+        jp: "搭乗券拝見します。",
+        jp_ruby: "<ruby>搭乗券<rt>とうじょうけん</rt></ruby><ruby>拝見<rt>はいけん</rt></ruby>します。",
+        hira: "とうじょうけんはいけんします。 (토-죠-켄 하이켄시마스.)",
+        ko: "탑승권 확인하겠습니다.",
+        tip: "탑승구 앞에서 직원이 티켓을 확인할 때 쓰는 겸양 표현입니다."
+      },
+      {
+        category: "공항",
+        sub: "71/76 · 수하물·보안검색·지연",
+        jp: "ポケットの中に何も入っていませんか？",
+        jp_ruby: "ポケットの<ruby>中<rt>なか</rt></ruby>に<ruby>何<rt>なに</rt></ruby>も<ruby>入<rt>はい</rt></ruby>っていませんか？",
+        hira: "ポケットのなかになにもはいっていませんか？ (포켓토노 나카니 나니모 하잇테이마센카?)",
+        ko: "주머니 안에 아무것도 없으신가요?",
+        tip: "금속탐지기 통과 전 동전·열쇠·전자기기 유무를 묻는 말입니다."
+      },
+      {
+        category: "공항",
+        sub: "72/76 · 수하물·보안검색·지연",
+        jp: "飛行機遅れてますか？",
+        jp_ruby: "<ruby>飛行機<rt>ひこうき</rt></ruby><ruby>遅<rt>おく</rt></ruby>れてますか？",
+        hira: "ひこうきおくれてますか？ (히코-키 오쿠레테마스카?)",
+        ko: "비행기 연착됐나요?",
+        tip: "遅れている의 회화체 축약(遅れてますか)입니다."
+      },
+      {
+        category: "공항",
+        sub: "73/76 · 수하물·보안검색·지연",
+        jp: "出発は何時くらいになりそうですか？",
+        jp_ruby: "<ruby>出発<rt>しゅっぱつ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>くらいになりそうですか？",
+        hira: "しゅっぱつはなんじくらいになりそうですか？ (슈파쓰와 난지쿠라이니 나리소-데스카?)",
+        ko: "출발은 몇 시쯤 될 것 같나요?",
+        tip: "〜そう를 붙여 현재 상황 기준 예상 시각을 묻습니다."
+      }
+    ];
+
+    const CATEGORIES = ["전체", "★ 별표", "전철·역", "택시", "버스", "공항"];
+    const STORAGE_KEY = "jp_transport_starred_v1";
+    let starredSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) starredSet = new Set(saved);
+    } catch (e) {}
+
+    function saveStarred() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredSet]));
+      } catch (e) {}
+    }
+
+    function toggleStar(item) {
+      if (!item) return;
+      if (starredSet.has(item.jp)) {
+        starredSet.delete(item.jp);
+      } else {
+        starredSet.add(item.jp);
+      }
+      saveStarred();
+      if (activeCategory === "★ 별표") {
+        deck = ALL_CARDS.filter(c => starredSet.has(c.jp));
+        if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+      }
+      renderFilters();
+      renderCard();
+      renderList();
+    }
+
+    let activeCategory = "전체";
+    let deck = [...ALL_CARDS];
+    let currentIndex = 0;
+    let showRuby = true;
+    let showHira = true;
+
+    const filtersEl = document.getElementById("filters");
+    const cardEl = document.getElementById("flashcard");
+    const counterEl = document.getElementById("counter");
+    const catLabelEl = document.getElementById("category-label");
+    const progressEl = document.getElementById("progress-fill");
+    const frontBadgeEl = document.getElementById("front-badge");
+    const backBadgeEl = document.getElementById("back-badge");
+    const jpEl = document.getElementById("jp-display");
+    const hiraEl = document.getElementById("hira-display");
+    const koEl = document.getElementById("ko-display");
+    const tipEl = document.getElementById("tip-display");
+    const listEl = document.getElementById("card-list");
+    const studyPointsEl = document.getElementById("study-points");
+    const starFrontBtn = document.getElementById("star-front");
+    const starBackBtn = document.getElementById("star-back");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        const count = cat === "전체"
+          ? ALL_CARDS.length
+          : cat === "★ 별표"
+            ? ALL_CARDS.filter(c => starredSet.has(c.jp)).length
+            : ALL_CARDS.filter(c => c.category === cat).length;
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => selectCategory(cat));
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      deck = cat === "전체"
+        ? [...ALL_CARDS]
+        : cat === "★ 별표"
+          ? ALL_CARDS.filter(c => starredSet.has(c.jp))
+          : ALL_CARDS.filter(c => c.category === cat);
+      currentIndex = 0;
+      cardEl.classList.remove("is-flipped");
+      renderFilters();
+      renderCard();
+      renderList();
+    }
+
+    function renderCard() {
+      if (deck.length === 0) {
+        frontBadgeEl.textContent = activeCategory;
+        backBadgeEl.textContent = activeCategory;
+        jpEl.textContent = "별표 표시한 카드가 없습니다.";
+        hiraEl.style.display = "none";
+        koEl.textContent = "카드의 ☆ 버튼을 눌러 추가해보세요.";
+        tipEl.textContent = "💡 학습 중 다시 보고 싶은 문장에 별표(☆)를 누르면 이 목록에 모아볼 수 있습니다.";
+        counterEl.textContent = "0 / 0";
+        catLabelEl.textContent = activeCategory;
+        progressEl.style.width = "0%";
+        starFrontBtn.textContent = "☆";
+        starBackBtn.textContent = "☆";
+        starFrontBtn.classList.remove("is-starred");
+        starBackBtn.classList.remove("is-starred");
+        if (studyPointsEl) {
+          studyPointsEl.innerHTML = "<li>별표(Remark) 표시한 카드가 아직 없습니다. 다른 카테고리에서 ☆ 아이콘을 눌러 추가해 보세요.</li>";
+        }
+        return;
+      }
+      const item = deck[currentIndex];
+      const isStarred = starredSet.has(item.jp);
+      frontBadgeEl.textContent = `${item.category} · ${item.sub}`;
+      backBadgeEl.textContent = `${item.category} · ${item.sub}`;
+      starFrontBtn.textContent = isStarred ? "★" : "☆";
+      starBackBtn.textContent = isStarred ? "★" : "☆";
+      starFrontBtn.classList.toggle("is-starred", isStarred);
+      starBackBtn.classList.toggle("is-starred", isStarred);
+      jpEl.innerHTML = showRuby ? item.jp_ruby : item.jp;
+      hiraEl.textContent = item.hira;
+      hiraEl.style.display = showHira ? "inline-block" : "none";
+      koEl.textContent = item.ko;
+      tipEl.textContent = "💡 " + item.tip;
+
+      counterEl.textContent = `${currentIndex + 1} / ${deck.length}`;
+      catLabelEl.textContent = activeCategory;
+      progressEl.style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+
+      if (studyPointsEl) {
+        const points = [
+          `<li><strong>분류</strong>: ${item.category} (${item.sub})</li>`,
+          `<li><strong>핵심 팁</strong>: ${item.tip}</li>`
+        ];
+        if (item.jp.includes("んですけど") || item.jp.includes("んですが")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜んですけど」는 요청·사과·상황 설명 앞에 붙여 말끝을 부드럽게 여는 완충 표현입니다.</li>`);
+        } else if (item.jp.includes("なんですよ") || item.jp.includes("のみなんですよ")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜なんですよ / 〜のみなんですよ」는 상대가 모를 법한 규칙이나 사정을 설명할 때 자주 쓰입니다.</li>`);
+        } else if (item.jp.includes("てしまった") || item.jp.includes("ちゃった")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜てしまった / 〜ちゃった」는 실수나 곤란한 상황을 전달하는 핵심 패턴입니다.</li>`);
+        } else if (item.jp.includes("って")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜って」는 회화체에서 「〜は」나 「〜という」 대신 자연스럽게 쓰이는 표현입니다.</li>`);
+        } else if (item.jp.includes("できますか") || item.jp.includes("買えますか") || item.jp.includes("使えますか") || item.jp.includes("もらえますか")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 상대방에게 가능 여부나 도움을 정중하게 확인할 때 자주 쓰이는 의문형 패턴입니다.</li>`);
+        }
+        studyPointsEl.innerHTML = points.join("");
+      }
+    }
+
+    function renderList() {
+      listEl.innerHTML = "";
+      deck.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        const isStarred = starredSet.has(item.jp);
+        div.innerHTML = `
+          <div>
+            <div class="jp">${item.jp}</div>
+            <div class="ko">${item.ko}</div>
+          </div>
+          <div class="list-item-actions">
+            <button type="button" class="list-star-btn ${isStarred ? "is-starred" : ""}" aria-label="별표 표시">${isStarred ? "★" : "☆"}</button>
+            <span class="badge">${item.sub.includes("/") ? item.sub.split("/")[0] : (idx + 1)}</span>
+          </div>
+        `;
+        div.querySelector(".list-star-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleStar(item);
+        });
+        div.addEventListener("click", () => {
+          currentIndex = idx;
+          cardEl.classList.remove("is-flipped");
+          renderCard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        listEl.appendChild(div);
+      });
+    }
+
+    function speakJP(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    cardEl.addEventListener("click", () => {
+      cardEl.classList.toggle("is-flipped");
+    });
+
+    document.getElementById("flip-btn").addEventListener("click", () => {
+      cardEl.classList.toggle("is-flipped");
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % deck.length;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    });
+
+    document.getElementById("tts-front").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJP(deck[currentIndex].jp);
+    });
+
+    document.getElementById("tts-back").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJP(deck[currentIndex].jp);
+    });
+
+    starFrontBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleStar(deck[currentIndex]);
+    });
+
+    starBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleStar(deck[currentIndex]);
+    });
+
+    const rubyBtn = document.getElementById("toggle-ruby");
+    rubyBtn.addEventListener("click", () => {
+      showRuby = !showRuby;
+      rubyBtn.classList.toggle("active", showRuby);
+      rubyBtn.textContent = `후리가나 표시: ${showRuby ? "ON" : "OFF"}`;
+      renderCard();
+    });
+
+    const hiraBtn = document.getElementById("toggle-hira");
+    hiraBtn.addEventListener("click", () => {
+      showHira = !showHira;
+      hiraBtn.classList.toggle("active", showHira);
+      hiraBtn.textContent = `히라가나 보기: ${showHira ? "ON" : "OFF"}`;
+      renderCard();
+    });
+
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+      renderList();
+    });
+
+    document.getElementById("toggle-list").addEventListener("click", () => {
+      listEl.classList.toggle("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        cardEl.classList.toggle("is-flipped");
+      } else if (e.code === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % deck.length;
+        cardEl.classList.remove("is-flipped");
+        renderCard();
+      } else if (e.code === "ArrowLeft") {
+        currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+        cardEl.classList.remove("is-flipped");
+        renderCard();
+      }
+    });
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const original = btn.textContent;
+        btn.textContent = "✅ 복사됨";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1200);
+      } catch (err) {
+        console.error("복사 실패:", err);
+      }
+    }
+
+    document.getElementById("copy-front").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = deck[currentIndex];
+      copyText(item.jp, e.currentTarget);
+    });
+
+    document.getElementById("copy-back").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = deck[currentIndex];
+      copyText(`${item.jp}
+${item.ko}`, e.currentTarget);
+    });
+
+    renderFilters();
+    renderCard();
+    renderList();
+  </script>
+</body>
+</html>
