@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 스몰토크 플래시카드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f2;
+      --surface: #ffffff;
+      --surface-soft: #eef2e8;
+      --primary: #3b5f4b;
+      --primary-hover: #2d4a3a;
+      --accent: #c06c4c;
+      --text: #222624;
+      --text-muted: #5c6660;
+      --border: #dce2d8;
+      --shadow: 0 10px 28px rgba(34, 48, 40, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'BIZ UDPGothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 40px;
+    }
+
+    .yt-link-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #c4302b;
+      box-shadow: 0 2px 8px rgba(34, 48, 40, 0.06);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .yt-link-btn:hover {
+      border-color: #c4302b;
+      background: #fdf2f2;
+      transform: translateY(-1px);
+    }
+
+    .yt-link-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 3D Flashcard */
+    .scene {
+      width: 100%;
+      min-height: 384px;
+      perspective: 1100px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 384px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #fcfdf9;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-center {
+      width: 100%;
+      text-align: center;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jp-text {
+      width: 100%;
+      max-width: 100%;
+      font-family: 'BIZ UDPGothic', 'Noto Sans KR', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.75;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .jp-text ruby rt {
+      font-size: 0.58em;
+      color: var(--primary);
+      font-weight: 400;
+    }
+
+    .hira-text {
+      max-width: 100%;
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 6px 12px;
+      border-radius: 10px;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .ko-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: keep-all;
+    }
+
+    .tip-box {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #f5efe9;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-hint {
+      text-align: left;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #a0a8a3;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn:hover {
+      border-color: #d9a441;
+      color: #d9a441;
+      background: #fdf9ef;
+    }
+
+    .star-btn.is-starred {
+      border-color: #d9a441;
+      background: #fef4d6;
+      color: #d99100;
+    }
+
+    .tts-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .tts-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .small-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .small-btn:hover,
+    .small-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Core Study Points */
+    .summary-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(34, 48, 40, 0.04);
+    }
+
+    .summary-section h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .summary-section ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .list-toggle-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .card-list {
+      margin-top: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .card-list.open {
+      display: flex;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .list-item:hover {
+      border-color: var(--primary);
+    }
+
+    .list-item .jp {
+      font-family: 'BIZ UDPGothic', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+
+    .list-item .ko {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .list-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .list-star-btn {
+      border: none;
+      background: transparent;
+      color: #b5bcb8;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .list-star-btn.is-starred {
+      color: #d99100;
+    }
+
+    @media (max-width: 520px) {
+      .jp-text { font-size: 1.25rem; }
+      .ko-text { font-size: 1.15rem; }
+      .card-face { padding: 22px 18px; }
+      .scene, .card { min-height: 408px; }
+    }
+    .card-back .card-center { min-height: 0; overflow-y: auto; justify-content: safe center; }
+    #tip-display { text-align: left; overflow-wrap: anywhere; }
+    .answer-row + .answer-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid currentColor; }
+    .answer-row [lang="ja"] { font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="yt-link-btn" href="https://youtu.be/VbzFrVCB7mc?si=pwIxfUg-bPdmygia" target="_blank" rel="noopener noreferrer" title="원본 YouTube 영상 보기" aria-label="원본 YouTube 영상 보기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </a>
+      <h1>日本語 스몰토크</h1>
+
+    </header>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="status-bar">
+      <span id="counter">1 / 1</span>
+      <span id="category-label">전체</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="scene">
+      <div class="card" id="flashcard" title="클릭하거나 스페이스바를 눌러 뒤집기">
+        <!-- Front -->
+        <div class="card-face card-front">
+          <div class="card-top">
+            <span class="badge" id="front-badge">여행·방문</span>
+            <div class="card-top-actions">
+              <button class="star-btn" id="star-front" type="button" aria-label="별표 표시" title="별표(Remark) 추가/해제">☆</button>
+              <button class="tts-btn" id="tts-front" type="button" aria-label="일본어 발음 듣기">🔊 듣기</button>
+            </div>
+          </div>
+          <div class="card-center">
+            <div class="jp-text" id="jp-display"></div>
+          </div>
+          <div class="card-footer">
+            <div class="card-hint">카드를 클릭하거나 Space 키를 눌러 답변 보기</div>
+            <button class="copy-btn" id="copy-front" type="button" aria-label="일본어 본문 복사">📋 복사</button>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="card-face card-back">
+          <div class="card-top">
+            <span class="badge" id="back-badge">여행·방문</span>
+            <div class="card-top-actions">
+              <button class="star-btn" id="star-back" type="button" aria-label="별표 표시" title="별표(Remark) 추가/해제">☆</button>
+              <button class="tts-btn" id="tts-back" type="button" aria-label="일본어 발음 듣기">🔊 다시 듣기</button>
+            </div>
+          </div>
+          <div class="card-center">
+            <div class="ko-text" id="ko-display"></div>
+            <div class="tip-box" id="tip-display"></div>
+          </div>
+          <div class="card-footer">
+            <div class="card-hint">다시 클릭하면 앞면으로 돌아갑니다</div>
+            <button class="copy-btn" id="copy-back" type="button" aria-label="본문 전체 복사">📋 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="prev-btn" type="button">← 이전</button>
+      <button class="ctrl-btn primary" id="flip-btn" type="button">뒤집기 (Space)</button>
+      <button class="ctrl-btn" id="next-btn" type="button">다음 →</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="small-btn" id="toggle-ruby" type="button">후리가나 표시: OFF</button>
+      <button class="small-btn" id="shuffle-btn" type="button">🔀 섞기</button>
+    </div>
+
+    <section class="summary-section">
+      <h2>핵심 학습 포인트</h2>
+      <ul id="study-points"></ul>
+
+      <div class="list-toggle-wrap">
+        <button class="small-btn" id="toggle-list" type="button">📋 현재 목록 전체 보기</button>
+      </div>
+      <div class="card-list" id="card-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const ALL_CARDS = [
+  {
+    "category": "여행·방문",
+    "sub": "01/20",
+    "jp": "旅行ですか",
+    "hira": "りょこうですか",
+    "jp_ruby": "<ruby>旅行<rt>りょこう</rt></ruby>ですか",
+    "ko": "여행이신가요?",
+    "answers": [
+      {
+        "jp": "はい、旅行で来てます",
+        "ko": "네, 여행으로 왔어요",
+        "ruby": "はい、<ruby>旅行<rt>りょこう</rt></ruby>で<ruby>来<rt>き</rt></ruby>てます"
+      },
+      {
+        "jp": "いや、ここら辺に住んでて",
+        "ko": "아니요, 이 근처에 살고 있어서요",
+        "ruby": "いや、ここら<ruby>辺<rt>へん</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでて"
+      },
+      {
+        "jp": "あ、実は留学中で",
+        "ko": "아, 사실 유학 중이에요",
+        "ruby": "あ、<ruby>実<rt>じつ</rt></ruby>は<ruby>留学中<rt>りゅうがくちゅう</rt></ruby>で"
+      }
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "02/20",
+    "jp": "どちらからですか",
+    "hira": "どちらからですか",
+    "jp_ruby": "どちらからですか",
+    "ko": "어디서 오셨나요?",
+    "answers": [
+      {
+        "jp": "北海道です",
+        "ko": "홋카이도예요",
+        "ruby": "<ruby>北海道<rt>ほっかいどう</rt></ruby>です"
+      },
+      {
+        "jp": "韓国のウルサンっていう町なんですけど",
+        "ko": "한국의 울산이라는 도시인데요",
+        "ruby": "<ruby>韓国<rt>かんこく</rt></ruby>のウルサンっていう<ruby>町<rt>まち</rt></ruby>なんですけど"
+      },
+      {
+        "jp": "え、オーストラリアからです / 出身はポーランドなんですけど",
+        "ko": "어, 호주에서 왔어요 / 출신은 폴란드인데요",
+        "ruby": "え、オーストラリアからです / <ruby>出身<rt>しゅっしん</rt></ruby>はポーランドなんですけど"
+      }
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "03/20",
+    "jp": "どんなところなんですか",
+    "hira": "どんなところなんですか",
+    "jp_ruby": "どんなところなんですか",
+    "ko": "어떤 곳인가요?",
+    "answers": [
+      {
+        "jp": "冬は雪が多くて、雪祭りっていう有名なお祭りがあるんですけど",
+        "ko": "겨울에 눈이 많고 눈꽃축제라는 유명한 축제가 있는데요",
+        "ruby": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>雪祭<rt>ゆきまつ</rt></ruby>りっていう<ruby>有名<rt>ゆうめい</rt></ruby>なお<ruby>祭<rt>まつ</rt></ruby>りがあるんですけど"
+      },
+      {
+        "jp": "うーん、自然が多くて、食べ物美味しいですよ",
+        "ko": "음, 자연이 풍부하고 음식도 맛있어요.",
+        "ruby": "うーん、<ruby>自然<rt>しぜん</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby><ruby>美味<rt>おい</rt></ruby>しいですよ"
+      },
+      {
+        "jp": "結構街がコンパクトなので、生活しやすいですね",
+        "ko": "꽤 도시가 아담해서 살기 편하네요",
+        "ruby": "<ruby>結構<rt>けっこう</rt></ruby><ruby>街<rt>まち</rt></ruby>がコンパクトなので、<ruby>生活<rt>せいかつ</rt></ruby>しやすいですね"
+      }
+    ],
+    "studyPoints": [
+      "多くて는 多い의 연결형으로, 자연과 음식이라는 두 가지 특징을 이어 줍니다.",
+      "食べ物美味しい는 회화에서 が를 생략한 형태입니다. 食べ物も美味しいですよ라고 하면 ‘음식도 맛있어요’라는 뜻입니다."
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "04/20",
+    "jp": "日本に来るのは何回目ですか",
+    "hira": "にほんにくるのはなんかいめですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>く</rt></ruby>るのは<ruby>何回目<rt>なんかいめ</rt></ruby>ですか",
+    "ko": "일본에 오는 건 몇 번째인가요?",
+    "answers": [
+      {
+        "jp": "3回目です",
+        "ko": "3번째예요",
+        "ruby": "<ruby>3回目<rt>さんかいめ</rt></ruby>です"
+      },
+      {
+        "jp": "初めてです",
+        "ko": "처음이에요",
+        "ruby": "<ruby>初<rt>はじ</rt></ruby>めてです"
+      },
+      {
+        "jp": "何回目だろう",
+        "ko": "몇 번째였더라",
+        "ruby": "<ruby>何回目<rt>なんかいめ</rt></ruby>だろう"
+      }
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "05/20",
+    "jp": "日本には何しに来てるんですか",
+    "hira": "にほんにはなにしにきてるんですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>には<ruby>何<rt>なに</rt></ruby>しに<ruby>来<rt>き</rt></ruby>てるんですか",
+    "ko": "일본에는 뭐 하러 오셨나요?",
+    "answers": [
+      {
+        "jp": "あ、仕事で来てて",
+        "ko": "아, 일 때문에 왔어요",
+        "ruby": "あ、<ruby>仕事<rt>しごと</rt></ruby>で<ruby>来<rt>き</rt></ruby>てて"
+      },
+      {
+        "jp": "友達に会いに来てて",
+        "ko": "친구 만나러 왔어요",
+        "ruby": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いに<ruby>来<rt>き</rt></ruby>てて"
+      },
+      {
+        "jp": "スキーしに来てますね",
+        "ko": "스키 타러 왔네요",
+        "ruby": "スキーしに<ruby>来<rt>き</rt></ruby>てますね"
+      }
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "06/20",
+    "jp": "どのくらい滞在する予定なんですか",
+    "hira": "どのくらいたいざいするよていなんですか",
+    "jp_ruby": "どのくらい<ruby>滞在<rt>たいざい</rt></ruby>する<ruby>予定<rt>よてい</rt></ruby>なんですか",
+    "ko": "얼마나 체류할 예정인가요?",
+    "answers": [
+      {
+        "jp": "1週間くらいです",
+        "ko": "1주일 정도예요",
+        "ruby": "<ruby>1週間<rt>いっしゅうかん</rt></ruby>くらいです"
+      },
+      {
+        "jp": "10日くらいですね",
+        "ko": "열흘 정도네요",
+        "ruby": "<ruby>10日<rt>とおか</rt></ruby>くらいですね"
+      },
+      {
+        "jp": "1ヶ月ぐらいです",
+        "ko": "한 달 정도예요",
+        "ruby": "<ruby>1ヶ月<rt>いっかげつ</rt></ruby>ぐらいです"
+      }
+    ]
+  },
+  {
+    "category": "거주·생활",
+    "sub": "07/20",
+    "jp": "どのくらい北海道に住んでるんですか",
+    "hira": "どのくらいほっかいどうにすんでるんですか",
+    "jp_ruby": "どのくらい<ruby>北海道<rt>ほっかいどう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでるんですか",
+    "ko": "홋카이도에 얼마나 살고 계신가요?",
+    "answers": [
+      {
+        "jp": "今年の4月で2年になりますね",
+        "ko": "올해 4월이면 2년이 되네요",
+        "ruby": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>4月<rt>しがつ</rt></ruby>で<ruby>2年<rt>にねん</rt></ruby>になりますね"
+      },
+      {
+        "jp": "まだ半年くらいです",
+        "ko": "아직 반년 정도예요",
+        "ruby": "まだ<ruby>半年<rt>はんとし</rt></ruby>くらいです"
+      },
+      {
+        "jp": "まだ1ヶ月くらいです",
+        "ko": "아직 한 달 정도예요",
+        "ruby": "まだ<ruby>1ヶ月<rt>いっかげつ</rt></ruby>くらいです"
+      }
+    ]
+  },
+  {
+    "category": "거주·생활",
+    "sub": "08/20",
+    "jp": "どの辺に住んでるんですか",
+    "hira": "どのへんにすんでるんですか",
+    "jp_ruby": "どの<ruby>辺<rt>へん</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでるんですか",
+    "ko": "어느 쪽에 살고 계신가요?",
+    "answers": [
+      {
+        "jp": "東区の方です",
+        "ko": "히가시구 쪽이에요",
+        "ruby": "<ruby>東区<rt>ひがしく</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>です"
+      },
+      {
+        "jp": "駅の近くです",
+        "ko": "역 근처예요",
+        "ruby": "<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くです"
+      },
+      {
+        "jp": "ここから歩いて15分くらいのとこですね",
+        "ko": "여기서 걸어서 15분 정도 되는 곳이에요",
+        "ruby": "ここから<ruby>歩<rt>ある</rt></ruby>いて<ruby>15分<rt>じゅうごふん</rt></ruby>くらいのとこですね"
+      }
+    ]
+  },
+  {
+    "category": "거주·생활",
+    "sub": "09/20",
+    "jp": "日本に来てどのくらいですか",
+    "hira": "にほんにきてどのくらいですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てどのくらいですか",
+    "ko": "일본에 온 지 얼마나 됐나요?",
+    "answers": [
+      {
+        "jp": "3ヶ月くらいですね",
+        "ko": "3개월 정도네요",
+        "ruby": "<ruby>3ヶ月<rt>さんかげつ</rt></ruby>くらいですね"
+      },
+      {
+        "jp": "先週来たばっかりです",
+        "ko": "지난주에 막 왔어요",
+        "ruby": "<ruby>先週<rt>せんしゅう</rt></ruby><ruby>来<rt>き</rt></ruby>たばっかりです"
+      },
+      {
+        "jp": "もうすぐ1年です",
+        "ko": "곧 1년이에요",
+        "ruby": "もうすぐ<ruby>1年<rt>いちねん</rt></ruby>です"
+      }
+    ]
+  },
+  {
+    "category": "거주·생활",
+    "sub": "10/20",
+    "jp": "日本の生活どうですか",
+    "hira": "にほんのせいかつどうですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>どうですか",
+    "ko": "일본 생활은 어떤가요?",
+    "answers": [
+      {
+        "jp": "だいぶ慣れてきました",
+        "ko": "꽤 익숙해졌어요",
+        "ruby": "だいぶ<ruby>慣<rt>な</rt></ruby>れてきました"
+      },
+      {
+        "jp": "まだちょっと大変ですね",
+        "ko": "아직 좀 힘드네요",
+        "ruby": "まだちょっと<ruby>大変<rt>たいへん</rt></ruby>ですね"
+      },
+      {
+        "jp": "あ、僕にとっては住みやすいかなって思います",
+        "ko": "아, 저한테는 살기 편한 것 같아요",
+        "ruby": "あ、<ruby>僕<rt>ぼく</rt></ruby>にとっては<ruby>住<rt>す</rt></ruby>みやすいかなって<ruby>思<rt>おも</rt></ruby>います"
+      }
+    ]
+  },
+  {
+    "category": "여행·방문",
+    "sub": "11/20",
+    "jp": "もうどこか行きましたか",
+    "hira": "もうどこかいきましたか",
+    "jp_ruby": "もうどこか<ruby>行<rt>い</rt></ruby>きましたか",
+    "ko": "이미 어디 가보셨나요?",
+    "answers": [
+      {
+        "jp": "まだ全然ですね",
+        "ko": "아직 전혀 못 가봤네요",
+        "ruby": "まだ<ruby>全然<rt>ぜんぜん</rt></ruby>ですね"
+      },
+      {
+        "jp": "はい、3日前に京都に行きました",
+        "ko": "네, 3일 전에 교토에 갔어요",
+        "ruby": "はい、<ruby>3日前<rt>みっかまえ</rt></ruby>に<ruby>京都<rt>きょうと</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました"
+      },
+      {
+        "jp": "まだ東京しか行けてないですね",
+        "ko": "아직 도쿄밖에 못 가봤네요",
+        "ruby": "まだ<ruby>東京<rt>とうきょう</rt></ruby>しか<ruby>行<rt>い</rt></ruby>けてないですね"
+      }
+    ]
+  },
+  {
+    "category": "일본어 학습",
+    "sub": "12/20",
+    "jp": "日本語はどのくらい勉強してるんですか",
+    "hira": "にほんごはどのくらいべんきょうしてるんですか",
+    "jp_ruby": "<ruby>日本語<rt>にほんご</rt></ruby>はどのくらい<ruby>勉強<rt>べんきょう</rt></ruby>してるんですか",
+    "ko": "일본어는 얼마나 공부하고 계신가요?",
+    "answers": [
+      {
+        "jp": "2年くらいです",
+        "ko": "2년 정도예요",
+        "ruby": "<ruby>2年<rt>にねん</rt></ruby>くらいです"
+      },
+      {
+        "jp": "去年の春からしてます",
+        "ko": "작년 봄부터 하고 있어요",
+        "ruby": "<ruby>去年<rt>きょねん</rt></ruby>の<ruby>春<rt>はる</rt></ruby>からしてます"
+      },
+      {
+        "jp": "勉強したりしなかったりで、ちゃんと勉強し始めたのは最近ですね",
+        "ko": "공부했다 안 했다 해서 제대로 공부하기 시작한 건 최근이네요",
+        "ruby": "<ruby>勉強<rt>べんきょう</rt></ruby>したりしなかったりで、ちゃんと<ruby>勉強<rt>べんきょう</rt></ruby>し<ruby>始<rt>はじ</rt></ruby>めたのは<ruby>最近<rt>さいきん</rt></ruby>ですね"
+      }
+    ]
+  },
+  {
+    "category": "일본어 학습",
+    "sub": "13/20",
+    "jp": "どうやって勉強してるんですか",
+    "hira": "どうやってべんきょうしてるんですか",
+    "jp_ruby": "どうやって<ruby>勉強<rt>べんきょう</rt></ruby>してるんですか",
+    "ko": "어떻게 공부하고 계신가요?",
+    "answers": [
+      {
+        "jp": "アニメとかドラマとか、あとYouTubeも見たりして勉強してますね",
+        "ko": "애니나 드라마, 그리고 유튜브도 보면서 공부하고 있어요",
+        "ruby": "アニメとかドラマとか、あとYouTubeも<ruby>見<rt>み</rt></ruby>たりして<ruby>勉強<rt>べんきょう</rt></ruby>してますね"
+      },
+      {
+        "jp": "学校で勉強してます",
+        "ko": "학교에서 공부하고 있어요",
+        "ruby": "<ruby>学校<rt>がっこう</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>してます"
+      },
+      {
+        "jp": "ラジオ聞いたり、日本人の友達と話しながらですかね",
+        "ko": "라디오 듣거나 일본인 친구와 이야기하면서 정도예요",
+        "ruby": "ラジオ<ruby>聞<rt>き</rt></ruby>いたり、<ruby>日本人<rt>にほんじん</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>と<ruby>話<rt>はな</rt></ruby>しながらですかね"
+      }
+    ]
+  },
+  {
+    "category": "일본어 학습",
+    "sub": "14/20",
+    "jp": "日本語に興味持ったきっかけってなんかあるんですか",
+    "hira": "にほんごにきょうみもったきっかけってなんかあるんですか",
+    "jp_ruby": "<ruby>日本語<rt>にほんご</rt></ruby>に<ruby>興味<rt>きょうみ</rt></ruby><ruby>持<rt>も</rt></ruby>ったきっかけってなんかあるんですか",
+    "ko": "일본어에 흥미를 갖게 된 계기가 있나요?",
+    "answers": [
+      {
+        "jp": "前から日本の文化に興味があったので",
+        "ko": "전부터 일본 문화에 관심이 있었어서요",
+        "ruby": "<ruby>前<rt>まえ</rt></ruby>から<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>に<ruby>興味<rt>きょうみ</rt></ruby>があったので"
+      },
+      {
+        "jp": "仕事で日本人の同僚と仲良くなって",
+        "ko": "일하면서 일본인 동료와 친해져서요",
+        "ruby": "<ruby>仕事<rt>しごと</rt></ruby>で<ruby>日本人<rt>にほんじん</rt></ruby>の<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>仲良<rt>なかよ</rt></ruby>くなって"
+      },
+      {
+        "jp": "旅行で日本に来るのが好きで、日本の人ともっと日本語で話せたらなと思って",
+        "ko": "여행으로 일본에 오는 걸 좋아해서 일본 사람들과 일본어로 더 대화할 수 있으면 좋겠다 싶어서요",
+        "ruby": "<ruby>旅行<rt>りょこう</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>るのが<ruby>好<rt>す</rt></ruby>きで、<ruby>日本<rt>にほん</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>ともっと<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>せたらなと<ruby>思<rt>おも</rt></ruby>って"
+      }
+    ]
+  },
+  {
+    "category": "일본어 학습",
+    "sub": "15/20",
+    "jp": "日本語難しくないですか",
+    "hira": "にほんごむずかしくないですか",
+    "jp_ruby": "<ruby>日本語<rt>にほんご</rt></ruby><ruby>難<rt>むずか</rt></ruby>しくないですか",
+    "ko": "일본어 어렵지 않나요?",
+    "answers": [
+      {
+        "jp": "はい、漢字がね",
+        "ko": "네, 한자가 좀…",
+        "ruby": "はい、<ruby>漢字<rt>かんじ</rt></ruby>がね"
+      },
+      {
+        "jp": "聞くのはいいんですけど、話すのがまだちょっと難しいです",
+        "ko": "듣는 건 괜찮은데 말하는 게 아직 좀 어려워요",
+        "ruby": "<ruby>聞<rt>き</rt></ruby>くのはいいんですけど、<ruby>話<rt>はな</rt></ruby>すのがまだちょっと<ruby>難<rt>むずか</rt></ruby>しいです"
+      },
+      {
+        "jp": "細かいニュアンスがまだまだ難しいですね",
+        "ko": "세세한 뉘앙스가 아직 많이 어렵네요",
+        "ruby": "<ruby>細<rt>こま</rt></ruby>かいニュアンスがまだまだ<ruby>難<rt>むずか</rt></ruby>しいですね"
+      }
+    ]
+  },
+  {
+    "category": "일·학교",
+    "sub": "16/20",
+    "jp": "日本で働いてるんですか",
+    "hira": "にほんではたらいてるんですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いてるんですか",
+    "ko": "일본에서 일하고 계신가요?",
+    "answers": [
+      {
+        "jp": "はい、そうです",
+        "ko": "네, 맞아요",
+        "ruby": "はい、そうです"
+      },
+      {
+        "jp": "今は日本語学校で勉強中です",
+        "ko": "지금은 일본어학교에서 공부 중이에요",
+        "ruby": "<ruby>今<rt>いま</rt></ruby>は<ruby>日本語学校<rt>にほんごがっこう</rt></ruby>で<ruby>勉強中<rt>べんきょうちゅう</rt></ruby>です"
+      },
+      {
+        "jp": "今ちょうど仕事を探してるところで",
+        "ko": "지금 막 일자리를 찾고 있는 중이에요",
+        "ruby": "<ruby>今<rt>いま</rt></ruby>ちょうど<ruby>仕事<rt>しごと</rt></ruby>を<ruby>探<rt>さが</rt></ruby>してるところで"
+      }
+    ]
+  },
+  {
+    "category": "일·학교",
+    "sub": "17/20",
+    "jp": "お仕事は何されてるんですか",
+    "hira": "おしごとはなにされてるんですか",
+    "jp_ruby": "お<ruby>仕事<rt>しごと</rt></ruby>は<ruby>何<rt>なに</rt></ruby>されてるんですか",
+    "ko": "일은 어떤 걸 하시나요?",
+    "answers": [
+      {
+        "jp": "IT系です",
+        "ko": "IT 쪽이에요",
+        "ruby": "IT<ruby>系<rt>けい</rt></ruby>です"
+      },
+      {
+        "jp": "今は学生です",
+        "ko": "지금은 학생이에요",
+        "ruby": "<ruby>今<rt>いま</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です"
+      },
+      {
+        "jp": "ホテルで働いてます",
+        "ko": "호텔에서 일하고 있어요",
+        "ruby": "ホテルで<ruby>働<rt>はたら</rt></ruby>いてます"
+      }
+    ]
+  },
+  {
+    "category": "음식·여행 소감",
+    "sub": "18/20",
+    "jp": "日本の食べ物どうですか",
+    "hira": "にほんのたべものどうですか",
+    "jp_ruby": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>どうですか",
+    "ko": "일본 음식은 어떤가요?",
+    "answers": [
+      {
+        "jp": "いや、全部美味しいですね",
+        "ko": "아, 다 맛있네요",
+        "ruby": "いや、<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>美味<rt>おい</rt></ruby>しいですね"
+      },
+      {
+        "jp": "まだあんまり食べてなくて、なんかおすすめありますか？",
+        "ko": "아직 별로 못 먹었는데 추천할 만한 거 있나요?",
+        "ruby": "まだあんまり<ruby>食<rt>た</rt></ruby>べてなくて、なんかおすすめありますか？"
+      },
+      {
+        "jp": "最初はあっさりしてるイメージだったんですけど、思ってたより濃いめですね",
+        "ko": "처음엔 담백한 이미지였는데 생각보다 간이 세네요",
+        "ruby": "<ruby>最初<rt>さいしょ</rt></ruby>はあっさりしてるイメージだったんですけど、<ruby>思<rt>おも</rt></ruby>ってたより<ruby>濃<rt>こ</rt></ruby>いめですね"
+      }
+    ]
+  },
+  {
+    "category": "음식·여행 소감",
+    "sub": "19/20",
+    "jp": "今まで行ったところでどこが1番良かったですか",
+    "hira": "いままでいったところでどこがいちばんよかったですか",
+    "jp_ruby": "<ruby>今<rt>いま</rt></ruby>まで<ruby>行<rt>い</rt></ruby>ったところでどこが<ruby>1番<rt>いちばん</rt></ruby><ruby>良<rt>よ</rt></ruby>かったですか",
+    "ko": "지금까지 가본 곳 중 어디가 제일 좋았나요?",
+    "answers": [
+      {
+        "jp": "うーん、僕は広島が好きですね",
+        "ko": "음, 저는 히로시마가 좋네요",
+        "ruby": "うーん、<ruby>僕<rt>ぼく</rt></ruby>は<ruby>広島<rt>ひろしま</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですね"
+      },
+      {
+        "jp": "ダントツで北海道が好きです",
+        "ko": "단연코 홋카이도가 좋아요",
+        "ruby": "ダントツで<ruby>北海道<rt>ほっかいどう</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです"
+      },
+      {
+        "jp": "大阪最高でしたよ",
+        "ko": "오사카 최고였어요",
+        "ruby": "<ruby>大阪<rt>おおさか</rt></ruby><ruby>最高<rt>さいこう</rt></ruby>でしたよ"
+      }
+    ]
+  },
+  {
+    "category": "음식·여행 소감",
+    "sub": "20/20",
+    "jp": "何が良かったんですか",
+    "hira": "なにがよかったんですか",
+    "jp_ruby": "<ruby>何<rt>なに</rt></ruby>が<ruby>良<rt>よ</rt></ruby>かったんですか",
+    "ko": "뭐가 좋았나요?",
+    "answers": [
+      {
+        "jp": "景色が綺麗で、ご飯も全部美味しかったですね",
+        "ko": "경치가 예쁘고 밥도 다 맛있었네요",
+        "ruby": "<ruby>景色<rt>けしき</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>で、ご<ruby>飯<rt>はん</rt></ruby>も<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>美味<rt>おい</rt></ruby>しかったですね"
+      },
+      {
+        "jp": "食べ物もいいんですけど、やっぱり雰囲気がなんか好きでしたね",
+        "ko": "음식도 좋지만 역시 분위기가 뭔가 좋았네요",
+        "ruby": "<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>もいいんですけど、やっぱり<ruby>雰囲気<rt>ふんいき</rt></ruby>がなんか<ruby>好<rt>す</rt></ruby>きでしたね"
+      },
+      {
+        "jp": "とにかく人がフレンドリーで楽しかったです",
+        "ko": "어쨌든 사람들이 친절해서 즐거웠어요",
+        "ruby": "とにかく<ruby>人<rt>ひと</rt></ruby>がフレンドリーで<ruby>楽<rt>たの</rt></ruby>しかったです"
+      }
+    ]
+  }
+];
+    const CATEGORIES = ["전체", "★ 별표", "여행·방문", "거주·생활", "일본어 학습", "일·학교", "음식·여행 소감"];
+    const STORAGE_KEY = "jp_smalltalk_20_starred_v1";
+    let starredSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) starredSet = new Set(saved);
+    } catch (e) {}
+
+    function saveStarred() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...starredSet]));
+      } catch (e) {}
+    }
+
+    function toggleStar(item) {
+      if (!item) return;
+      if (starredSet.has(item.jp)) {
+        starredSet.delete(item.jp);
+      } else {
+        starredSet.add(item.jp);
+      }
+      saveStarred();
+      if (activeCategory === "★ 별표") {
+        deck = ALL_CARDS.filter(c => starredSet.has(c.jp));
+        if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+      }
+      renderFilters();
+      renderCard();
+      renderList();
+    }
+
+    let activeCategory = "전체";
+    let deck = [...ALL_CARDS];
+    let currentIndex = 0;
+    let showRuby = false;
+
+    const filtersEl = document.getElementById("filters");
+    const cardEl = document.getElementById("flashcard");
+    const counterEl = document.getElementById("counter");
+    const catLabelEl = document.getElementById("category-label");
+    const progressEl = document.getElementById("progress-fill");
+    const frontBadgeEl = document.getElementById("front-badge");
+    const backBadgeEl = document.getElementById("back-badge");
+    const jpEl = document.getElementById("jp-display");
+    const koEl = document.getElementById("ko-display");
+    const tipEl = document.getElementById("tip-display");
+    const listEl = document.getElementById("card-list");
+    const studyPointsEl = document.getElementById("study-points");
+    const starFrontBtn = document.getElementById("star-front");
+    const starBackBtn = document.getElementById("star-back");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        const count = cat === "전체"
+          ? ALL_CARDS.length
+          : cat === "★ 별표"
+            ? ALL_CARDS.filter(c => starredSet.has(c.jp)).length
+            : ALL_CARDS.filter(c => c.category === cat).length;
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => selectCategory(cat));
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      deck = cat === "전체"
+        ? [...ALL_CARDS]
+        : cat === "★ 별표"
+          ? ALL_CARDS.filter(c => starredSet.has(c.jp))
+          : ALL_CARDS.filter(c => c.category === cat);
+      currentIndex = 0;
+      cardEl.classList.remove("is-flipped");
+      renderFilters();
+      renderCard();
+      renderList();
+    }
+
+    function renderCard() {
+      if (deck.length === 0) {
+        frontBadgeEl.textContent = activeCategory;
+        backBadgeEl.textContent = activeCategory;
+        jpEl.textContent = "별표 표시한 카드가 없습니다.";
+        koEl.textContent = "카드의 ☆ 버튼을 눌러 추가해보세요.";
+        tipEl.textContent = "💡 학습 중 다시 보고 싶은 문장에 별표(☆)를 누르면 이 목록에 모아볼 수 있습니다.";
+        counterEl.textContent = "0 / 0";
+        catLabelEl.textContent = activeCategory;
+        progressEl.style.width = "0%";
+        starFrontBtn.textContent = "☆";
+        starBackBtn.textContent = "☆";
+        starFrontBtn.classList.remove("is-starred");
+        starBackBtn.classList.remove("is-starred");
+        if (studyPointsEl) {
+          studyPointsEl.innerHTML = "<li>별표(Remark) 표시한 카드가 아직 없습니다. 다른 카테고리에서 ☆ 아이콘을 눌러 추가해 보세요.</li>";
+        }
+        return;
+      }
+      const item = deck[currentIndex];
+      const isStarred = starredSet.has(item.jp);
+      frontBadgeEl.textContent = `${item.category} · ${item.sub}`;
+      backBadgeEl.textContent = `${item.category} · ${item.sub}`;
+      starFrontBtn.textContent = isStarred ? "★" : "☆";
+      starBackBtn.textContent = isStarred ? "★" : "☆";
+      starFrontBtn.classList.toggle("is-starred", isStarred);
+      starBackBtn.classList.toggle("is-starred", isStarred);
+      jpEl.innerHTML = showRuby ? item.jp_ruby : item.jp;
+      koEl.textContent = item.ko;
+      tipEl.replaceChildren(...item.answers.map((answer, index) => {
+        const row = document.createElement("div");
+        row.className = "answer-row";
+        const japanese = document.createElement("div");
+        japanese.lang = "ja";
+        japanese.textContent = `A${index + 1} · `;
+        if (showRuby) japanese.insertAdjacentHTML("beforeend", answer.ruby);
+        else japanese.append(answer.jp);
+        const korean = document.createElement("div");
+        korean.textContent = answer.ko;
+        row.append(japanese, korean);
+        return row;
+      }));
+
+      counterEl.textContent = `${currentIndex + 1} / ${deck.length}`;
+      catLabelEl.textContent = activeCategory;
+      progressEl.style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+
+      if (studyPointsEl) {
+        const points = [
+          `<li><strong>분류</strong>: ${item.category} (${item.sub})</li>`,
+          `<li><strong>질문 뜻</strong>: ${item.ko}</li>`
+        ];
+        if (item.jp.includes("んですけど") || item.jp.includes("んですが")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜んですけど」는 요청·사과·상황 설명 앞에 붙여 말끝을 부드럽게 여는 완충 표현입니다.</li>`);
+        } else if (item.jp.includes("なんですよ") || item.jp.includes("のみなんですよ")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜なんですよ / 〜のみなんですよ」는 상대가 모를 법한 규칙이나 사정을 설명할 때 자주 쓰입니다.</li>`);
+        } else if (item.jp.includes("てしまった") || item.jp.includes("ちゃった")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜てしまった / 〜ちゃった」는 실수나 곤란한 상황을 전달하는 핵심 패턴입니다.</li>`);
+        } else if (item.jp.includes("って")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 「〜って」는 회화체에서 「〜は」나 「〜という」 대신 자연스럽게 쓰이는 표현입니다.</li>`);
+        } else if (item.jp.includes("できますか") || item.jp.includes("買えますか") || item.jp.includes("使えますか") || item.jp.includes("もらえますか")) {
+          points.push(`<li><strong>패턴 포인트</strong>: 상대방에게 가능 여부나 도움을 정중하게 확인할 때 자주 쓰이는 의문형 패턴입니다.</li>`);
+        }
+        studyPointsEl.innerHTML = points.join("");
+        for (const point of item.studyPoints || []) {
+          const li = document.createElement("li");
+          li.textContent = point;
+          studyPointsEl.appendChild(li);
+        }
+      }
+    }
+
+    function renderList() {
+      listEl.innerHTML = "";
+      deck.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        const isStarred = starredSet.has(item.jp);
+        div.innerHTML = `
+          <div>
+            <div class="jp">${item.jp}</div>
+            <div class="ko">${item.ko}</div>
+          </div>
+          <div class="list-item-actions">
+            <button type="button" class="list-star-btn ${isStarred ? "is-starred" : ""}" aria-label="별표 표시">${isStarred ? "★" : "☆"}</button>
+            <span class="badge">${item.sub.includes("/") ? item.sub.split("/")[0] : (idx + 1)}</span>
+          </div>
+        `;
+        div.querySelector(".list-star-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleStar(item);
+        });
+        div.addEventListener("click", () => {
+          currentIndex = idx;
+          cardEl.classList.remove("is-flipped");
+          renderCard();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        listEl.appendChild(div);
+      });
+    }
+
+    function speakJP(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    cardEl.addEventListener("click", () => {
+      cardEl.classList.toggle("is-flipped");
+    });
+
+    document.getElementById("flip-btn").addEventListener("click", () => {
+      cardEl.classList.toggle("is-flipped");
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % deck.length;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+    });
+
+    document.getElementById("tts-front").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJP(deck[currentIndex].jp);
+    });
+
+    document.getElementById("tts-back").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJP(deck[currentIndex].answers.map(answer => answer.jp).join("。"));
+    });
+
+    starFrontBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleStar(deck[currentIndex]);
+    });
+
+    starBackBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleStar(deck[currentIndex]);
+    });
+
+    const rubyBtn = document.getElementById("toggle-ruby");
+    rubyBtn.addEventListener("click", () => {
+      showRuby = !showRuby;
+      rubyBtn.classList.toggle("active", showRuby);
+      rubyBtn.textContent = `후리가나 표시: ${showRuby ? "ON" : "OFF"}`;
+      renderCard();
+    });
+
+
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      cardEl.classList.remove("is-flipped");
+      renderCard();
+      renderList();
+    });
+
+    document.getElementById("toggle-list").addEventListener("click", () => {
+      listEl.classList.toggle("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        cardEl.classList.toggle("is-flipped");
+      } else if (e.code === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % deck.length;
+        cardEl.classList.remove("is-flipped");
+        renderCard();
+      } else if (e.code === "ArrowLeft") {
+        currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+        cardEl.classList.remove("is-flipped");
+        renderCard();
+      }
+    });
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const original = btn.textContent;
+        btn.textContent = "✅ 복사됨";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1200);
+      } catch (err) {
+        console.error("복사 실패:", err);
+      }
+    }
+
+    document.getElementById("copy-front").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = deck[currentIndex];
+      copyText(item.jp, e.currentTarget);
+    });
+
+    document.getElementById("copy-back").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = deck[currentIndex];
+      copyText(item.answers.map(answer => answer.jp).join("\n"), e.currentTarget);
+    });
+
+    renderFilters();
+    renderCard();
+    renderList();
+  </script>
+</body>
+</html>
