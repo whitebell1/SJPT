@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SJPT 제5부 의견 제시 실전 모의고사</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+            jp: ['Noto Sans JP', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .recording-dot {
+      animation: pulse-dot 1.2s infinite ease-in-out;
+    }
+  
+    .reading-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .8rem; }
+    .reading-controls button { min-height:44px; padding:.25rem .8rem; border:1px solid #94a3b8; border-radius:.65rem; background:#fff; color:#1e293b; font-weight:600; }
+    .reading-controls button[aria-pressed="true"] { background:#1e3a8a; border-color:#1e3a8a; color:#fff; }
+    .translation { margin-top:.8rem; padding-top:.65rem; border-top:1px solid #94a3b8; line-height:1.65; color:#334155; overflow-wrap:anywhere; }
+    .translation[hidden] { display:none; }
+    #questionTextJp, #modelAnswerTextJp { overflow-wrap:anywhere; line-height:1.85; }
+    #questionTextJp rt, #modelAnswerTextJp rt { font-size:.56em; letter-spacing:0; }
+    @media (max-width: 600px) {
+      main { padding: .75rem max(.75rem, env(safe-area-inset-right)) max(.9rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)) !important; gap:.75rem !important; }
+      main > *, main .grid > * { min-width:0; }
+      #questionTextJp, #modelAnswerTextJp { font-size:1.125rem; letter-spacing:0; }
+      main audio { max-width:100%; }
+    }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 상단 헤더 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-microphone-lines text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">SJPT 제5부 의견 제시 실전 모의고사</h1>
+          <p class="text-xs text-slate-500">문항당 준비 30초 · 답변 50초 · Level 7 목표 모범 답변 포함</p>
+        </div>
+      </div>
+
+      <!-- 우측 컨트롤: 음소거 토글 & 전체/회차 모드 -->
+      <div class="flex items-center gap-2">
+        <button id="muteToggleBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="알림 비프음 켜기/끄기">
+          <i id="muteIcon" class="fa-solid fa-bell text-indigo-600"></i>
+          <span id="muteLabel">비프음 켜짐</span>
+        </button>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button id="modeAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm">전체 (20)</button>
+          <button id="modeRoundBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">회차별</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col gap-6">
+    <!-- 회차 선택 바 (회차별 모드일 때 표시) -->
+    <section id="roundSelectorBar" class="hidden flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+      <span class="text-xs font-bold text-slate-500 px-2">회차 선택:</span>
+      <button type="button" data-round="1" class="round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors">1회 (1~4)</button>
+      <button type="button" data-round="2" class="round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors">2회 (5~8)</button>
+      <button type="button" data-round="3" class="round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors">3회 (9~12)</button>
+      <button type="button" data-round="4" class="round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors">4회 (13~16)</button>
+      <button type="button" data-round="5" class="round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors">5회 (17~20)</button>
+    </section>
+
+    <!-- 문항 번호 네비게이션 그리드 -->
+    <section class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <span class="text-xs font-bold text-slate-600">문항 바로가기</span>
+        <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span> 녹음 완료
+        </span>
+      </div>
+      <div id="questionNavGrid" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- 본문 2컬럼 그리드: 좌측(문제 + 모범답변), 우측(타이머 + 녹음) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- 좌측: 문제 카드 -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[380px]">
+        <!-- 문제 헤더 -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="currentRoundBadge" class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">실전 연습 1회</span>
+            <span id="currentNumBadge" class="text-sm font-bold text-slate-800">問題1</span>
+            <span id="currentTitleBadge" class="text-sm font-semibold text-indigo-600">｜건강을 위한 식비</span>
+          </div>
+          <span id="questionIndexLabel" class="text-xs font-medium text-slate-500 shrink-0">1 / 20</span>
+        </div>
+
+        <!-- 문제 본문 (일본어) -->
+        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+          <div>
+            <p class="text-xs font-semibold text-indigo-600 mb-3 flex items-center gap-1.5">
+              <i class="fa-solid fa-comment-dots"></i> 질문을 잘 듣고 자신의 의견과 이유(또는 예시)를 50초 동안 말하세요.
+            </p>
+            <div class="reading-controls" role="group" aria-label="본문 표시">
+        <button type="button" id="toggleFurigana" aria-pressed="false" aria-controls="questionTextJp modelAnswerTextJp">후리가나</button>
+        <button type="button" id="toggleTranslation" aria-pressed="false" aria-controls="questionKo answerKo">한국어 해석</button>
+      </div>
+      <h2 lang="ja" id="questionTextJp" class="font-jp text-xl sm:text-2xl font-medium text-slate-900 leading-relaxed tracking-wide">
+              健康を保つには、食事にある程度お金をかける必要があるという意見があります。あなたはこの意見に同意しますか。あなたの考えを話してください。
+            </h2>
+      <p class="translation" id="questionKo" lang="ko" hidden></p>
+          </div>
+
+          <!-- Level 7 목표 모범 답변 토글 영역 -->
+          <div id="modelAnswerBox" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md">
+                <i class="fa-solid fa-award"></i> Level 7 목표 모범 답변 (回答例)
+              </span>
+              <button id="modelTtsPlayBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-sm">
+                <i id="modelTtsIcon" class="fa-solid fa-volume-up"></i>
+                <span id="modelTtsLabel">모범 답변 듣기 (ja-JP)</span>
+              </button>
+            </div>
+            <p lang="ja" id="modelAnswerTextJp" class="font-jp text-sm sm:text-base text-slate-800 leading-relaxed tracking-wide"></p>
+      <p class="translation" id="answerKo" lang="ko" hidden></p>
+          </div>
+
+          <!-- 문제 보조 버튼 (TTS 듣기, 모범 답변 보기) -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
+            <button id="ttsPlayBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm transition-colors">
+              <i id="ttsIcon" class="fa-solid fa-volume-up"></i>
+              <span id="ttsLabel">문제 듣기 (ja-JP)</span>
+            </button>
+            <button id="toggleModelAnswerBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-sm transition-colors">
+              <i id="modelToggleIcon" class="fa-solid fa-lightbulb"></i>
+              <span id="modelAnswerBtnText">모범 답변 보기</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 하단 이전/다음 네비게이션 -->
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <button id="prevBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
+            <i class="fa-solid fa-chevron-left text-xs"></i> 이전 문항
+          </button>
+          <button id="nextBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm">
+            다음 문항 <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 우측: 타이머 & 녹음 패널 -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+        <!-- SJPT 타이머 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-3">
+            <span id="phaseBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+              대기 중
+            </span>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input id="autoRecordCheckbox" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>답변 시 자동 녹음</span>
+            </label>
+          </div>
+
+          <!-- 원형 SVG 프로그레스 타이머 -->
+          <div class="relative w-36 h-36 flex items-center justify-center my-2">
+            <svg class="w-full h-full" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="#e2e8f0" stroke-width="8" fill="none" />
+              <circle id="timerProgressCircle" class="timer-ring-circle" cx="60" cy="60" r="52" stroke="#4f46e5" stroke-width="8" fill="none" stroke-linecap="round" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timerDisplay" class="text-4xl font-extrabold text-slate-900 tabular-nums">30</span>
+              <span id="timerSubLabel" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">PREP (초)</span>
+            </div>
+          </div>
+
+          <p id="timerHint" class="text-xs text-slate-500 text-center mb-4">
+            시작을 누르면 <strong class="text-slate-700">준비 30초 → 답변 50초</strong>가 자동 전환됩니다.
+          </p>
+
+          <!-- 타이머 제어 버튼 -->
+          <div class="w-full grid grid-cols-3 gap-2">
+            <button id="startTimerBtn" type="button" class="col-span-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+              <i id="startTimerIcon" class="fa-solid fa-play"></i>
+              <span id="startTimerLabel">시험 시작 (30s→50s)</span>
+            </button>
+            <button id="resetTimerBtn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-rotate-left text-xs"></i> 초기화
+            </button>
+          </div>
+          <button id="skipToSpeakBtn" type="button" class="w-full mt-2 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-forward"></i> 준비 건너뛰고 바로 답변(50초) 시작
+          </button>
+        </div>
+
+        <!-- 음성 녹음 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-microphone text-rose-500"></i> 내 답변 녹음
+            </h3>
+            <span id="recordingStatus" class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+              대기
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="manualRecordBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i id="manualRecordIcon" class="fa-solid fa-circle"></i>
+              <span id="manualRecordLabel">수동 녹음 시작</span>
+            </button>
+            <button id="deleteRecordBtn" type="button" class="hidden py-2.5 px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 text-slate-500 text-sm transition-colors" title="녹음 삭제">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+
+          <!-- 녹음 재생 영역 -->
+          <div id="audioPlayerContainer" class="hidden flex-col gap-2.5 pt-2 border-t border-slate-100">
+            <audio id="audioPlayback" controls class="w-full h-10"></audio>
+            <a id="downloadAudioLink" href="#" download="sjpt_answer.webm" class="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-download"></i> 녹음 파일 다운로드 (.webm)
+            </a>
+          </div>
+          <p id="noAudioHint" class="text-xs text-slate-400 text-center py-2">
+            아직 이 문항에 저장된 녹음이 없습니다.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // 1. 20문항 문제 데이터 (한국어 제목 + 일본어 원문 + Level 7 목표 모범 답변)
+    // =========================================================
+    const QUESTIONS = [
+      // 실전 연습 1회
+      {
+        id: 1, round: 1, num: 1,
+        title: "건강을 위한 식비",
+        jp: "健康を保つには、食事にある程度お金をかける必要があるという意見があります。あなたはこの意見に同意しますか。あなたの考えを話してください。",
+        model: "私は、健康を保つためには、食事にある程度お金をかける必要があると思います。食費を抑えることばかり考えると、手軽なものに偏って、野菜やたんぱく質が不足しやすいからです。ただ、高い食材を買う必要はありません。例えば、旬の野菜や豆腐、卵などを選べば、費用を抑えながら栄養のバランスを取れます。限られた予算の中で、何にお金を使うかが大切だと思います。"
+      },
+      {
+        id: 2, round: 1, num: 2,
+        title: "대학생의 인턴십",
+        jp: "大学生の中には、夏休みを利用して企業でインターンシップをする人がいます。学生にとって、働く現場を経験することにはどんなメリットがあると思いますか。あなたの考えを話してください。",
+        model: "インターンシップの一番のメリットは、自分に合った仕事を見つける手がかりになることだと思います。例えば、営業に興味がある学生でも、実際に働いてみて、商品を説明することより、資料を作ったりデータを分析したりすることのほうが得意だと気づくかもしれません。また、職場で必要な知識が分かれば、大学に戻ってから何を勉強すべきかも明確になります。"
+      },
+      {
+        id: 3, round: 1, num: 3,
+        title: "휘발유 가격과 교통 체증",
+        jp: "ガソリンの値段が上がれば、車を使う人が減って、道路の渋滞も少なくなるという人がいます。あなたはこの意見に賛成ですか。あなたの考えを話してください。",
+        model: "私は、その意見に一部賛成です。ガソリン代が上がると、電車やバスで移動できる人の中には、車の利用を減らす人もいると思います。例えば、駅に近い職場なら、車通勤から電車通勤に切り替えやすいです。一方、公共交通機関が少ない地域では、値段が上がっても車を使わざるを得ません。渋滞を減らすには、車以外で移動しやすい環境を整えることも重要です。"
+      },
+      {
+        id: 4, round: 1, num: 4,
+        title: "인터넷 실명제",
+        jp: "インターネットに意見を書き込むとき、本名を使うことを義務づけるべきだという意見があります。あなたはその必要があると思いますか。あなたの考えを話してください。",
+        model: "私は、インターネットに意見を書くとき、全員に本名の公開を義務づける必要はないと思います。本名が公開されると、職場での問題など、立場によっては言いにくいことを相談できなくなるからです。ただし、匿名だからといって、人を傷つける書き込みが許されるわけではありません。普段は名前を公開せず、悪質な投稿には、通報を受けた運営会社が対応する仕組みが必要だと思います。"
+      },
+
+      // 실전 연습 2회
+      {
+        id: 5, round: 2, num: 1,
+        title: "출근 시간 자율제",
+        jp: "社員が自分で出勤時間を決められる会社があります。このような働き方は、職場にどんな影響を与えると思いますか。あなたの考えを話してください。",
+        model: "出勤時間を自分で決められると、社員が生活と仕事を両立しやすくなると思います。例えば、子どもを保育園に送る人は、少し遅く出勤できれば、朝の負担が軽くなります。一方、出勤時間がばらばらだと、相談したい相手がいなくて、仕事が進まないこともあります。全員が連絡を取りやすい時間帯を決めておけば、社員の自由を保ちながら、チームでも働きやすくなると思います。"
+      },
+      {
+        id: 6, round: 2, num: 2,
+        title: "학교 교복의 필요성",
+        jp: "制服をなくして、生徒が自由な服装で通学できるようにする学校があります。あなたは学校の制服は必要だと思いますか。あなたの考えを話してください。",
+        model: "私は、制服があってもいいと思いますが、毎日着ることまで義務にする必要はないと思います。制服があれば、朝に着る服を選ぶ手間が省けますし、式典にも参加しやすいです。ただ、季節や体調によっては、制服より動きやすい服を着たい生徒もいます。例えば、普段は制服と私服のどちらでも選べるようにすれば、制服の便利さを生かしながら、生徒の事情にも配慮できると思います。"
+      },
+      {
+        id: 7, round: 2, num: 3,
+        title: "현금 없는 매장의 문제점",
+        jp: "カードやスマートフォンでしか支払いができない店があります。こうした店が増えると、どんな問題が起こると思いますか。あなたの考えを話してください。",
+        model: "現金が使えない店が増えると、カードやスマートフォンを持っていない人が買い物をしにくくなると思います。例えば、現金だけを持って出かけた子どもは、必要なものがあっても買えません。また、スマートフォンの電池が切れたり、通信に問題が起きたりすると、普段は使える人でも支払えなくなります。特に食料品や日用品を扱う店では、現金でも支払えるようにしておくと安心です。"
+      },
+      {
+        id: 8, round: 2, num: 4,
+        title: "업무와 직접 관련 없는 배움",
+        jp: "仕事に直接関係のないことでも、興味があればお金をかけて学ぶ価値があるという人がいます。あなたはこの考えをどう思いますか。あなたの考えを話してください。",
+        model: "私は、仕事に直接関係がなくても、興味があることにはお金をかけて学ぶ価値があると思います。仕事以外に打ち込めることがあると、気分転換になりますし、新しい人と知り合うきっかけにもなるからです。例えば、料理教室に通えば、料理が上達するだけでなく、同じ趣味を持つ人とも交流できます。ただ、費用が負担になると続けにくいので、まずは体験講座などで試してみるといいと思います。"
+      },
+
+      // 실전 연습 3회
+      {
+        id: 9, round: 3, num: 1,
+        title: "이직과 성장",
+        jp: "一つの会社で長く働くよりも、転職していくつかの会社を経験したほうが成長できるという意見があります。あなたもそう思いますか。あなたの考えを話してください。",
+        model: "私は、転職によって成長できる場合もありますが、転職の回数だけで成長が決まるとは思いません。別の会社で働けば、以前とは違う仕事の進め方を知ることができます。一方、同じ会社でも、新しい部署に移ったり、大きな仕事を最後まで担当したりすることで、経験を深められます。例えば、専門性を高めたいなら、長く一つの分野に関わることも有効です。まず何を身につけたいかを考えることが大切だと思います。"
+      },
+      {
+        id: 10, round: 3, num: 2,
+        title: "모양이 고르지 않은 채소 판매",
+        jp: "形や大きさがそろっていない野菜を、安い値段で売る店があります。このような売り方には、どんな利点があると思いますか。あなたの考えを話してください。",
+        model: "この売り方には、食品ロスを減らしながら、消費者の食費も抑えられるという利点があると思います。例えば、形の曲がったにんじんでも、切ってカレーに入れれば、形はほとんど気になりません。店がこうした野菜を扱えば、農家にとっても、これまで売りにくかった野菜を販売する機会が増えます。見た目が不ぞろいな理由を店頭で説明すれば、消費者も納得して選びやすいと思います。"
+      },
+      {
+        id: 11, round: 3, num: 3,
+        title: "등교 시 스마트폰 보관",
+        jp: "登校したときに生徒のスマートフォンを預かり、帰るときに返す学校があります。あなたはこの取り組みに賛成ですか。あなたの考えを話してください。",
+        model: "私は、授業に集中できる環境を作るという点では、この取り組みに賛成です。手元にスマートフォンがあると、通知が気になって授業に集中できない生徒もいるからです。ただし、家庭の事情や健康上の理由で、スマートフォンが必要な生徒もいます。そこで、緊急時は学校を通して連絡できるようにし、個別の事情がある場合は使い方を相談できるようにするといいと思います。"
+      },
+      {
+        id: 12, round: 3, num: 4,
+        title: "번역 기술과 외국어 학습",
+        jp: "スマートフォンで会話をすぐに翻訳できるようになりました。これからも、時間をかけて外国語を学ぶ必要があると思いますか。あなたの考えを話してください。",
+        model: "私は、翻訳アプリが便利になっても、外国語を学ぶ価値はあると思います。道を聞くような短いやり取りでは、アプリがとても役立ちます。ただ、友達との会話では、相手の冗談にすぐ反応したり、自分の気持ちをその場で伝えたりできると、会話が弾みます。例えば、短い相づちでも自分の言葉で返せれば、やり取りが自然になります。翻訳アプリを使いながら、自分がよく使う表現から覚えるといいと思います。"
+      },
+
+      // 실전 연습 4회
+      {
+        id: 13, round: 4, num: 1,
+        title: "직장에서 서로 ‘さん’으로 부르기",
+        jp: "役職名を使わず、上司も部下もお互いを「さん」づけで呼ぶ会社があります。呼び方を変えることで、職場の人間関係は変わると思いますか。あなたの考えを話してください。",
+        model: "呼び方を変えることで、職場の人間関係は多少変わると思います。役職名よりも名前で呼ぶほうが、上司との距離が近く感じられ、ちょっとした質問もしやすくなるからです。例えば、新入社員が早めに相談できれば、小さなミスのうちに対応できるかもしれません。ただ、呼び方を変えても、上司が部下の意見を聞かなければ効果は限られます。日頃から意見を受け止める姿勢も大切です。"
+      },
+      {
+        id: 14, round: 4, num: 2,
+        title: "집안일을 할 때마다 주는 용돈",
+        jp: "子どもが家の手伝いをしたら、そのたびにおこづかいをあげるという家庭があります。あなたはこのやり方についてどう思いますか。あなたの考えを話してください。",
+        model: "私は、手伝いに対しておこづかいを渡すのは、場合によってはいい方法だと思います。子どもが目標を決めてお金をためたり、使い方を考えたりするきっかけになるからです。ただ、毎回お金を渡すと、お金がもらえないときは手伝わなくなるかもしれません。例えば、食後に自分の皿を片づけるのは普段の役割にして、大掃除など、特別な手伝いをしたときにだけ渡す方法がいいと思います。"
+      },
+      {
+        id: 15, round: 4, num: 3,
+        title: "관광지 사전 예약제",
+        jp: "混雑を防ぐため、あらかじめ予約した人だけが入れるようにする観光地があります。この方法には、どんな問題点があると思いますか。あなたの考えを話してください。",
+        model: "予約制にすると混雑を抑えられますが、予定を前もって決められない人が利用しにくくなると思います。例えば、旅行中に天気が変わり、その日に行き先を変更したくても、予約が埋まっていれば入れません。また、予約がオンラインだけだと、手続きに慣れていない人には負担になります。予約枠の一部を当日分として残し、現地でも申し込めるようにすれば、混雑を管理しながら利用しやすくなると思います。"
+      },
+      {
+        id: 16, round: 4, num: 4,
+        title: "절전을 위한 영업시간 단축",
+        jp: "夏の電力消費を抑えるため、店の営業時間を短くするべきだという意見があります。あなたはこの意見に賛成ですか。あなたの考えを話してください。",
+        model: "私は、すべての店の営業時間を一律に短くすることには反対です。仕事が終わってから買い物をする人にとっては不便ですし、店によって混み合う時間帯も違うからです。例えば、夕方に利用者が多いスーパーが早く閉まると、閉店前に客が集中する可能性があります。まずは照明や空調の使い方を見直し、それでも節電が必要な場合は、店ごとに利用者の少ない時間帯を調整するほうが現実的だと思います。"
+      },
+
+      // 실전 연습 5회
+      {
+        id: 17, round: 5, num: 1,
+        title: "직원이 원하지 않는 전근",
+        jp: "社員が希望しない場合には、会社は転勤を命じるべきではないという意見があります。あなたはこの考えに賛成ですか。あなたの考えを話してください。",
+        model: "私は、会社が転勤を決める前に、本人の希望や事情を十分に確認すべきだと思います。転勤は仕事だけでなく、家族の生活にも影響するからです。例えば、親の介護をしている社員が遠くに引っ越すと、仕事を続けること自体が難しくなるかもしれません。どうしても人員が必要なら、まず希望者を募ったり、短期間の出張で対応できないか検討したりして、本人と話し合うのがいいと思います。"
+      },
+      {
+        id: 18, round: 5, num: 2,
+        title: "가전과 가구 대여 서비스",
+        jp: "ふだんは使わない家電や家具を、必要な期間だけ借りる人がいます。このようなサービスを利用することには、どんなメリットがあると思いますか。あなたの考えを話してください。",
+        model: "必要な期間だけ借りるメリットは、最初にかかる費用を抑えられることです。例えば、半年だけ別の町に住む人なら、冷蔵庫や洗濯機を買いそろえずに生活を始められます。引っ越すときも、大きな家電を処分する手間が省けます。ただ、長期間借りると、料金の合計が購入費を超えることもあります。使う期間を考え、配送料や返却費用も含めて比較するといいと思います。"
+      },
+      {
+        id: 19, round: 5, num: 3,
+        title: "시내버스 무료화",
+        jp: "市内を走るバスの運賃を無料にして、その費用を税金でまかなうという案があります。あなたはこの案をどう思いますか。あなたの考えを話してください。",
+        model: "私は、市内バスの無料化にはメリットがあると思います。交通費の負担が減れば、車を持っていない人も通院や買い物に出かけやすくなるからです。ただ、費用を税金で負担する以上、利用者がどのくらい増えるかを確かめる必要があります。例えば、まず一部の路線で試験的に無料にして、利用者数や運行費用の変化を調べます。その結果を見て、ほかの路線にも広げるか判断するのがいいと思います。"
+      },
+      {
+        id: 20, round: 5, num: 4,
+        title: "협찬 콘텐츠의 광고 표시",
+        jp: "インターネット上で、企業からお金をもらって商品を紹介する人がいます。そのような場合は、広告であることを明らかにする必要があると思いますか。あなたの考えを話してください。",
+        model: "私は、企業から報酬を受け取って商品を紹介する場合は、広告であることを明らかにする必要があると思います。見る人は、その情報が個人の感想なのか、企業の依頼を受けた紹介なのかによって、受け止め方が変わるからです。例えば、動画の最後に小さく表示するだけでは、途中まで見た人は気づかないかもしれません。投稿の冒頭など、すぐに分かる場所に表示すれば、見る人が自分で判断しやすくなります。"
+      }
+    ];
+
+    // =========================================================
+    // 2. 상태 관리 변수
+    // =========================================================
+    const PREP_TIME = 30;
+    const SPEAK_TIME = 50;
+    const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 52; // r=52
+
+    const state = {
+      mode: 'all',            // 'all' | 'round'
+      selectedRound: 1,       // 1 ~ 5
+      currentQuestionId: 1,   // 1 ~ 20
+      showModelAnswer: false, // 기본 숨김 (모의고사 모드)
+      isMuted: false,
+      activeTtsType: null,    // 'question' | 'model' | null
+      phase: 'idle',          // 'idle' | 'prep' | 'speak' | 'done'
+      remainingTime: PREP_TIME,
+      timerInterval: null,
+      isTimerRunning: false,
+      isRecording: false,
+      mediaRecorder: null,
+      audioStream: null,
+      recordedChunks: [],
+      recordings: {}          // { [questionId]: { url, blob } }
+    };
+
+    // DOM 요소 캐싱
+    const el = {
+      muteToggleBtn: document.getElementById('muteToggleBtn'),
+      muteIcon: document.getElementById('muteIcon'),
+      muteLabel: document.getElementById('muteLabel'),
+      modeAllBtn: document.getElementById('modeAllBtn'),
+      modeRoundBtn: document.getElementById('modeRoundBtn'),
+      roundSelectorBar: document.getElementById('roundSelectorBar'),
+      questionNavGrid: document.getElementById('questionNavGrid'),
+      currentRoundBadge: document.getElementById('currentRoundBadge'),
+      currentNumBadge: document.getElementById('currentNumBadge'),
+      currentTitleBadge: document.getElementById('currentTitleBadge'),
+      questionIndexLabel: document.getElementById('questionIndexLabel'),
+      questionTextJp: document.getElementById('questionTextJp'),
+      modelAnswerBox: document.getElementById('modelAnswerBox'),
+      modelAnswerTextJp: document.getElementById('modelAnswerTextJp'),
+      toggleModelAnswerBtn: document.getElementById('toggleModelAnswerBtn'),
+      modelToggleIcon: document.getElementById('modelToggleIcon'),
+      modelAnswerBtnText: document.getElementById('modelAnswerBtnText'),
+      modelTtsPlayBtn: document.getElementById('modelTtsPlayBtn'),
+      modelTtsIcon: document.getElementById('modelTtsIcon'),
+      modelTtsLabel: document.getElementById('modelTtsLabel'),
+      ttsPlayBtn: document.getElementById('ttsPlayBtn'),
+      ttsIcon: document.getElementById('ttsIcon'),
+      ttsLabel: document.getElementById('ttsLabel'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      phaseBadge: document.getElementById('phaseBadge'),
+      autoRecordCheckbox: document.getElementById('autoRecordCheckbox'),
+      timerProgressCircle: document.getElementById('timerProgressCircle'),
+      timerDisplay: document.getElementById('timerDisplay'),
+      timerSubLabel: document.getElementById('timerSubLabel'),
+      timerHint: document.getElementById('timerHint'),
+      startTimerBtn: document.getElementById('startTimerBtn'),
+      startTimerIcon: document.getElementById('startTimerIcon'),
+      startTimerLabel: document.getElementById('startTimerLabel'),
+      resetTimerBtn: document.getElementById('resetTimerBtn'),
+      skipToSpeakBtn: document.getElementById('skipToSpeakBtn'),
+      recordingStatus: document.getElementById('recordingStatus'),
+      manualRecordBtn: document.getElementById('manualRecordBtn'),
+      manualRecordIcon: document.getElementById('manualRecordIcon'),
+      manualRecordLabel: document.getElementById('manualRecordLabel'),
+      deleteRecordBtn: document.getElementById('deleteRecordBtn'),
+      audioPlayerContainer: document.getElementById('audioPlayerContainer'),
+      audioPlayback: document.getElementById('audioPlayback'),
+      downloadAudioLink: document.getElementById('downloadAudioLink'),
+      noAudioHint: document.getElementById('noAudioHint'),
+      toastContainer: document.getElementById('toastContainer')
+    };
+
+    // 원형 SVG 초기 설정
+    el.timerProgressCircle.style.strokeDasharray = `${CIRCLE_CIRCUMFERENCE} ${CIRCLE_CIRCUMFERENCE}`;
+    el.timerProgressCircle.style.strokeDashoffset = 0;
+
+    // =========================================================
+    // 3. 유틸리티: 토스트 알림 & Web Audio API 비프음
+    // =========================================================
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      toast.className = `px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      el.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    let audioCtx = null;
+    function playBeep(frequency = 880, duration = 0.25, count = 1) {
+      if (state.isMuted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        for (let i = 0; i < count; i++) {
+          const startTime = audioCtx.currentTime + i * (duration + 0.12);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, startTime);
+          gain.gain.setValueAtTime(0.18, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration);
+        }
+      } catch (err) {
+        console.warn('Beep playback error:', err);
+      }
+    }
+
+    // =========================================================
+    // 4. 문항 리스트 및 렌더링
+    // =========================================================
+    function getFilteredQuestions() {
+      if (state.mode === 'round') {
+        return QUESTIONS.filter(q => q.round === state.selectedRound);
+      }
+      return QUESTIONS;
+    }
+
+    function renderRoundButtons() {
+      document.querySelectorAll('.round-btn').forEach(btn => {
+        const round = Number(btn.dataset.round);
+        if (round === state.selectedRound) {
+          btn.className = 'round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'round-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+    }
+
+    function renderNavGrid() {
+      const list = getFilteredQuestions();
+      el.questionNavGrid.innerHTML = '';
+      list.forEach(q => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isCurrent = q.id === state.currentQuestionId;
+        const hasRec = Boolean(state.recordings[q.id]);
+
+        btn.className = `relative w-10 h-10 rounded-xl text-xs font-bold border transition-all flex items-center justify-center ${
+          isCurrent
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm scale-105'
+            : hasRec
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.textContent = state.mode === 'all' ? q.id : `Q${q.num}`;
+        btn.title = `실전 연습 ${q.round}회 問題${q.num}｜${q.title}`;
+
+        if (hasRec && !isCurrent) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => navigateToQuestion(q.id));
+        el.questionNavGrid.appendChild(btn);
+      });
+    }
+
+    const readingData = {
+  "1": {
+    "questionRuby": "<ruby>健康<rt>けんこう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つには、<ruby>食事<rt>しょくじ</rt></ruby>にある<ruby>程度<rt>ていど</rt></ruby>お<ruby>金<rt>きん</rt></ruby>をかける<ruby>必要<rt>ひつよう</rt></ruby>があるという<ruby>意見<rt>いけん</rt></ruby>があります。あなたはこの<ruby>意見<rt>いけん</rt></ruby>に<ruby>同意<rt>どうい</rt></ruby>しますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>健康<rt>けんこう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>つためには、<ruby>食事<rt>しょくじ</rt></ruby>にある<ruby>程度<rt>ていど</rt></ruby>お<ruby>金<rt>きん</rt></ruby>をかける<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>います。<ruby>食費<rt>しょくひ</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>えることばかり<ruby>考<rt>かんが</rt></ruby>えると、<ruby>手軽<rt>てがる</rt></ruby>なものに<ruby>偏<rt>かたよ</rt></ruby>って、<ruby>野菜<rt>やさい</rt></ruby>やたんぱく<ruby>質<rt>しつ</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>しやすいからです。ただ、<ruby>高<rt>たか</rt></ruby>い<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>必要<rt>ひつよう</rt></ruby>はありません。<ruby>例<rt>たと</rt></ruby>えば、<ruby>旬<rt>じゅん</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>や<ruby>豆腐<rt>とうふ</rt></ruby>、<ruby>卵<rt>たまご</rt></ruby>などを<ruby>選<rt>えら</rt></ruby>べば、<ruby>費用<rt>ひよう</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>えながら<ruby>栄養<rt>えいよう</rt></ruby>のバランスを<ruby>取<rt>と</rt></ruby>れます。<ruby>限<rt>かぎ</rt></ruby>られた<ruby>予算<rt>よさん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>にお<ruby>金<rt>きん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うかが<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "건강을 유지하려면 식사에 어느 정도 돈을 써야 한다는 의견이 있습니다. 이 의견에 동의하십니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 건강을 유지하려면 식사에 어느 정도 돈을 써야 한다고 생각합니다. 식비를 아끼는 데만 신경 쓰면 간편한 음식에 치우쳐 채소나 단백질이 부족해지기 쉽기 때문입니다. 다만 비싼 식재료를 살 필요는 없습니다. 예를 들어 제철 채소나 두부, 달걀을 고르면 비용을 줄이면서 영양 균형을 맞출 수 있습니다. 한정된 예산에서 어디에 돈을 쓸지가 중요하다고 생각합니다."
+  },
+  "2": {
+    "questionRuby": "<ruby>大学生<rt>だいがくせい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には、<ruby>夏休<rt>なつやす</rt></ruby>みを<ruby>利用<rt>りよう</rt></ruby>して<ruby>企業<rt>きぎょう</rt></ruby>でインターンシップをする<ruby>人<rt>にん</rt></ruby>がいます。<ruby>学生<rt>がくせい</rt></ruby>にとって、<ruby>働<rt>はたら</rt></ruby>く<ruby>現場<rt>げんば</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>することにはどんなメリットがあると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "インターンシップの<ruby>一番<rt>いちばん</rt></ruby>のメリットは、<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った<ruby>仕事<rt>しごと</rt></ruby>を<ruby>見<rt>み</rt></ruby>つける<ruby>手<rt>て</rt></ruby>がかりになることだと<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>営業<rt>えいぎょう</rt></ruby>に<ruby>興味<rt>きょうみ</rt></ruby>がある<ruby>学生<rt>がくせい</rt></ruby>でも、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>いてみて、<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>することより、<ruby>資料<rt>しりょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったりデータを<ruby>分析<rt>ぶんせき</rt></ruby>したりすることのほうが<ruby>得意<rt>とくい</rt></ruby>だと<ruby>気<rt>き</rt></ruby>づくかもしれません。また、<ruby>職場<rt>しょくば</rt></ruby>で<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>知識<rt>ちしき</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かれば、<ruby>大学<rt>だいがく</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ってから<ruby>何<rt>なに</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>すべきかも<ruby>明確<rt>めいかく</rt></ruby>になります。",
+    "questionKo": "대학생 중에는 여름방학을 이용해 기업에서 인턴십을 하는 사람이 있습니다. 학생에게 실제 일터를 경험하는 것은 어떤 장점이 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "인턴십의 가장 큰 장점은 자신에게 맞는 일을 찾는 데 도움이 된다는 것입니다. 예를 들어 영업에 관심 있는 학생도 실제로 일해 보면 상품 설명보다 자료 작성이나 데이터 분석에 더 능하다는 사실을 깨달을 수 있습니다. 또 현장에서 필요한 지식을 알면 대학에 돌아간 뒤 무엇을 공부해야 할지도 뚜렷해집니다."
+  },
+  "3": {
+    "questionRuby": "ガソリンの<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がれば、<ruby>車<rt>くるま</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>人<rt>にん</rt></ruby>が<ruby>減<rt>へ</rt></ruby>って、<ruby>道路<rt>どうろ</rt></ruby>の<ruby>渋滞<rt>じゅうたい</rt></ruby>も<ruby>少<rt>すく</rt></ruby>なくなるという<ruby>人<rt>にん</rt></ruby>がいます。あなたはこの<ruby>意見<rt>いけん</rt></ruby>に<ruby>賛成<rt>さんせい</rt></ruby>ですか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、その<ruby>意見<rt>いけん</rt></ruby>に<ruby>一部<rt>いちぶ</rt></ruby><ruby>賛成<rt>さんせい</rt></ruby>です。ガソリン<ruby>代<rt>だい</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がると、<ruby>電車<rt>でんしゃ</rt></ruby>やバスで<ruby>移動<rt>いどう</rt></ruby>できる<ruby>人<rt>にん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には、<ruby>車<rt>くるま</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らす<ruby>人<rt>にん</rt></ruby>もいると<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>駅<rt>えき</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>い<ruby>職場<rt>しょくば</rt></ruby>なら、<ruby>車<rt>くるま</rt></ruby><ruby>通勤<rt>つうきん</rt></ruby>から<ruby>電車通勤<rt>でんしゃつうきん</rt></ruby>に<ruby>切り替<rt>きりか</rt></ruby>えやすいです。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>公共交通機関<rt>こうきょうこうつうきかん</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ない<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がっても<ruby>車<rt>くるま</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わざるを<ruby>得<rt>え</rt></ruby>ません。<ruby>渋滞<rt>じゅうたい</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らすには、<ruby>車以外<rt>くるまいがい</rt></ruby>で<ruby>移動<rt>いどう</rt></ruby>しやすい<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>整<rt>ととの</rt></ruby>えることも<ruby>重要<rt>じゅうよう</rt></ruby>です。",
+    "questionKo": "휘발유 가격이 오르면 차를 이용하는 사람이 줄고 교통 정체도 감소한다는 사람이 있습니다. 이 의견에 찬성하십니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 그 의견에 일부 동의합니다. 휘발유 가격이 오르면 전철이나 버스로 이동할 수 있는 사람 중에는 차 이용을 줄이는 사람도 있을 것입니다. 예를 들어 역에 가까운 직장이라면 자동차 출근에서 전철 출근으로 바꾸기 쉽습니다. 반면 대중교통이 부족한 지역에서는 가격이 올라도 차를 이용할 수밖에 없습니다. 정체를 줄이려면 차 이외의 수단으로 이동하기 쉬운 환경을 마련하는 것도 중요합니다."
+  },
+  "4": {
+    "questionRuby": "インターネットに<ruby>意見<rt>いけん</rt></ruby>を<ruby>書き込<rt>かきこ</rt></ruby>むとき、<ruby>本名<rt>ほんみょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うことを<ruby>義務<rt>ぎむ</rt></ruby>づけるべきだという<ruby>意見<rt>いけん</rt></ruby>があります。あなたはその<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、インターネットに<ruby>意見<rt>いけん</rt></ruby>を<ruby>書<rt>か</rt></ruby>くとき、<ruby>全員<rt>ぜんいん</rt></ruby>に<ruby>本名<rt>ほんみょう</rt></ruby>の<ruby>公開<rt>こうかい</rt></ruby>を<ruby>義務<rt>ぎむ</rt></ruby>づける<ruby>必要<rt>ひつよう</rt></ruby>はないと<ruby>思<rt>おも</rt></ruby>います。<ruby>本名<rt>ほんみょう</rt></ruby>が<ruby>公開<rt>こうかい</rt></ruby>されると、<ruby>職場<rt>しょくば</rt></ruby>での<ruby>問題<rt>もんだい</rt></ruby>など、<ruby>立場<rt>たちば</rt></ruby>によっては<ruby>言<rt>い</rt></ruby>いにくいことを<ruby>相談<rt>そうだん</rt></ruby>できなくなるからです。ただし、<ruby>匿名<rt>とくめい</rt></ruby>だからといって、<ruby>人<rt>にん</rt></ruby>を<ruby>傷<rt>きず</rt></ruby>つける<ruby>書き込<rt>かきこ</rt></ruby>みが<ruby>許<rt>ゆる</rt></ruby>されるわけではありません。<ruby>普段<rt>ふだん</rt></ruby>は<ruby>名前<rt>なまえ</rt></ruby>を<ruby>公開<rt>こうかい</rt></ruby>せず、<ruby>悪質<rt>あくしつ</rt></ruby>な<ruby>投稿<rt>とうこう</rt></ruby>には、<ruby>通報<rt>つうほう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>運営<rt>うんえい</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>対応<rt>たいおう</rt></ruby>する<ruby>仕組<rt>しく</rt></ruby>みが<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "인터넷에 의견을 쓸 때 실명 사용을 의무화해야 한다는 의견이 있습니다. 그런 조치가 필요하다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 인터넷에 의견을 쓸 때 모두에게 실명 공개를 의무화할 필요는 없다고 생각합니다. 실명이 공개되면 직장 문제처럼 자신의 입장 때문에 말하기 어려운 일을 상담하지 못할 수 있기 때문입니다. 다만 익명이라고 해서 다른 사람에게 상처를 주는 글이 허용되는 것은 아닙니다. 평소에는 이름을 공개하지 않고 악성 게시물은 신고를 받은 운영사가 대응하는 체계가 필요하다고 생각합니다."
+  },
+  "5": {
+    "questionRuby": "<ruby>社員<rt>しゃいん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>で<ruby>出勤時間<rt>しゅっきんじかん</rt></ruby>を<ruby>決<rt>き</rt></ruby>められる<ruby>会社<rt>かいしゃ</rt></ruby>があります。このような<ruby>働<rt>はたら</rt></ruby>き<ruby>方<rt>かた</rt></ruby>は、<ruby>職場<rt>しょくば</rt></ruby>にどんな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>出勤時間<rt>しゅっきんじかん</rt></ruby>を<ruby>自分<rt>じぶん</rt></ruby>で<ruby>決<rt>き</rt></ruby>められると、<ruby>社員<rt>しゃいん</rt></ruby>が<ruby>生活<rt>せいかつ</rt></ruby>と<ruby>仕事<rt>しごと</rt></ruby>を<ruby>両立<rt>りょうりつ</rt></ruby>しやすくなると<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>子<rt>こ</rt></ruby>どもを<ruby>保育園<rt>ほいくえん</rt></ruby>に<ruby>送<rt>おく</rt></ruby>る<ruby>人<rt>にん</rt></ruby>は、<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おそ</rt></ruby>く<ruby>出勤<rt>しゅっきん</rt></ruby>できれば、<ruby>朝<rt>あさ</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>が<ruby>軽<rt>かる</rt></ruby>くなります。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>出勤時間<rt>しゅっきんじかん</rt></ruby>がばらばらだと、<ruby>相談<rt>そうだん</rt></ruby>したい<ruby>相手<rt>あいて</rt></ruby>がいなくて、<ruby>仕事<rt>しごと</rt></ruby>が<ruby>進<rt>すす</rt></ruby>まないこともあります。<ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>取<rt>と</rt></ruby>りやすい<ruby>時間帯<rt>じかんたい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めておけば、<ruby>社員<rt>しゃいん</rt></ruby>の<ruby>自由<rt>じゆう</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ちながら、チームでも<ruby>働<rt>はたら</rt></ruby>きやすくなると<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "직원이 출근 시간을 직접 정할 수 있는 회사가 있습니다. 이런 근무 방식은 직장에 어떤 영향을 준다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "출근 시간을 직접 정하면 직원이 생활과 일을 병행하기 쉬워진다고 생각합니다. 예를 들어 아이를 어린이집에 데려다주는 사람은 조금 늦게 출근할 수 있으면 아침 부담이 줄어듭니다. 반면 출근 시간이 제각각이면 상의할 사람이 없어 일이 진행되지 않을 수도 있습니다. 모두가 연락하기 쉬운 시간대를 정해 두면 직원의 자유를 지키면서 팀으로도 일하기 쉬워질 것입니다."
+  },
+  "6": {
+    "questionRuby": "<ruby>制服<rt>せいふく</rt></ruby>をなくして、<ruby>生徒<rt>せいと</rt></ruby>が<ruby>自由<rt>じゆう</rt></ruby>な<ruby>服装<rt>ふくそう</rt></ruby>で<ruby>通学<rt>つうがく</rt></ruby>できるようにする<ruby>学校<rt>がっこう</rt></ruby>があります。あなたは<ruby>学校<rt>がっこう</rt></ruby>の<ruby>制服<rt>せいふく</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>制服<rt>せいふく</rt></ruby>があってもいいと<ruby>思<rt>おも</rt></ruby>いますが、<ruby>毎日<rt>まいにち</rt></ruby><ruby>着<rt>き</rt></ruby>ることまで<ruby>義務<rt>ぎむ</rt></ruby>にする<ruby>必要<rt>ひつよう</rt></ruby>はないと<ruby>思<rt>おも</rt></ruby>います。<ruby>制服<rt>せいふく</rt></ruby>があれば、<ruby>朝<rt>あさ</rt></ruby>に<ruby>着<rt>き</rt></ruby>る<ruby>服<rt>ふく</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ<ruby>手間<rt>てま</rt></ruby>が<ruby>省<rt>はぶ</rt></ruby>けますし、<ruby>式典<rt>しきてん</rt></ruby>にも<ruby>参加<rt>さんか</rt></ruby>しやすいです。ただ、<ruby>季節<rt>きせつ</rt></ruby>や<ruby>体調<rt>たいちょう</rt></ruby>によっては、<ruby>制服<rt>せいふく</rt></ruby>より<ruby>動<rt>うご</rt></ruby>きやすい<ruby>服<rt>ふく</rt></ruby>を<ruby>着<rt>き</rt></ruby>たい<ruby>生徒<rt>せいと</rt></ruby>もいます。<ruby>例<rt>たと</rt></ruby>えば、<ruby>普段<rt>ふだん</rt></ruby>は<ruby>制服<rt>せいふく</rt></ruby>と<ruby>私服<rt>しふく</rt></ruby>のどちらでも<ruby>選<rt>えら</rt></ruby>べるようにすれば、<ruby>制服<rt>せいふく</rt></ruby>の<ruby>便利<rt>べんり</rt></ruby>さを<ruby>生<rt>い</rt></ruby>かしながら、<ruby>生徒<rt>せいと</rt></ruby>の<ruby>事情<rt>じじょう</rt></ruby>にも<ruby>配慮<rt>はいりょ</rt></ruby>できると<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "교복을 없애고 학생이 자유로운 복장으로 등교할 수 있게 하는 학교가 있습니다. 학교에 교복이 필요하다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 교복이 있어도 좋지만 매일 입도록 의무화할 필요는 없다고 생각합니다. 교복이 있으면 아침에 옷을 고르는 수고를 덜고 행사에도 참석하기 편합니다. 다만 계절이나 몸 상태에 따라 교복보다 활동하기 편한 옷을 입고 싶은 학생도 있습니다. 평소에는 교복과 사복 중 선택할 수 있게 하면 교복의 편리함을 살리면서 학생의 사정도 배려할 수 있습니다."
+  },
+  "7": {
+    "questionRuby": "カードやスマートフォンでしか<ruby>支払<rt>しはら</rt></ruby>いができない<ruby>店<rt>みせ</rt></ruby>があります。こうした<ruby>店<rt>みせ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えると、どんな<ruby>問題<rt>もんだい</rt></ruby>が<ruby>起<rt>お</rt></ruby>こると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>現金<rt>げんきん</rt></ruby>が<ruby>使<rt>つか</rt></ruby>えない<ruby>店<rt>みせ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えると、カードやスマートフォンを<ruby>持<rt>も</rt></ruby>っていない<ruby>人<rt>にん</rt></ruby>が<ruby>買い物<rt>かいもの</rt></ruby>をしにくくなると<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>現金<rt>げんきん</rt></ruby>だけを<ruby>持<rt>も</rt></ruby>って<ruby>出<rt>で</rt></ruby>かけた<ruby>子<rt>こ</rt></ruby>どもは、<ruby>必要<rt>ひつよう</rt></ruby>なものがあっても<ruby>買<rt>か</rt></ruby>えません。また、スマートフォンの<ruby>電池<rt>でんち</rt></ruby>が<ruby>切<rt>き</rt></ruby>れたり、<ruby>通信<rt>つうしん</rt></ruby>に<ruby>問題<rt>もんだい</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたりすると、<ruby>普段<rt>ふだん</rt></ruby>は<ruby>使<rt>つか</rt></ruby>える<ruby>人<rt>にん</rt></ruby>でも<ruby>支払<rt>しはらい</rt></ruby>えなくなります。<ruby>特<rt>とく</rt></ruby>に<ruby>食料品<rt>しょくりょうひん</rt></ruby>や<ruby>日用品<rt>にちようひん</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う<ruby>店<rt>みせ</rt></ruby>では、<ruby>現金<rt>げんきん</rt></ruby>でも<ruby>支払<rt>しはらい</rt></ruby>えるようにしておくと<ruby>安心<rt>あんしん</rt></ruby>です。",
+    "questionKo": "카드나 스마트폰으로만 결제할 수 있는 가게가 있습니다. 이런 가게가 늘어나면 어떤 문제가 생긴다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "현금을 받지 않는 가게가 늘면 카드나 스마트폰이 없는 사람은 쇼핑하기 어려워질 것입니다. 예를 들어 현금만 가지고 나간 아이는 필요한 물건이 있어도 살 수 없습니다. 스마트폰 배터리가 떨어지거나 통신에 문제가 생기면 평소 결제할 수 있는 사람도 결제하지 못합니다. 특히 식료품이나 생필품을 파는 가게에서는 현금으로도 결제할 수 있으면 안심입니다."
+  },
+  "8": {
+    "questionRuby": "<ruby>仕事<rt>しごと</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>のないことでも、<ruby>興味<rt>きょうみ</rt></ruby>があればお<ruby>金<rt>きん</rt></ruby>をかけて<ruby>学<rt>まな</rt></ruby>ぶ<ruby>価値<rt>かち</rt></ruby>があるという<ruby>人<rt>にん</rt></ruby>がいます。あなたはこの<ruby>考<rt>かんが</rt></ruby>えをどう<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>仕事<rt>しごと</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>がなくても、<ruby>興味<rt>きょうみ</rt></ruby>があることにはお<ruby>金<rt>きん</rt></ruby>をかけて<ruby>学<rt>まな</rt></ruby>ぶ<ruby>価値<rt>かち</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>います。<ruby>仕事<rt>しごと</rt></ruby><ruby>以外<rt>いがい</rt></ruby>に<ruby>打ち込<rt>うちこ</rt></ruby>めることがあると、<ruby>気分転換<rt>きぶんてんかん</rt></ruby>になりますし、<ruby>新<rt>あたら</rt></ruby>しい<ruby>人<rt>にん</rt></ruby>と<ruby>知り合<rt>しりあ</rt></ruby>うきっかけにもなるからです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>料理教室<rt>りょうりきょうしつ</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>えば、<ruby>料理<rt>りょうり</rt></ruby>が<ruby>上達<rt>じょうたつ</rt></ruby>するだけでなく、<ruby>同<rt>おな</rt></ruby>じ<ruby>趣味<rt>しゅみ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>人<rt>にん</rt></ruby>とも<ruby>交流<rt>こうりゅう</rt></ruby>できます。ただ、<ruby>費用<rt>ひよう</rt></ruby>が<ruby>負担<rt>ふたん</rt></ruby>になると<ruby>続<rt>つづ</rt></ruby>けにくいので、まずは<ruby>体験<rt>たいけん</rt></ruby><ruby>講座<rt>こうざ</rt></ruby>などで<ruby>試<rt>ため</rt></ruby>してみるといいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "일과 직접 관계없는 일이라도 관심이 있다면 돈을 써서 배울 가치가 있다는 사람이 있습니다. 이 생각을 어떻게 봅니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 일과 직접 관계가 없어도 관심 있는 일에는 돈을 써서 배울 가치가 있다고 생각합니다. 일 이외에 몰두할 일이 있으면 기분 전환이 되고 새로운 사람을 만날 계기도 되기 때문입니다. 예를 들어 요리 교실에 다니면 요리 실력이 늘고 같은 취미를 가진 사람과 교류할 수 있습니다. 다만 비용이 부담되면 지속하기 어려우니 먼저 체험 수업으로 시작해 보면 좋겠습니다."
+  },
+  "9": {
+    "questionRuby": "<ruby>一<rt>ひと</rt></ruby>つの<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>くよりも、<ruby>転職<rt>てんしょく</rt></ruby>していくつかの<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>したほうが<ruby>成長<rt>せいちょう</rt></ruby>できるという<ruby>意見<rt>いけん</rt></ruby>があります。あなたもそう<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>転職<rt>てんしょく</rt></ruby>によって<ruby>成長<rt>せいちょう</rt></ruby>できる<ruby>場合<rt>ばあい</rt></ruby>もありますが、<ruby>転職<rt>てんしょく</rt></ruby>の<ruby>回数<rt>かいすう</rt></ruby>だけで<ruby>成長<rt>せいちょう</rt></ruby>が<ruby>決<rt>き</rt></ruby>まるとは<ruby>思<rt>おも</rt></ruby>いません。<ruby>別<rt>べつ</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>けば、<ruby>以前<rt>いぜん</rt></ruby>とは<ruby>違<rt>ちが</rt></ruby>う<ruby>仕事<rt>しごと</rt></ruby>の<ruby>進め方<rt>すすめかた</rt></ruby>を<ruby>知<rt>し</rt></ruby>ることができます。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>同<rt>おな</rt></ruby>じ<ruby>会社<rt>かいしゃ</rt></ruby>でも、<ruby>新<rt>あたら</rt></ruby>しい<ruby>部署<rt>ぶしょ</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>ったり、<ruby>大<rt>おお</rt></ruby>きな<ruby>仕事<rt>しごと</rt></ruby>を<ruby>最後<rt>さいご</rt></ruby>まで<ruby>担当<rt>たんとう</rt></ruby>したりすることで、<ruby>経験<rt>けいけん</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>められます。<ruby>例<rt>たと</rt></ruby>えば、<ruby>専門性<rt>せんもんせい</rt></ruby>を<ruby>高<rt>たか</rt></ruby>めたいなら、<ruby>長<rt>なが</rt></ruby>く<ruby>一<rt>ひと</rt></ruby>つの<ruby>分野<rt>ぶんや</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わることも<ruby>有効<rt>ゆうこう</rt></ruby>です。まず<ruby>何<rt>なに</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけたいかを<ruby>考<rt>かんが</rt></ruby>えることが<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "한 회사에서 오래 일하기보다 이직해 여러 회사를 경험하는 편이 더 성장할 수 있다는 의견이 있습니다. 당신도 그렇게 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 이직으로 성장할 수 있는 경우도 있지만 이직 횟수만으로 성장이 결정된다고 생각하지는 않습니다. 다른 회사에서는 이전과 다른 업무 방식을 알 수 있습니다. 한편 같은 회사에서도 새 부서로 옮기거나 큰 일을 끝까지 맡아 경험을 쌓을 수 있습니다. 예를 들어 전문성을 높이고 싶다면 한 분야에 오래 몸담는 것도 효과적입니다. 먼저 무엇을 익히고 싶은지 생각하는 것이 중요합니다."
+  },
+  "10": {
+    "questionRuby": "<ruby>形<rt>かたち</rt></ruby>や<ruby>大<rt>おお</rt></ruby>きさがそろっていない<ruby>野菜<rt>やさい</rt></ruby>を、<ruby>安<rt>やす</rt></ruby>い<ruby>値段<rt>ねだん</rt></ruby>で<ruby>売<rt>う</rt></ruby>る<ruby>店<rt>みせ</rt></ruby>があります。このような<ruby>売<rt>う</rt></ruby>り<ruby>方<rt>ほう</rt></ruby>には、どんな<ruby>利点<rt>りてん</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "この<ruby>売<rt>う</rt></ruby>り<ruby>方<rt>ほう</rt></ruby>には、<ruby>食品<rt>しょくひん</rt></ruby>ロスを<ruby>減<rt>へ</rt></ruby>らしながら、<ruby>消費者<rt>しょうひしゃ</rt></ruby>の<ruby>食費<rt>しょくひ</rt></ruby>も<ruby>抑<rt>おさ</rt></ruby>えられるという<ruby>利点<rt>りてん</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>形<rt>かたち</rt></ruby>の<ruby>曲<rt>ま</rt></ruby>がったにんじんでも、<ruby>切<rt>き</rt></ruby>ってカレーに<ruby>入<rt>い</rt></ruby>れれば、<ruby>形<rt>かたち</rt></ruby>はほとんど<ruby>気<rt>き</rt></ruby>になりません。<ruby>店<rt>みせ</rt></ruby>がこうした<ruby>野菜<rt>やさい</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>えば、<ruby>農家<rt>のうか</rt></ruby>にとっても、これまで<ruby>売<rt>う</rt></ruby>りにくかった<ruby>野菜<rt>やさい</rt></ruby>を<ruby>販売<rt>はんばい</rt></ruby>する<ruby>機会<rt>きかい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。<ruby>見た目<rt>みため</rt></ruby>が<ruby>不<rt>ふ</rt></ruby>ぞろいな<ruby>理由<rt>りゆう</rt></ruby>を<ruby>店頭<rt>てんとう</rt></ruby>で<ruby>説明<rt>せつめい</rt></ruby>すれば、<ruby>消費者<rt>しょうひしゃ</rt></ruby>も<ruby>納得<rt>なっとく</rt></ruby>して<ruby>選<rt>えら</rt></ruby>びやすいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "모양이나 크기가 고르지 않은 채소를 저렴하게 파는 가게가 있습니다. 이런 판매 방식에는 어떤 장점이 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "이 방식에는 식품 폐기물을 줄이면서 소비자의 식비도 줄일 수 있다는 장점이 있습니다. 예를 들어 휜 당근도 잘라 카레에 넣으면 모양은 거의 신경 쓰이지 않습니다. 가게가 이런 채소를 취급하면 농가에도 지금까지 팔기 어려웠던 채소를 판매할 기회가 늘어납니다. 매장에서 모양이 고르지 않은 이유를 설명하면 소비자도 납득하고 고르기 쉬울 것입니다."
+  },
+  "11": {
+    "questionRuby": "<ruby>登校<rt>とうこう</rt></ruby>したときに<ruby>生徒<rt>せいと</rt></ruby>のスマートフォンを<ruby>預<rt>あず</rt></ruby>かり、<ruby>帰<rt>かえ</rt></ruby>るときに<ruby>返<rt>かえ</rt></ruby>す<ruby>学校<rt>がっこう</rt></ruby>があります。あなたはこの<ruby>取り組<rt>とりく</rt></ruby>みに<ruby>賛成<rt>さんせい</rt></ruby>ですか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>授業<rt>じゅぎょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>できる<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るという<ruby>点<rt>てん</rt></ruby>では、この<ruby>取り組<rt>とりく</rt></ruby>みに<ruby>賛成<rt>さんせい</rt></ruby>です。<ruby>手元<rt>てもと</rt></ruby>にスマートフォンがあると、<ruby>通知<rt>つうち</rt></ruby>が<ruby>気<rt>き</rt></ruby>になって<ruby>授業<rt>じゅぎょう</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>できない<ruby>生徒<rt>せいと</rt></ruby>もいるからです。ただし、<ruby>家庭<rt>かてい</rt></ruby>の<ruby>事情<rt>じじょう</rt></ruby>や<ruby>健康上<rt>けんこうじょう</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>で、スマートフォンが<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>生徒<rt>せいと</rt></ruby>もいます。そこで、<ruby>緊急時<rt>きんきゅうじ</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>を<ruby>通<rt>とう</rt></ruby>して<ruby>連絡<rt>れんらく</rt></ruby>できるようにし、<ruby>個別<rt>こべつ</rt></ruby>の<ruby>事情<rt>じじょう</rt></ruby>がある<ruby>場合<rt>ばあい</rt></ruby>は<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>相談<rt>そうだん</rt></ruby>できるようにするといいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "등교할 때 학생의 스마트폰을 맡아 두었다가 하교할 때 돌려주는 학교가 있습니다. 이 조치에 찬성하십니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 수업에 집중할 환경을 만든다는 점에서 찬성합니다. 스마트폰이 손에 있으면 알림이 신경 쓰여 수업에 집중하지 못하는 학생도 있기 때문입니다. 다만 가정 사정이나 건강상 이유로 스마트폰이 필요한 학생도 있습니다. 그래서 긴급 시 학교를 통해 연락할 수 있게 하고 개인 사정이 있으면 사용 방식을 상의할 수 있게 하면 좋겠습니다."
+  },
+  "12": {
+    "questionRuby": "スマートフォンで<ruby>会話<rt>かいわ</rt></ruby>をすぐに<ruby>翻訳<rt>ほんやく</rt></ruby>できるようになりました。これからも、<ruby>時間<rt>じかん</rt></ruby>をかけて<ruby>外国語<rt>がいこくご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>翻訳<rt>ほんやく</rt></ruby>アプリが<ruby>便利<rt>べんり</rt></ruby>になっても、<ruby>外国語<rt>がいこくご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>価値<rt>かち</rt></ruby>はあると<ruby>思<rt>おも</rt></ruby>います。<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くような<ruby>短<rt>みじか</rt></ruby>いやり<ruby>取<rt>と</rt></ruby>りでは、アプリがとても<ruby>役立<rt>やくた</rt></ruby>ちます。ただ、<ruby>友達<rt>ともだち</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby>では、<ruby>相手<rt>あいて</rt></ruby>の<ruby>冗談<rt>じょうだん</rt></ruby>にすぐ<ruby>反応<rt>はんのう</rt></ruby>したり、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちをその<ruby>場<rt>ば</rt></ruby>で<ruby>伝<rt>つた</rt></ruby>えたりできると、<ruby>会話<rt>かいわ</rt></ruby>が<ruby>弾<rt>はず</rt></ruby>みます。<ruby>例<rt>たと</rt></ruby>えば、<ruby>短<rt>みじか</rt></ruby>い<ruby>相<rt>あい</rt></ruby>づちでも<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>で<ruby>返<rt>かえ</rt></ruby>せれば、やり<ruby>取<rt>と</rt></ruby>りが<ruby>自然<rt>しぜん</rt></ruby>になります。<ruby>翻訳<rt>ほんやく</rt></ruby>アプリを<ruby>使<rt>つか</rt></ruby>いながら、<ruby>自分<rt>じぶん</rt></ruby>がよく<ruby>使<rt>つか</rt></ruby>う<ruby>表現<rt>ひょうげん</rt></ruby>から<ruby>覚<rt>おぼ</rt></ruby>えるといいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "스마트폰으로 대화를 바로 번역할 수 있게 되었습니다. 앞으로도 시간을 들여 외국어를 배울 필요가 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 번역 앱이 편리해져도 외국어를 배울 가치가 있다고 생각합니다. 길을 묻는 짧은 대화에는 앱이 큰 도움이 됩니다. 다만 친구와 이야기할 때 상대의 농담에 바로 반응하거나 자기 마음을 그 자리에서 전할 수 있으면 대화가 활기를 띱니다. 짧은 맞장구라도 자기 말로 하면 대화가 자연스럽습니다. 번역 앱을 쓰면서 자주 사용하는 표현부터 익히면 좋겠습니다."
+  },
+  "13": {
+    "questionRuby": "<ruby>役職名<rt>やくしょくめい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わず、<ruby>上司<rt>じょうし</rt></ruby>も<ruby>部下<rt>ぶか</rt></ruby>もお<ruby>互<rt>たが</rt></ruby>いを「さん」づけで<ruby>呼<rt>よ</rt></ruby>ぶ<ruby>会社<rt>かいしゃ</rt></ruby>があります。<ruby>呼び方<rt>よびかた</rt></ruby>を<ruby>変<rt>か</rt></ruby>えることで、<ruby>職場<rt>しょくば</rt></ruby>の<ruby>人間関係<rt>にんげんかんけい</rt></ruby>は<ruby>変<rt>か</rt></ruby>わると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>呼び方<rt>よびかた</rt></ruby>を<ruby>変<rt>か</rt></ruby>えることで、<ruby>職場<rt>しょくば</rt></ruby>の<ruby>人間関係<rt>にんげんかんけい</rt></ruby>は<ruby>多少<rt>たしょう</rt></ruby><ruby>変<rt>か</rt></ruby>わると<ruby>思<rt>おも</rt></ruby>います。<ruby>役職名<rt>やくしょくめい</rt></ruby>よりも<ruby>名前<rt>なまえ</rt></ruby>で<ruby>呼<rt>よ</rt></ruby>ぶほうが、<ruby>上司<rt>じょうし</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じられ、ちょっとした<ruby>質問<rt>しつもん</rt></ruby>もしやすくなるからです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>新入社員<rt>しんにゅうしゃいん</rt></ruby>が<ruby>早<rt>はや</rt></ruby>めに<ruby>相談<rt>そうだん</rt></ruby>できれば、<ruby>小<rt>ちい</rt></ruby>さなミスのうちに<ruby>対応<rt>たいおう</rt></ruby>できるかもしれません。ただ、<ruby>呼び方<rt>よびかた</rt></ruby>を<ruby>変<rt>か</rt></ruby>えても、<ruby>上司<rt>じょうし</rt></ruby>が<ruby>部下<rt>ぶか</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かなければ<ruby>効果<rt>こうか</rt></ruby>は<ruby>限<rt>かぎ</rt></ruby>られます。<ruby>日頃<rt>ひごろ</rt></ruby>から<ruby>意見<rt>いけん</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>止<rt>や</rt></ruby>める<ruby>姿勢<rt>しせい</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>です。",
+    "questionKo": "직책을 쓰지 않고 상사와 부하가 서로 이름에 ‘さん’을 붙여 부르는 회사가 있습니다. 호칭을 바꾸면 직장 내 인간관계가 달라진다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "호칭을 바꾸면 직장 내 관계가 어느 정도 달라진다고 생각합니다. 직책 대신 이름으로 부르면 상사와의 거리감이 줄고 사소한 질문도 하기 쉬워지기 때문입니다. 예를 들어 신입 직원이 일찍 상의할 수 있으면 작은 실수일 때 대응할 수도 있습니다. 다만 호칭을 바꿔도 상사가 부하의 의견을 듣지 않으면 효과는 제한적입니다. 평소에 의견을 경청하는 태도도 중요합니다."
+  },
+  "14": {
+    "questionRuby": "<ruby>子<rt>こ</rt></ruby>どもが<ruby>家<rt>いえ</rt></ruby>の<ruby>手伝<rt>てつだ</rt></ruby>いをしたら、そのたびにおこづかいをあげるという<ruby>家庭<rt>かてい</rt></ruby>があります。あなたはこのやり<ruby>方<rt>ほう</rt></ruby>についてどう<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>手伝<rt>てつだ</rt></ruby>いに<ruby>対<rt>たい</rt></ruby>しておこづかいを<ruby>渡<rt>わた</rt></ruby>すのは、<ruby>場合<rt>ばあい</rt></ruby>によってはいい<ruby>方法<rt>ほうほう</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。<ruby>子<rt>こ</rt></ruby>どもが<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>決<rt>き</rt></ruby>めてお<ruby>金<rt>きん</rt></ruby>をためたり、<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えたりするきっかけになるからです。ただ、<ruby>毎回<rt>まいかい</rt></ruby>お<ruby>金<rt>きん</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>すと、お<ruby>金<rt>きん</rt></ruby>がもらえないときは<ruby>手伝<rt>てつだ</rt></ruby>わなくなるかもしれません。<ruby>例<rt>たと</rt></ruby>えば、<ruby>食後<rt>しょくご</rt></ruby>に<ruby>自分<rt>じぶん</rt></ruby>の<ruby>皿<rt>さら</rt></ruby>を<ruby>片<rt>かた</rt></ruby>づけるのは<ruby>普段<rt>ふだん</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>にして、<ruby>大掃除<rt>おおそうじ</rt></ruby>など、<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>手伝<rt>てつだ</rt></ruby>いをしたときにだけ<ruby>渡<rt>わた</rt></ruby>す<ruby>方法<rt>ほうほう</rt></ruby>がいいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "아이가 집안일을 거들 때마다 용돈을 주는 가정이 있습니다. 이 방식에 대해 어떻게 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 집안일을 도운 대가로 용돈을 주는 것이 경우에 따라 좋은 방법이라고 생각합니다. 아이가 목표를 정해 돈을 모으고 쓰는 법을 생각하는 계기가 되기 때문입니다. 다만 매번 돈을 주면 받지 못할 때는 돕지 않을 수도 있습니다. 예를 들어 식후에 자기 접시를 치우는 일은 평소 역할로 두고 대청소처럼 특별한 일을 도왔을 때만 주는 것이 좋다고 생각합니다."
+  },
+  "15": {
+    "questionRuby": "<ruby>混雑<rt>こんざつ</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐため、あらかじめ<ruby>予約<rt>よやく</rt></ruby>した<ruby>人<rt>にん</rt></ruby>だけが<ruby>入<rt>い</rt></ruby>れるようにする<ruby>観光地<rt>かんこうち</rt></ruby>があります。この<ruby>方法<rt>ほうほう</rt></ruby>には、どんな<ruby>問題点<rt>もんだいてん</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>予約制<rt>よやくせい</rt></ruby>にすると<ruby>混雑<rt>こんざつ</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>えられますが、<ruby>予定<rt>よてい</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>もって<ruby>決<rt>き</rt></ruby>められない<ruby>人<rt>にん</rt></ruby>が<ruby>利用<rt>りよう</rt></ruby>しにくくなると<ruby>思<rt>おも</rt></ruby>います。<ruby>例<rt>たと</rt></ruby>えば、<ruby>旅行中<rt>りょこうちゅう</rt></ruby>に<ruby>天気<rt>てんき</rt></ruby>が<ruby>変<rt>か</rt></ruby>わり、その<ruby>日<rt>にち</rt></ruby>に<ruby>行き先<rt>いきさき</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>したくても、<ruby>予約<rt>よやく</rt></ruby>が<ruby>埋<rt>う</rt></ruby>まっていれば<ruby>入<rt>い</rt></ruby>れません。また、<ruby>予約<rt>よやく</rt></ruby>がオンラインだけだと、<ruby>手続<rt>てつづ</rt></ruby>きに<ruby>慣<rt>な</rt></ruby>れていない<ruby>人<rt>にん</rt></ruby>には<ruby>負担<rt>ふたん</rt></ruby>になります。<ruby>予約<rt>よやく</rt></ruby><ruby>枠<rt>わく</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>を<ruby>当日分<rt>とうじつぶん</rt></ruby>として<ruby>残<rt>のこ</rt></ruby>し、<ruby>現地<rt>げんち</rt></ruby>でも<ruby>申し込<rt>もうしこ</rt></ruby>めるようにすれば、<ruby>混雑<rt>こんざつ</rt></ruby>を<ruby>管理<rt>かんり</rt></ruby>しながら<ruby>利用<rt>りよう</rt></ruby>しやすくなると<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "혼잡을 막기 위해 미리 예약한 사람만 입장할 수 있게 하는 관광지가 있습니다. 이 방법에는 어떤 문제점이 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "예약제로 혼잡을 줄일 수 있지만 일정을 미리 정하기 어려운 사람은 이용하기 힘들어집니다. 예를 들어 여행 중 날씨가 바뀌어 당일에 행선지를 바꾸고 싶어도 예약이 가득 차면 입장할 수 없습니다. 또 온라인으로만 예약을 받으면 절차에 익숙하지 않은 사람에게 부담이 됩니다. 예약 자리 일부를 당일분으로 남겨 현장에서도 신청을 받으면 혼잡을 관리하면서 이용도 편하게 할 수 있습니다."
+  },
+  "16": {
+    "questionRuby": "<ruby>夏<rt>なつ</rt></ruby>の<ruby>電力消費<rt>でんりょくしょうひ</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>えるため、<ruby>店<rt>みせ</rt></ruby>の<ruby>営業時間<rt>えいぎょうじかん</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>くするべきだという<ruby>意見<rt>いけん</rt></ruby>があります。あなたはこの<ruby>意見<rt>いけん</rt></ruby>に<ruby>賛成<rt>さんせい</rt></ruby>ですか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、すべての<ruby>店<rt>みせ</rt></ruby>の<ruby>営業時間<rt>えいぎょうじかん</rt></ruby>を<ruby>一律<rt>いちりつ</rt></ruby>に<ruby>短<rt>みじか</rt></ruby>くすることには<ruby>反対<rt>はんたい</rt></ruby>です。<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わってから<ruby>買い物<rt>かいもの</rt></ruby>をする<ruby>人<rt>にん</rt></ruby>にとっては<ruby>不便<rt>ふべん</rt></ruby>ですし、<ruby>店<rt>みせ</rt></ruby>によって<ruby>混<rt>こ</rt></ruby>み<ruby>合<rt>あ</rt></ruby>う<ruby>時間帯<rt>じかんたい</rt></ruby>も<ruby>違<rt>ちが</rt></ruby>うからです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>利用者<rt>りようしゃ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いスーパーが<ruby>早<rt>はや</rt></ruby>く<ruby>閉<rt>し</rt></ruby>まると、<ruby>閉店<rt>へいてん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>客<rt>きゃく</rt></ruby>が<ruby>集中<rt>しゅうちゅう</rt></ruby>する<ruby>可能性<rt>かのうせい</rt></ruby>があります。まずは<ruby>照明<rt>しょうめい</rt></ruby>や<ruby>空調<rt>くうちょう</rt></ruby>の<ruby>使い方<rt>つかいかた</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>し、それでも<ruby>節電<rt>せつでん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>店<rt>みせ</rt></ruby>ごとに<ruby>利用者<rt>りようしゃ</rt></ruby>の<ruby>少<rt>すく</rt></ruby>ない<ruby>時間帯<rt>じかんたい</rt></ruby>を<ruby>調整<rt>ちょうせい</rt></ruby>するほうが<ruby>現実的<rt>げんじつてき</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "여름철 전력 소비를 줄이기 위해 가게의 영업시간을 단축해야 한다는 의견이 있습니다. 이 의견에 찬성하십니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 모든 가게의 영업시간을 일률적으로 줄이는 데 반대합니다. 퇴근 후 장을 보는 사람에게 불편하고 가게마다 붐비는 시간대가 다르기 때문입니다. 예를 들어 저녁에 손님이 많은 슈퍼마켓이 일찍 닫으면 폐점 전에 손님이 몰릴 수 있습니다. 먼저 조명과 냉방 사용 방식을 조정하고 그래도 절전이 필요하면 가게마다 손님이 적은 시간대의 영업을 조정하는 편이 현실적입니다."
+  },
+  "17": {
+    "questionRuby": "<ruby>社員<rt>しゃいん</rt></ruby>が<ruby>希望<rt>きぼう</rt></ruby>しない<ruby>場合<rt>ばあい</rt></ruby>には、<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>転勤<rt>てんきん</rt></ruby>を<ruby>命<rt>めい</rt></ruby>じるべきではないという<ruby>意見<rt>いけん</rt></ruby>があります。あなたはこの<ruby>考<rt>かんが</rt></ruby>えに<ruby>賛成<rt>さんせい</rt></ruby>ですか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>会社<rt>かいしゃ</rt></ruby>が<ruby>転勤<rt>てんきん</rt></ruby>を<ruby>決<rt>き</rt></ruby>める<ruby>前<rt>まえ</rt></ruby>に、<ruby>本人<rt>ほんにん</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>や<ruby>事情<rt>じじょう</rt></ruby>を<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>すべきだと<ruby>思<rt>おも</rt></ruby>います。<ruby>転勤<rt>てんきん</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>だけでなく、<ruby>家族<rt>かぞく</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>にも<ruby>影響<rt>えいきょう</rt></ruby>するからです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>親<rt>おや</rt></ruby>の<ruby>介護<rt>かいご</rt></ruby>をしている<ruby>社員<rt>しゃいん</rt></ruby>が<ruby>遠<rt>とお</rt></ruby>くに<ruby>引っ越<rt>ひっこ</rt></ruby>すと、<ruby>仕事<rt>しごと</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けること<ruby>自体<rt>じたい</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しくなるかもしれません。どうしても<ruby>人員<rt>じんいん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>なら、まず<ruby>希望者<rt>きぼうしゃ</rt></ruby>を<ruby>募<rt>つの</rt></ruby>ったり、<ruby>短期間<rt>たんきかん</rt></ruby>の<ruby>出張<rt>しゅっちょう</rt></ruby>で<ruby>対応<rt>たいおう</rt></ruby>できないか<ruby>検討<rt>けんとう</rt></ruby>したりして、<ruby>本人<rt>ほんにん</rt></ruby>と<ruby>話し合<rt>はなしあ</rt></ruby>うのがいいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "직원이 원하지 않으면 회사가 전근을 명해서는 안 된다는 의견이 있습니다. 이 생각에 찬성하십니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 회사가 전근을 결정하기 전에 직원 본인의 희망과 사정을 충분히 확인해야 한다고 생각합니다. 전근은 업무뿐 아니라 가족의 생활에도 영향을 미치기 때문입니다. 예를 들어 부모를 돌보는 직원이 먼 곳으로 이사하면 일을 계속하기 자체가 어려워질 수 있습니다. 꼭 인력이 필요하다면 우선 희망자를 모집하거나 단기 출장으로 대응할 수 있는지 검토한 뒤 당사자와 상의하는 것이 좋겠습니다."
+  },
+  "18": {
+    "questionRuby": "ふだんは<ruby>使<rt>つか</rt></ruby>わない<ruby>家電<rt>かでん</rt></ruby>や<ruby>家具<rt>かぐ</rt></ruby>を、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>期間<rt>きかん</rt></ruby>だけ<ruby>借<rt>か</rt></ruby>りる<ruby>人<rt>にん</rt></ruby>がいます。このようなサービスを<ruby>利用<rt>りよう</rt></ruby>することには、どんなメリットがあると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>期間<rt>きかん</rt></ruby>だけ<ruby>借<rt>か</rt></ruby>りるメリットは、<ruby>最初<rt>さいしょ</rt></ruby>にかかる<ruby>費用<rt>ひよう</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>えられることです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>半年<rt>はんとし</rt></ruby>だけ<ruby>別<rt>べつ</rt></ruby>の<ruby>町<rt>まち</rt></ruby>に<ruby>住<rt>す</rt></ruby>む<ruby>人<rt>にん</rt></ruby>なら、<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>や<ruby>洗濯機<rt>せんたくき</rt></ruby>を<ruby>買<rt>か</rt></ruby>いそろえずに<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>められます。<ruby>引っ越<rt>ひっこ</rt></ruby>すときも、<ruby>大<rt>おお</rt></ruby>きな<ruby>家電<rt>かでん</rt></ruby>を<ruby>処分<rt>しょぶん</rt></ruby>する<ruby>手間<rt>てま</rt></ruby>が<ruby>省<rt>はぶ</rt></ruby>けます。ただ、<ruby>長期間<rt>ちょうきかん</rt></ruby><ruby>借<rt>か</rt></ruby>りると、<ruby>料金<rt>りょうきん</rt></ruby>の<ruby>合計<rt>ごうけい</rt></ruby>が<ruby>購入費<rt>こうにゅうひ</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えることもあります。<ruby>使<rt>つか</rt></ruby>う<ruby>期間<rt>きかん</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>え、<ruby>配送料<rt>はいそうりょう</rt></ruby>や<ruby>返却<rt>へんきゃく</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>も<ruby>含<rt>ふく</rt></ruby>めて<ruby>比較<rt>ひかく</rt></ruby>するといいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "평소 쓰지 않는 가전이나 가구를 필요한 기간만 빌리는 사람이 있습니다. 이런 서비스를 이용하면 어떤 장점이 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "필요한 기간만 빌리면 처음 드는 비용을 줄일 수 있습니다. 예를 들어 다른 도시에 반년만 사는 사람은 냉장고나 세탁기를 사지 않고도 생활을 시작할 수 있습니다. 이사할 때 큰 가전을 처분하는 수고도 덜 수 있습니다. 다만 장기간 빌리면 총요금이 구매 비용을 넘을 수도 있습니다. 사용 기간을 고려하고 배송비와 반납 비용까지 포함해 비교하면 좋겠습니다."
+  },
+  "19": {
+    "questionRuby": "<ruby>市内<rt>しない</rt></ruby>を<ruby>走<rt>はし</rt></ruby>るバスの<ruby>運賃<rt>うんちん</rt></ruby>を<ruby>無料<rt>むりょう</rt></ruby>にして、その<ruby>費用<rt>ひよう</rt></ruby>を<ruby>税金<rt>ぜいきん</rt></ruby>でまかなうという<ruby>案<rt>あん</rt></ruby>があります。あなたはこの<ruby>案<rt>あん</rt></ruby>をどう<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>市内<rt>しない</rt></ruby>バスの<ruby>無料化<rt>むりょうか</rt></ruby>にはメリットがあると<ruby>思<rt>おも</rt></ruby>います。<ruby>交通費<rt>こうつうひ</rt></ruby>の<ruby>負担<rt>ふたん</rt></ruby>が<ruby>減<rt>へ</rt></ruby>れば、<ruby>車<rt>くるま</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていない<ruby>人<rt>にん</rt></ruby>も<ruby>通院<rt>つういん</rt></ruby>や<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>出<rt>で</rt></ruby>かけやすくなるからです。ただ、<ruby>費用<rt>ひよう</rt></ruby>を<ruby>税金<rt>ぜいきん</rt></ruby>で<ruby>負担<rt>ふたん</rt></ruby>する<ruby>以上<rt>いじょう</rt></ruby>、<ruby>利用者<rt>りようしゃ</rt></ruby>がどのくらい<ruby>増<rt>ふ</rt></ruby>えるかを<ruby>確<rt>たし</rt></ruby>かめる<ruby>必要<rt>ひつよう</rt></ruby>があります。<ruby>例<rt>たと</rt></ruby>えば、まず<ruby>一部<rt>いちぶ</rt></ruby>の<ruby>路線<rt>ろせん</rt></ruby>で<ruby>試験的<rt>しけんてき</rt></ruby>に<ruby>無料<rt>むりょう</rt></ruby>にして、<ruby>利用者数<rt>りようしゃすう</rt></ruby>や<ruby>運行<rt>うんこう</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べます。その<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、ほかの<ruby>路線<rt>ろせん</rt></ruby>にも<ruby>広<rt>ひろ</rt></ruby>げるか<ruby>判断<rt>はんだん</rt></ruby>するのがいいと<ruby>思<rt>おも</rt></ruby>います。",
+    "questionKo": "시내버스 요금을 무료로 하고 그 비용을 세금으로 충당하자는 방안이 있습니다. 이 방안을 어떻게 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 시내버스 무료화에 장점이 있다고 생각합니다. 교통비 부담이 줄면 차가 없는 사람도 병원이나 장을 보러 나가기 쉬워지기 때문입니다. 다만 세금으로 비용을 부담하는 만큼 이용자가 얼마나 늘어날지 확인해야 합니다. 예를 들어 일부 노선에서 시범적으로 무료화해 이용자 수와 운행 비용이 어떻게 바뀌는지 조사한 뒤 다른 노선으로 확대할지 결정하면 좋겠습니다."
+  },
+  "20": {
+    "questionRuby": "インターネット<ruby>上<rt>うえ</rt></ruby>で、<ruby>企業<rt>きぎょう</rt></ruby>からお<ruby>金<rt>きん</rt></ruby>をもらって<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>する<ruby>人<rt>にん</rt></ruby>がいます。そのような<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>広告<rt>こうこく</rt></ruby>であることを<ruby>明<rt>あき</rt></ruby>らかにする<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>いますか。あなたの<ruby>考<rt>かんが</rt></ruby>えを<ruby>話<rt>はな</rt></ruby>してください。",
+    "answerRuby": "<ruby>私<rt>わたし</rt></ruby>は、<ruby>企業<rt>きぎょう</rt></ruby>から<ruby>報酬<rt>ほうしゅう</rt></ruby>を<ruby>受け取<rt>うけと</rt></ruby>って<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>する<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>広告<rt>こうこく</rt></ruby>であることを<ruby>明<rt>あき</rt></ruby>らかにする<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>思<rt>おも</rt></ruby>います。<ruby>見<rt>み</rt></ruby>る<ruby>人<rt>にん</rt></ruby>は、その<ruby>情報<rt>じょうほう</rt></ruby>が<ruby>個人<rt>こじん</rt></ruby>の<ruby>感想<rt>かんそう</rt></ruby>なのか、<ruby>企業<rt>きぎょう</rt></ruby>の<ruby>依頼<rt>いらい</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>紹介<rt>しょうかい</rt></ruby>なのかによって、<ruby>受<rt>う</rt></ruby>け<ruby>止<rt>と</rt></ruby>め<ruby>方<rt>ほう</rt></ruby>が<ruby>変<rt>か</rt></ruby>わるからです。<ruby>例<rt>たと</rt></ruby>えば、<ruby>動画<rt>どうが</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>小<rt>ちー</rt></ruby>さく<ruby>表示<rt>ひょうじ</rt></ruby>するだけでは、<ruby>途中<rt>とちゅう</rt></ruby>まで<ruby>見<rt>み</rt></ruby>た<ruby>人<rt>にん</rt></ruby>は<ruby>気<rt>き</rt></ruby>づかないかもしれません。<ruby>投稿<rt>とうこう</rt></ruby>の<ruby>冒頭<rt>ぼうとう</rt></ruby>など、すぐに<ruby>分<rt>わ</rt></ruby>かる<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>表示<rt>ひょうじ</rt></ruby>すれば、<ruby>見<rt>み</rt></ruby>る<ruby>人<rt>にん</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>で<ruby>判断<rt>はんだん</rt></ruby>しやすくなります。",
+    "questionKo": "인터넷에서 기업으로부터 돈을 받고 상품을 소개하는 사람이 있습니다. 그런 경우 광고임을 밝힐 필요가 있다고 생각합니까? 자신의 생각을 말해 주세요.",
+    "answerKo": "저는 기업에서 보수를 받고 상품을 소개할 때는 광고임을 밝혀야 한다고 생각합니다. 시청자는 그 정보가 개인의 소감인지 기업의 의뢰를 받은 소개인지에 따라 다르게 받아들이기 때문입니다. 예를 들어 영상 끝에 작게만 표시하면 중간까지만 본 사람은 알아차리지 못할 수 있습니다. 게시물 첫머리처럼 바로 알아볼 수 있는 곳에 표시하면 보는 사람이 스스로 판단하기 쉬워집니다."
+  }
+};
+    const toggleFurigana = document.getElementById('toggleFurigana');
+    const toggleTranslation = document.getElementById('toggleTranslation');
+    const questionKo = document.getElementById('questionKo');
+    const answerKo = document.getElementById('answerKo');
+
+    function renderReading(q) {
+      const entry = readingData[q.id];
+      if (toggleFurigana.getAttribute('aria-pressed') === 'true') {
+        el.questionTextJp.innerHTML = entry.questionRuby;
+        el.modelAnswerTextJp.innerHTML = entry.answerRuby;
+      } else {
+        el.questionTextJp.textContent = q.jp;
+        el.modelAnswerTextJp.textContent = q.model;
+      }
+      questionKo.textContent = entry.questionKo;
+      answerKo.textContent = entry.answerKo;
+      const hide = toggleTranslation.getAttribute('aria-pressed') !== 'true';
+      questionKo.hidden = hide;
+      answerKo.hidden = hide;
+    }
+
+    for (const button of [toggleFurigana, toggleTranslation]) {
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        renderReading(QUESTIONS.find(q => q.id === state.currentQuestionId));
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const list = getFilteredQuestions();
+      let idxInList = list.findIndex(q => q.id === state.currentQuestionId);
+      if (idxInList === -1 && list.length > 0) {
+        state.currentQuestionId = list[0].id;
+        idxInList = 0;
+      }
+      const q = list[idxInList];
+      if (!q) return;
+
+      el.currentRoundBadge.textContent = `실전 연습 ${q.round}회`;
+      el.currentNumBadge.textContent = `問題${q.num}`;
+      el.currentTitleBadge.textContent = `｜${q.title}`;
+      el.questionIndexLabel.textContent = `${idxInList + 1} / ${list.length}`;
+      renderReading(q);
+
+      // 모범 답변 표시 상태
+      if (state.showModelAnswer) {
+        el.modelAnswerBox.classList.remove('hidden');
+        el.modelAnswerBtnText.textContent = '모범 답변 숨기기';
+        el.modelToggleIcon.className = 'fa-solid fa-eye-slash';
+      } else {
+        el.modelAnswerBox.classList.add('hidden');
+        el.modelAnswerBtnText.textContent = '모범 답변 보기';
+        el.modelToggleIcon.className = 'fa-solid fa-lightbulb';
+      }
+
+      el.prevBtn.disabled = idxInList <= 0;
+      el.nextBtn.disabled = idxInList >= list.length - 1;
+
+      renderRoundButtons();
+      renderNavGrid();
+      renderAudioPlayer();
+    }
+
+    function renderAudioPlayer() {
+      const rec = state.recordings[state.currentQuestionId];
+      if (rec) {
+        el.audioPlayback.src = rec.url;
+        el.downloadAudioLink.href = rec.url;
+        el.downloadAudioLink.download = `SJPT_Part5_Q${state.currentQuestionId}.webm`;
+        el.audioPlayerContainer.classList.remove('hidden');
+        el.audioPlayerContainer.classList.add('flex');
+        el.deleteRecordBtn.classList.remove('hidden');
+        el.noAudioHint.classList.add('hidden');
+      } else {
+        el.audioPlayback.pause();
+        el.audioPlayback.removeAttribute('src');
+        el.audioPlayerContainer.classList.add('hidden');
+        el.audioPlayerContainer.classList.remove('flex');
+        el.deleteRecordBtn.classList.add('hidden');
+        el.noAudioHint.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================
+    // 5. 네비게이션 및 TTS (문제 / 모범 답변)
+    // =========================================================
+    function stopTTS() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.activeTtsType = null;
+      el.ttsIcon.className = 'fa-solid fa-volume-up';
+      el.ttsLabel.textContent = '문제 듣기 (ja-JP)';
+      el.modelTtsIcon.className = 'fa-solid fa-volume-up';
+      el.modelTtsLabel.textContent = '모범 답변 듣기 (ja-JP)';
+    }
+
+    function playJapaneseTTS(text, type) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저는 음성 읽기(TTS)를 지원하지 않습니다.', 'error');
+        return;
+      }
+      if (window.speechSynthesis.speaking && state.activeTtsType === type) {
+        stopTTS();
+        return;
+      }
+      stopTTS();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 0.95;
+
+      utter.onstart = () => {
+        state.activeTtsType = type;
+        if (type === 'question') {
+          el.ttsIcon.className = 'fa-solid fa-stop';
+          el.ttsLabel.textContent = '읽기 중지';
+        } else {
+          el.modelTtsIcon.className = 'fa-solid fa-stop';
+          el.modelTtsLabel.textContent = '읽기 중지';
+        }
+      };
+      utter.onend = () => stopTTS();
+      utter.onerror = () => stopTTS();
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function navigateToQuestion(id) {
+      if (state.isRecording) {
+        stopRecording();
+      }
+      resetTimer();
+      stopTTS();
+      state.currentQuestionId = id;
+      state.showModelAnswer = false; // 문항 이동 시 모범 답변 기본 숨김
+      const q = QUESTIONS.find(item => item.id === id);
+      if (q) state.selectedRound = q.round;
+      renderCurrentQuestion();
+    }
+
+    el.ttsPlayBtn.addEventListener('click', () => {
+      const q = QUESTIONS.find(item => item.id === state.currentQuestionId);
+      if (q) playJapaneseTTS(q.jp, 'question');
+    });
+
+    el.modelTtsPlayBtn.addEventListener('click', () => {
+      const q = QUESTIONS.find(item => item.id === state.currentQuestionId);
+      if (q) playJapaneseTTS(q.model, 'model');
+    });
+
+    el.toggleModelAnswerBtn.addEventListener('click', () => {
+      state.showModelAnswer = !state.showModelAnswer;
+      if (!state.showModelAnswer && state.activeTtsType === 'model') {
+        stopTTS();
+      }
+      renderCurrentQuestion();
+    });
+
+    el.prevBtn.addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      const idx = list.findIndex(q => q.id === state.currentQuestionId);
+      if (idx > 0) navigateToQuestion(list[idx - 1].id);
+    });
+
+    el.nextBtn.addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      const idx = list.findIndex(q => q.id === state.currentQuestionId);
+      if (idx < list.length - 1) navigateToQuestion(list[idx + 1].id);
+    });
+
+    el.modeAllBtn.addEventListener('click', () => {
+      state.mode = 'all';
+      el.modeAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+      el.modeRoundBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+      el.roundSelectorBar.classList.add('hidden');
+      el.roundSelectorBar.classList.remove('flex');
+      renderCurrentQuestion();
+    });
+
+    el.modeRoundBtn.addEventListener('click', () => {
+      state.mode = 'round';
+      el.modeRoundBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+      el.modeAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+      el.roundSelectorBar.classList.remove('hidden');
+      el.roundSelectorBar.classList.add('flex');
+      renderCurrentQuestion();
+    });
+
+    document.querySelectorAll('.round-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedRound = Number(btn.dataset.round);
+        const firstInRound = QUESTIONS.find(q => q.round === state.selectedRound);
+        if (firstInRound) navigateToQuestion(firstInRound.id);
+      });
+    });
+
+    el.muteToggleBtn.addEventListener('click', () => {
+      state.isMuted = !state.isMuted;
+      if (state.isMuted) {
+        el.muteIcon.className = 'fa-solid fa-bell-slash text-slate-400';
+        el.muteLabel.textContent = '비프음 꺼짐';
+      } else {
+        el.muteIcon.className = 'fa-solid fa-bell text-indigo-600';
+        el.muteLabel.textContent = '비프음 켜짐';
+      }
+    });
+
+    // =========================================================
+    // 6. SJPT 타이머 (준비 30초 → 답변 50초)
+    // =========================================================
+    function updateTimerUI() {
+      el.timerDisplay.textContent = state.remainingTime;
+      let total = PREP_TIME;
+      let strokeColor = '#4f46e5';
+
+      if (state.phase === 'prep') {
+        total = PREP_TIME;
+        strokeColor = state.remainingTime <= 10 ? '#f59e0b' : '#4f46e5';
+        el.phaseBadge.textContent = '준비 시간 (PREP)';
+        el.phaseBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700';
+        el.timerSubLabel.textContent = 'PREP (초)';
+        el.timerHint.textContent = '30초 동안 답변할 의견과 이유, 예시를 구상하세요.';
+      } else if (state.phase === 'speak') {
+        total = SPEAK_TIME;
+        strokeColor = state.remainingTime <= 10 ? '#ef4444' : '#10b981';
+        el.phaseBadge.textContent = '답변 시간 (SPEAK)';
+        el.phaseBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+        el.timerSubLabel.textContent = 'SPEAK (초)';
+        el.timerHint.textContent = '50초 동안 또렷한 목소리로 의견을 말씀하세요.';
+      } else if (state.phase === 'done') {
+        total = SPEAK_TIME;
+        strokeColor = '#64748b';
+        el.phaseBadge.textContent = '종료 (DONE)';
+        el.phaseBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        el.timerSubLabel.textContent = 'COMPLETE';
+        el.timerHint.textContent = '답변 시간이 종료되었습니다. 녹음을 들어보거나 모범 답변을 확인하세요.';
+      } else {
+        total = PREP_TIME;
+        strokeColor = '#4f46e5';
+        el.phaseBadge.textContent = '대기 중';
+        el.phaseBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+        el.timerSubLabel.textContent = 'PREP (초)';
+        el.timerHint.innerHTML = '시작을 누르면 <strong class="text-slate-700">준비 30초 → 답변 50초</strong>가 자동 전환됩니다.';
+      }
+
+      const ratio = total > 0 ? Math.max(0, state.remainingTime / total) : 0;
+      const offset = CIRCLE_CIRCUMFERENCE * (1 - ratio);
+      el.timerProgressCircle.style.strokeDashoffset = offset;
+      el.timerProgressCircle.style.stroke = strokeColor;
+
+      if (state.isTimerRunning) {
+        el.startTimerIcon.className = 'fa-solid fa-pause';
+        el.startTimerLabel.textContent = '일시정지';
+      } else {
+        el.startTimerIcon.className = 'fa-solid fa-play';
+        el.startTimerLabel.textContent = state.phase === 'idle' || state.phase === 'done' ? '시험 시작 (30s→50s)' : '계속 진행';
+      }
+    }
+
+    function clearTimerInterval() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function tickTimer() {
+      if (state.remainingTime > 1) {
+        state.remainingTime -= 1;
+        updateTimerUI();
+        return;
+      }
+
+      if (state.phase === 'prep') {
+        // 준비 -> 답변 자동 전환
+        state.phase = 'speak';
+        state.remainingTime = SPEAK_TIME;
+        playBeep(880, 0.3, 1);
+        showToast('답변 시간(50초)이 시작되었습니다!', 'success');
+        if (el.autoRecordCheckbox.checked && !state.isRecording) {
+          startRecording();
+        }
+        updateTimerUI();
+      } else if (state.phase === 'speak') {
+        // 답변 종료
+        state.remainingTime = 0;
+        state.phase = 'done';
+        state.isTimerRunning = false;
+        clearTimerInterval();
+        playBeep(523, 0.25, 2);
+        if (state.isRecording) {
+          stopRecording();
+        }
+        showToast('답변 시간이 종료되었습니다.', 'info');
+        updateTimerUI();
+      }
+    }
+
+    function startOrPauseTimer() {
+      if (state.isTimerRunning) {
+        state.isTimerRunning = false;
+        clearTimerInterval();
+        updateTimerUI();
+        return;
+      }
+
+      if (state.phase === 'idle' || state.phase === 'done') {
+        state.phase = 'prep';
+        state.remainingTime = PREP_TIME;
+        playBeep(660, 0.15, 1);
+      }
+
+      state.isTimerRunning = true;
+      updateTimerUI();
+      state.timerInterval = setInterval(tickTimer, 1000);
+    }
+
+    function resetTimer() {
+      clearTimerInterval();
+      state.isTimerRunning = false;
+      state.phase = 'idle';
+      state.remainingTime = PREP_TIME;
+      updateTimerUI();
+    }
+
+    function skipToSpeak() {
+      clearTimerInterval();
+      state.phase = 'speak';
+      state.remainingTime = SPEAK_TIME;
+      state.isTimerRunning = true;
+      playBeep(880, 0.3, 1);
+      if (el.autoRecordCheckbox.checked && !state.isRecording) {
+        startRecording();
+      }
+      updateTimerUI();
+      state.timerInterval = setInterval(tickTimer, 1000);
+    }
+
+    el.startTimerBtn.addEventListener('click', startOrPauseTimer);
+    el.resetTimerBtn.addEventListener('click', () => {
+      if (state.isRecording) stopRecording();
+      resetTimer();
+    });
+    el.skipToSpeakBtn.addEventListener('click', skipToSpeak);
+
+    // =========================================================
+    // 7. 음성 녹음 (MediaRecorder API)
+    // =========================================================
+    function updateRecordingUI() {
+      if (state.isRecording) {
+        el.recordingStatus.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-rose-500 recording-dot inline-block"></span> 녹음 중...';
+        el.recordingStatus.className = 'text-xs font-bold text-rose-600 flex items-center gap-1.5';
+        el.manualRecordBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm';
+        el.manualRecordIcon.className = 'fa-solid fa-stop';
+        el.manualRecordLabel.textContent = '녹음 중지';
+      } else {
+        el.recordingStatus.textContent = state.recordings[state.currentQuestionId] ? '저장됨' : '대기';
+        el.recordingStatus.className = state.recordings[state.currentQuestionId]
+          ? 'text-xs font-semibold text-emerald-600 flex items-center gap-1.5'
+          : 'text-xs font-semibold text-slate-400 flex items-center gap-1.5';
+        el.manualRecordBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-sm flex items-center justify-center gap-2 transition-colors';
+        el.manualRecordIcon.className = 'fa-solid fa-circle';
+        el.manualRecordLabel.textContent = '수동 녹음 시작';
+      }
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('이 브라우저는 마이크 녹음을 지원하지 않습니다.', 'error');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.audioStream = stream;
+        state.recordedChunks = [];
+        const recorder = new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+
+        const targetQuestionId = state.currentQuestionId;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            state.recordedChunks.push(e.data);
+          }
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(state.recordedChunks, { type: 'audio/webm' });
+          if (state.recordings[targetQuestionId]) {
+            URL.revokeObjectURL(state.recordings[targetQuestionId].url);
+          }
+          const url = URL.createObjectURL(blob);
+          state.recordings[targetQuestionId] = { url, blob };
+
+          if (state.audioStream) {
+            state.audioStream.getTracks().forEach(track => track.stop());
+            state.audioStream = null;
+          }
+
+          state.isRecording = false;
+          updateRecordingUI();
+          renderNavGrid();
+          if (state.currentQuestionId === targetQuestionId) {
+            renderAudioPlayer();
+          }
+          showToast(`問題${targetQuestionId} 녹음이 저장되었습니다.`, 'success');
+        };
+
+        recorder.start();
+        state.isRecording = true;
+        updateRecordingUI();
+      } catch (err) {
+        console.error('Microphone error:', err);
+        showToast('마이크 권한이 거부되었거나 장치를 찾을 수 없습니다.', 'error');
+      }
+    }
+
+    function stopRecording() {
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      }
+    }
+
+    el.manualRecordBtn.addEventListener('click', () => {
+      if (state.isRecording) {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    });
+
+    el.deleteRecordBtn.addEventListener('click', () => {
+      const rec = state.recordings[state.currentQuestionId];
+      if (rec) {
+        URL.revokeObjectURL(rec.url);
+        delete state.recordings[state.currentQuestionId];
+        renderAudioPlayer();
+        renderNavGrid();
+        updateRecordingUI();
+        showToast('녹음 파일이 삭제되었습니다.', 'info');
+      }
+    });
+
+    // 초기화 실행
+    renderCurrentQuestion();
+    updateTimerUI();
+    updateRecordingUI();
+  </script>
+</body>
+</html>
